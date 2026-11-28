@@ -90,12 +90,13 @@ crashcheck films
 
 # --- Favoris films : appui long sur une affiche puis catégorie "★ Favoris"
 goto_tab 4
-key DPAD_DOWN; sleep 2; key DPAD_LEFT; sleep 1
-for i in 1 2 3 4; do key DPAD_UP; done
-key DPAD_DOWN DPAD_DOWN; sleep 2     # catégorie "Action" (après "En cours" et/ou "Favoris")
-key DPAD_RIGHT; sleep 1; key DPAD_RIGHT; sleep 1
-longok; sleep 1; shot films_favori_ajoute
-key DPAD_LEFT; sleep 1; key DPAD_UP DPAD_UP DPAD_UP; sleep 2; shot films_categorie_favoris
+key DPAD_DOWN; sleep 2                # grille de la 1re catégorie ("En cours")
+key DPAD_LEFT; sleep 1                # liste des catégories, sur "En cours"
+key DPAD_DOWN; sleep 3                # "Action"
+key DPAD_RIGHT; sleep 2; key DPAD_RIGHT; sleep 1
+longok; sleep 2; shot films_favori_ajoute
+key DPAD_LEFT; key DPAD_LEFT; sleep 1 # retour aux catégories
+key DPAD_UP; sleep 3; shot films_categorie_favoris
 key DPAD_RIGHT; sleep 2; shot films_favoris_grille
 crashcheck favoris
 
