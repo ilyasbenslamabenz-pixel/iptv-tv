@@ -55,8 +55,10 @@ object Fmt {
     }
 
     private fun daysBetween(a: Calendar, b: Calendar): Int {
-        fun dayIndex(c: Calendar) = (c.get(Calendar.YEAR) * 400 + c.get(Calendar.DAY_OF_YEAR))
-        return dayIndex(b) - dayIndex(a)
+        fun midnight(c: Calendar) = (c.clone() as Calendar).apply {
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        return Math.round((midnight(b) - midnight(a)) / 86_400_000.0).toInt()
     }
 
     /** Durée "1:02:03" ou "12:34". */

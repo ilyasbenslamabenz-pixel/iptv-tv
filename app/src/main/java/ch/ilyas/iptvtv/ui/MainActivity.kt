@@ -45,7 +45,7 @@ class MainActivity : Activity() {
 
     private val focusWatcher = ViewTreeObserver.OnGlobalFocusChangeListener { old, new ->
         val newTab = tabOf(new) ?: return@OnGlobalFocusChangeListener
-        if (tabOf(old) != null) {
+        if (tabOf(old) != null || old?.id == R.id.nav_settings) {
             // Déplacement entre onglets : on change d'écran quand la sélection s'arrête.
             switcher.submit { select(newTab) }
         } else if (newTab != current) {
@@ -133,7 +133,7 @@ class MainActivity : Activity() {
         PlayerActivity.startMedia(this, items, index)
     }
 
-    fun openDetail(kind: VodScreen.Kind, id: Int, title: String, image: String?) {
+    fun openDetail(kind: VodScreen.Kind, id: Int, title: String, image: String?, ext: String = "") {
         preview.stop()
         startActivity(
             Intent(this, DetailActivity::class.java)
@@ -141,6 +141,7 @@ class MainActivity : Activity() {
                 .putExtra(DetailActivity.EXTRA_ID, id)
                 .putExtra(DetailActivity.EXTRA_TITLE, title)
                 .putExtra(DetailActivity.EXTRA_IMAGE, image)
+                .putExtra(DetailActivity.EXTRA_EXT, ext)
         )
     }
 

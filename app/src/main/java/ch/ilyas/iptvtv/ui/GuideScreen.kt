@@ -117,7 +117,8 @@ class GuideScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layout
                         subtitle = "${ch.name}  ·  ${Fmt.dayLabel(p.start)} ${Fmt.range(p.start, p.end)}",
                         url = Repo.api.replayUrl(ch.id, p, Repo.serverTz),
                         image = ch.logo,
-                        resumeKey = null
+                        resumeKey = null,
+                        expectedMs = p.end - p.start
                     )
                 )
             )

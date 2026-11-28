@@ -92,6 +92,18 @@ class DetailActivity : Activity() {
             } else false
         }
 
+        if (kind == VodScreen.Kind.SERIES) {
+            // Série : en-tête plus compact pour laisser de la place à la liste des épisodes.
+            plot.maxLines = 2
+            extra.visibility = View.GONE
+            poster.layoutParams = poster.layoutParams.apply { width = dp(110); height = dp(165) }
+            title.textSize = 30f
+            play.setOnKeyListener { _, keyCode, event ->
+                if (event.action == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_DPAD_DOWN && seasonTabs.childCount > 0) {
+                    seasonTabs.getChildAt(season)?.requestFocus(); true
+                } else false
+            }
+        }
         if (kind == VodScreen.Kind.MOVIES) loadMovie() else loadSeries()
     }
 
@@ -121,11 +133,12 @@ class DetailActivity : Activity() {
                 ).filterNotNull().joinToString("\n")
                 info.backdrop?.let { Images.load(backdrop, it, dp(640)) }
                 if (image == null) info.poster?.let { Images.load(poster, it, dp(240)) }
-                movieUrl = Repo.api.movieUrl(id, info.ext)
+                val known = intent.getStringExtra(EXTRA_EXT).orEmpty()
+                movieUrl = Repo.api.movieUrl(id, if (info.ext == "mp4" && known.isNotBlank()) known else info.ext)
             }.onFailure {
                 // Sans fiche, on peut quand même lancer le film (extension la plus courante).
                 plot.text = "Fiche indisponible."
-                movieUrl = Repo.api.movieUrl(id, "mp4")
+                movieUrl = Repo.api.movieUrl(id, intent.getStringExtra(EXTRA_EXT).orEmpty().ifBlank { "mp4" })
             }
             play.visibility = View.VISIBLE
             refreshResumeButtons()
@@ -271,5 +284,6 @@ class DetailActivity : Activity() {
         const val EXTRA_ID = "id"
         const val EXTRA_TITLE = "title"
         const val EXTRA_IMAGE = "image"
+        const val EXTRA_EXT = "ext"
     }
 }

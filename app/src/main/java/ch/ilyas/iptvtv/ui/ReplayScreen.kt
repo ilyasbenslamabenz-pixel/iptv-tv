@@ -60,16 +60,31 @@ class ReplayScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
         progList.onItemClickListener = AdapterView.OnItemClickListener { _, _, pos, _ ->
             programs.getOrNull(pos)?.let { play(it) }
         }
-        val leftKey = View.OnKeyListener { v, keyCode, event ->
-            if (event.action != KeyEvent.ACTION_DOWN || keyCode != KeyEvent.KEYCODE_DPAD_LEFT) return@OnKeyListener false
-            when (v) {
-                progList -> { dayList.requestFocus(); true }
-                dayList -> { chList.requestFocus(); true }
+        // Gauche / droite entre les trois colonnes, toujours sur l'élément mémorisé.
+        val keys = View.OnKeyListener { v, keyCode, event ->
+            if (event.action != KeyEvent.ACTION_DOWN) return@OnKeyListener false
+            when (keyCode) {
+                KeyEvent.KEYCODE_DPAD_LEFT -> when (v) {
+                    progList -> { dayList.requestFocus(); dayList.setSelection(dayIndex.coerceAtLeast(0)); true }
+                    dayList -> { chList.requestFocus(); true }
+                    else -> false
+                }
+                KeyEvent.KEYCODE_DPAD_RIGHT -> when (v) {
+                    chList -> {
+                        chDebounce.cancel()
+                        chAdapter.items.getOrNull(chList.selectedItemPosition)?.let { if (it.id != channel?.id) selectChannel(it) }
+                        if (days.isNotEmpty()) { dayList.requestFocus(); dayList.setSelection(dayIndex.coerceAtLeast(0)) }
+                        true
+                    }
+                    dayList -> { if (programs.isNotEmpty()) { progList.requestFocus(); progList.setSelection(0) }; true }
+                    else -> true
+                }
                 else -> false
             }
         }
-        dayList.setOnKeyListener(leftKey)
-        progList.setOnKeyListener(leftKey)
+        chList.setOnKeyListener(keys)
+        dayList.setOnKeyListener(keys)
+        progList.setOnKeyListener(keys)
     }
 
     override fun onShow() {
@@ -94,6 +109,9 @@ class ReplayScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
 
     private fun selectChannel(ch: Channel) {
         channel = ch
+        days = emptyList(); allPrograms = emptyList(); programs = emptyList(); dayIndex = -1
+        dayList.isFocusable = false
+        progList.isFocusable = false
         TvList.activate(chList, chAdapter.items.indexOf(ch))
         dayAdapter.items = listOf(TextListAdapter.Row("Chargement…", enabled = false))
         progAdapter.items = emptyList()
@@ -119,6 +137,7 @@ class ReplayScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
             TextListAdapter.Row(Fmt.dayLabel(d), "${allPrograms.count { dayStart(it.start) == d }} émissions")
         }
         dayIndex = -1
+        dayList.isFocusable = true
         showDay(0)
     }
 
@@ -131,6 +150,7 @@ class ReplayScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
         progAdapter.items = programs.map { p ->
             TextListAdapter.Row("${Fmt.time(p.start)}   ${p.title}", Fmt.duration(p.end - p.start))
         }
+        progList.isFocusable = programs.isNotEmpty()
         progList.setSelection(0)
         detail.text = programs.firstOrNull()?.description ?: ""
     }
@@ -144,7 +164,8 @@ class ReplayScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
                     subtitle = "${ch.name}  ·  ${Fmt.dayLabel(p.start)} ${Fmt.range(p.start, p.end)}",
                     url = Repo.api.replayUrl(ch.id, p, Repo.serverTz),
                     image = ch.logo,
-                    resumeKey = "replay:${ch.id}:${p.start}"
+                    resumeKey = "replay:${ch.id}:${p.start}",
+                    expectedMs = p.end - p.start
                 )
             )
         )

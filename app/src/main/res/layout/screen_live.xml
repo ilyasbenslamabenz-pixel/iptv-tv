@@ -13,7 +13,7 @@
     <ListView
         android:id="@+id/live_cats"
         style="@style/TvList"
-        android:layout_width="230dp"
+        android:layout_width="190dp"
         android:layout_height="match_parent"
         android:layout_marginTop="12dp" />
 
@@ -34,15 +34,15 @@
         android:layout_weight="1" />
 
     <LinearLayout
-        android:layout_width="400dp"
+        android:layout_width="320dp"
         android:layout_height="match_parent"
-        android:layout_marginStart="24dp"
+        android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:orientation="vertical">
 
         <FrameLayout
-            android:layout_width="400dp"
-            android:layout_height="225dp"
+            android:layout_width="320dp"
+            android:layout_height="180dp"
             android:background="@color/surface">
 
             <androidx.media3.ui.PlayerView
@@ -108,7 +108,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:ellipsize="end"
-            android:maxLines="4"
+            android:maxLines="2"
             android:textColor="#FFC8C8C8"
             android:textSize="14sp" />
 

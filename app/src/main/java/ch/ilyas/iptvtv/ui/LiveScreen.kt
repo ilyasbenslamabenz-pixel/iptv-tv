@@ -58,9 +58,31 @@ class LiveScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layout.
         chList.onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ ->
             val ch = chAdapter.items.getOrNull(pos) ?: return@OnItemLongClickListener true
             val fav = main.prefs.toggleFavorite(ch.id)
-            if (currentCat == Repo.CAT_FAV) showCategory(Repo.CAT_FAV, keepSelection = true) else chAdapter.notifyDataSetChanged()
+            if (currentCat == Repo.CAT_FAV) {
+                showCategory(Repo.CAT_FAV, keepSelection = true)
+                if (chAdapter.count == 0) {
+                    // Plus aucun favori : on retire la catégorie et on remet le focus à gauche.
+                    main.prefs.lastCategoryId = null
+                    currentCat = Repo.CAT_ALL
+                    buildCategories()
+                    catList.requestFocus()
+                }
+            } else chAdapter.notifyDataSetChanged()
             Dialogs.message(main, ch.name, if (fav) "Ajoutée aux favoris" else "Retirée des favoris")
             true
+        }
+        catList.setOnKeyListener { _, keyCode, event ->
+            // Droite : applique la catégorie choisie et va sur la chaîne mémorisée (pas la voisine à l'écran).
+            if (event.action == android.view.KeyEvent.ACTION_DOWN && keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT) {
+                catDebounce.cancel()
+                catIds.getOrNull(catList.selectedItemPosition)?.let { if (it != currentCat) showCategory(it) }
+                if (chAdapter.count > 0) {
+                    val idx = chAdapter.items.indexOfFirst { it.id == selected?.id }.coerceAtLeast(0)
+                    chList.requestFocus()
+                    chList.setSelection(idx)
+                }
+                true
+            } else false
         }
         chList.setOnKeyListener { _, keyCode, event ->
             // Gauche depuis les chaînes : retour aux catégories.

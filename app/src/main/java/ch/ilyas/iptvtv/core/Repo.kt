@@ -3,7 +3,6 @@ package ch.ilyas.iptvtv.core
 import android.content.Context
 import java.util.TimeZone
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.Semaphore
 
 /**
  * Données de l'app gardées en mémoire pendant la session :
@@ -36,7 +35,10 @@ object Repo {
         api = Xtream(p.serverUrl, p.username, p.password, appContext.cacheDir)
     }
 
-    val isReady get() = channels.isNotEmpty()
+    /** Données chargées (même si l'abonnement n'a aucune chaîne, ex. films uniquement). */
+    @Volatile var loaded = false
+        private set
+    val isReady get() = loaded
 
     /** Charge compte + chaînes. À appeler hors du thread principal. */
     fun loadLive() {
@@ -60,6 +62,7 @@ object Repo {
         // On ne garde que les catégories qui contiennent des chaînes.
         liveCategories = cats.filter { grouped[it.id]?.isNotEmpty() == true }
         channels = list
+        loaded = true
     }
 
     fun channel(id: Int): Channel? = byId[id]
@@ -84,12 +87,15 @@ object Repo {
 
     fun favoriteChannels(): List<Channel> = channelsIn(CAT_FAV)
 
-    /** Préférence de format pour le direct : HLS (m3u8) si autorisé, sinon TS. */
+    /**
+     * Format du direct : TS par défaut (une seule connexion continue, le plus stable sur Xtream),
+     * HLS si le serveur n'autorise que lui. En cas de souci, le lecteur bascule tout seul sur l'autre.
+     */
     fun preferredLiveExt(): String {
         val pref = Prefs.get(appContext).liveFormat
         if (pref == "m3u8" || pref == "ts") return pref
         val formats = account?.formats ?: emptyList()
-        return if (formats.isEmpty() || "m3u8" in formats) "m3u8" else "ts"
+        return if (formats.isEmpty() || "ts" in formats) "ts" else "m3u8"
     }
 
     // ---------- Guide TV ----------
@@ -98,8 +104,10 @@ object Repo {
 
     private val shortEpg = ConcurrentHashMap<Int, Cached>()
     private val fullEpg = ConcurrentHashMap<Int, Cached>()
-    /** Max 3 requêtes de guide en parallèle pour ménager le serveur. */
-    private val epgGate = Semaphore(3)
+    /** Guide TV : sa propre file (3 requêtes max en parallèle), pour ne jamais bloquer le reste de l'app. */
+    private val epgPool = java.util.concurrent.Executors.newFixedThreadPool(3) { r ->
+        Thread(r, "epg").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }
+    }
 
     private const val SHORT_TTL = 10 * 60 * 1000L
     private const val FULL_TTL = 45 * 60 * 1000L
@@ -157,11 +165,8 @@ object Repo {
             if (pending != null) { pending.add(done); return }
             waiters[key] = mutableListOf(done)
         }
-        Async.io.execute {
-            val list = try {
-                epgGate.acquire()
-                try { loader() } finally { epgGate.release() }
-            } catch (e: Exception) { emptyList() }
+        epgPool.execute {
+            val list = try { loader() } catch (e: Exception) { emptyList() }
             store[id] = Cached(list, System.currentTimeMillis())
             val callbacks = synchronized(waiters) { waiters.remove(key) } ?: emptyList()
             Async.main.post { callbacks.forEach { it(list) } }
@@ -172,7 +177,7 @@ object Repo {
     fun reset(context: Context) {
         api.clearCache()
         shortEpg.clear(); fullEpg.clear()
-        channels = emptyList(); liveCategories = emptyList(); account = null
+        channels = emptyList(); liveCategories = emptyList(); account = null; loaded = false
         init(context)
     }
 }

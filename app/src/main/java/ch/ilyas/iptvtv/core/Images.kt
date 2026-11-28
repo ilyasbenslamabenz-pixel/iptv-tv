@@ -21,7 +21,13 @@ object Images {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
     }
 
-    private val failed = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
+    /** Images en échec, réessayées après 5 minutes (une coupure passagère ne les bloque pas). */
+    private val failedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private fun recentlyFailed(url: String): Boolean {
+        val t = failedAt[url] ?: return false
+        if (System.currentTimeMillis() - t > 5 * 60_000L) { failedAt.remove(url); return false }
+        return true
+    }
 
     fun init(context: Context) {
         diskDir = File(context.cacheDir, "img").apply { mkdirs() }
@@ -35,7 +41,7 @@ object Images {
     fun load(view: ImageView, url: String?, maxPx: Int, placeholder: Int = 0) {
         val key = url?.let { "$it#$maxPx" }
         view.tag = key
-        if (url == null || key == null || url in failed) {
+        if (url == null || key == null || recentlyFailed(url)) {
             if (placeholder != 0) view.setImageResource(placeholder) else view.setImageDrawable(null)
             return
         }
@@ -44,7 +50,7 @@ object Images {
         Async.images.execute {
             if (view.tag != key) return@execute // vue déjà réutilisée
             val bmp = fetch(url, maxPx)
-            if (bmp != null) memory.put(key, bmp) else failed.add(url)
+            if (bmp != null) memory.put(key, bmp) else failedAt[url] = System.currentTimeMillis()
             Async.main.post {
                 if (view.tag == key && bmp != null) view.setImageBitmap(bmp)
             }
@@ -53,7 +59,7 @@ object Images {
 
     /** Précharge une image (ex. affiche suivante) sans vue associée. */
     fun prefetch(url: String?, maxPx: Int) {
-        if (url == null || url in failed) return
+        if (url == null || recentlyFailed(url)) return
         val key = "$url#$maxPx"
         if (memory.get(key) != null) return
         Async.images.execute { fetch(url, maxPx)?.let { memory.put(key, it) } }

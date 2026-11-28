@@ -43,7 +43,9 @@ class PlayerActivity : Activity() {
         val subtitle: String,
         val url: String,
         val image: String?,
-        val resumeKey: String?
+        val resumeKey: String?,
+        /** Durée attendue (replay) : sert à repérer une coupure quand le flux ne donne pas sa durée. */
+        val expectedMs: Long = 0
     )
 
     private lateinit var prefs: Prefs
@@ -82,6 +84,8 @@ class PlayerActivity : Activity() {
     private var numberBuffer = ""
     private var nowNext: List<Program> = emptyList()
     private var started = false
+    private var swallowOkUp = false
+    private val tuneDebounce = Runnable { applyTune() }
 
     private val hideInfo = Runnable { infoBar.visibility = View.GONE }
     private val hideHint = Runnable { hint.visibility = View.GONE }
@@ -154,8 +158,24 @@ class PlayerActivity : Activity() {
         if (!live) Async.main.postDelayed(saver, 10_000)
     }
 
+    override fun onPause() {
+        super.onPause()
+        // En quittant, on coupe tout de suite : l'écran précédent peut relancer un aperçu,
+        // et beaucoup d'abonnements n'autorisent qu'une connexion à la fois.
+        if (isFinishing) stopPlayback()
+    }
+
     override fun onStop() {
         super.onStop()
+        stopPlayback()
+    }
+
+    override fun onDestroy() {
+        listOf(hideInfo, hideHint, commitSeek, commitNumber, tuneDebounce, ticker, saver).forEach { Async.main.removeCallbacks(it) }
+        super.onDestroy()
+    }
+
+    private fun stopPlayback() {
         if (!started) return
         started = false
         if (!live) {
@@ -173,7 +193,11 @@ class PlayerActivity : Activity() {
             override fun onPlaybackStateChanged(state: Int) {
                 spinner.visibility = if (state == Player.STATE_BUFFERING) View.VISIBLE else View.GONE
                 if (state == Player.STATE_READY) status.visibility = View.GONE
-                if (state == Player.STATE_ENDED && !live) onEnded()
+                if (state == Player.STATE_ENDED) {
+                    if (live) reconnector?.onUnexpectedEnd() // le serveur a coupé le direct
+                    else if (endedTooEarly()) reconnector?.onUnexpectedEnd()
+                    else onEnded()
+                }
             }
         })
         playerView.player = p
@@ -220,25 +244,37 @@ class PlayerActivity : Activity() {
 
     // ---------------- Direct ----------------
 
+    /**
+     * Change de chaîne. En zappant vite (haut/bas maintenu), l'affichage suit tout de suite
+     * mais le flux n'est ouvert qu'une fois la chaîne choisie : évite une rafale de connexions.
+     */
     private fun tune(ch: Channel, fromZap: Boolean) {
         channel = ch
-        reconnector?.resetAttempts()
-        prefs.lastChannelId = ch.id
-        prefs.pushRecentChannel(ch.id)
-        val p = player ?: return
-        p.setMediaItem(PlayerFactory.item(Repo.api.liveUrl(ch.id, liveExt), live = true))
-        p.prepare()
-        p.play()
+        Async.main.removeCallbacks(tuneDebounce)
+        if (fromZap) Async.main.postDelayed(tuneDebounce, 450) else applyTune()
         nowNext = Repo.cachedNowNext(ch.id) ?: emptyList()
         showLiveInfo()
         Repo.nowNext(ch.id) { list ->
             if (channel?.id == ch.id) { nowNext = list; if (infoBar.visibility == View.VISIBLE) showLiveInfo(keep = true) }
         }
-        if (fromZap) zapList.setSelection(Repo.zapList.indexOfFirst { it.id == ch.id }.coerceAtLeast(0))
+        if (fromZap) zapList.setSelection(zapItems().indexOfFirst { it.id == ch.id }.coerceAtLeast(0))
     }
 
+    private fun applyTune() {
+        val ch = channel ?: return
+        val p = player ?: return
+        reconnector?.resetAttempts()
+        prefs.lastChannelId = ch.id
+        prefs.pushRecentChannel(ch.id)
+        p.setMediaItem(PlayerFactory.item(Repo.api.liveUrl(ch.id, liveExt), live = true))
+        p.prepare()
+        p.play()
+    }
+
+    private fun zapItems(): List<Channel> = (zapList.adapter as? ChannelRowAdapter)?.items ?: Repo.zapList
+
     private fun zap(delta: Int) {
-        val list = Repo.zapList.ifEmpty { Repo.channels }
+        val list = zapItems().ifEmpty { Repo.channels }
         if (list.isEmpty()) return
         val idx = list.indexOfFirst { it.id == channel?.id }
         val next = list[((if (idx < 0) 0 else idx) + delta + list.size) % list.size]
@@ -292,7 +328,7 @@ class PlayerActivity : Activity() {
 
     private fun openZapPanel() {
         zapPanel.visibility = View.VISIBLE
-        val idx = (zapList.adapter as ChannelRowAdapter).items.indexOfFirst { it.id == channel?.id }
+        val idx = zapItems().indexOfFirst { it.id == channel?.id }
         zapList.setSelection(idx.coerceAtLeast(0))
         zapList.requestFocus()
         infoBar.visibility = View.GONE
@@ -326,6 +362,16 @@ class PlayerActivity : Activity() {
         infoNext.visibility = if (next != null) View.VISIBLE else View.GONE
         infoProgress.visibility = View.VISIBLE
         showInfoBar(5_000)
+    }
+
+    /** Fin "propre" du flux mais bien avant la fin réelle : c'est une coupure, on reprend. */
+    private fun endedTooEarly(): Boolean {
+        val p = player ?: return false
+        val pos = p.currentPosition
+        val dur = p.duration
+        if (dur != C.TIME_UNSET && dur > 0) return pos < dur - 30_000
+        val expected = item?.expectedMs ?: 0
+        return expected > 0 && pos < expected - 90_000
     }
 
     private fun onEnded() {
@@ -426,7 +472,7 @@ class PlayerActivity : Activity() {
             }
             labels += "Liste des chaînes"; actions += { openZapPanel() }
         } else {
-            labels += "Revenir au début"; actions += { p.seekTo(0) }
+            labels += "Revenir au début"; actions += { player?.seekTo(0) }
         }
         Dialogs.list(this, "Options", labels) { i -> actions[i]() }
     }
@@ -455,14 +501,15 @@ class PlayerActivity : Activity() {
         }
         Dialogs.list(this, if (type == C.TRACK_TYPE_AUDIO) "Langue audio" else "Sous-titres", choices.map { it.label }) { i ->
             val c = choices[i]
-            val b = p.trackSelectionParameters.buildUpon()
+            val current = player ?: return@list
+            val b = current.trackSelectionParameters.buildUpon()
             if (c.group == null) {
                 b.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
             } else {
                 b.setTrackTypeDisabled(type, false)
                 b.setOverrideForType(TrackSelectionOverride(c.group.mediaTrackGroup, c.index))
             }
-            p.trackSelectionParameters = b.build()
+            current.trackSelectionParameters = b.build()
         }
     }
 
@@ -490,7 +537,11 @@ class PlayerActivity : Activity() {
             return super.onKeyDown(keyCode, event)
         }
         // Écran d'erreur : OK relance.
-        if (reconnector?.hasFailed == true && isOk(keyCode)) { reconnector?.retryNow(); return true }
+        if (reconnector?.hasFailed == true && isOk(keyCode)) {
+            if (event.repeatCount == 0) reconnector?.retryNow()
+            swallowOkUp = true
+            return true
+        }
 
         if (keyCode in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 && live) {
             numberBuffer = (numberBuffer + (keyCode - KeyEvent.KEYCODE_0)).take(4)
@@ -549,6 +600,7 @@ class PlayerActivity : Activity() {
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         if (zapPanel.visibility == View.VISIBLE) return super.onKeyUp(keyCode, event)
         if (isOk(keyCode)) {
+            if (swallowOkUp) { swallowOkUp = false; return true }
             if (event.isCanceled || event.isLongPress) return true
             if (live) {
                 if (infoBar.visibility == View.VISIBLE) infoBar.visibility = View.GONE else showLiveInfo()

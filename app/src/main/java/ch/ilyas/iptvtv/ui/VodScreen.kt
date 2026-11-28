@@ -28,7 +28,10 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
 
     enum class Kind { MOVIES, SERIES }
 
-    data class Poster(val id: Int, val title: String, val image: String?, val rating: String, val resume: Prefs.Resume? = null)
+    data class Poster(
+        val id: Int, val title: String, val image: String?, val rating: String,
+        val resume: Prefs.Resume? = null, val ext: String = ""
+    )
 
     private val cats: ListView = find(R.id.vod_cats)
     private val grid: GridView = find(R.id.vod_grid)
@@ -72,7 +75,7 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
         grid.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 lastSelected?.animate()?.scaleX(1f)?.scaleY(1f)?.setDuration(120)?.start()
-                view?.animate()?.scaleX(1.06f)?.scaleY(1.06f)?.setDuration(140)?.start()
+                if (grid.hasFocus()) view?.animate()?.scaleX(1.06f)?.scaleY(1.06f)?.setDuration(140)?.start()
                 lastSelected = view
                 // Précharge les affiches de la rangée suivante.
                 val cols = grid.numColumns.coerceAtLeast(1)
@@ -87,7 +90,10 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
             if (!has) {
                 lastSelected?.animate()?.scaleX(1f)?.scaleY(1f)?.setDuration(120)?.start()
                 for (i in 0 until grid.childCount) grid.getChildAt(i).isSelected = false
-            } else grid.requestLayout()
+            } else {
+                grid.requestLayout()
+                grid.post { grid.selectedView?.let { v -> lastSelected = v; v.animate().scaleX(1.06f).scaleY(1.06f).setDuration(140).start() } }
+            }
         }
         grid.onItemClickListener = AdapterView.OnItemClickListener { _, _, pos, _ ->
             posterAdapter.items.getOrNull(pos)?.let { open(it) }
@@ -163,7 +169,7 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
         posterAdapter.items = emptyList()
         loading.visibility = View.VISIBLE
         Async.run({ currentCat == id }, {
-            if (kind == Kind.MOVIES) Repo.api.movies(id).map { Poster(it.id, it.name, it.poster, it.rating) }
+            if (kind == Kind.MOVIES) Repo.api.movies(id).map { Poster(it.id, it.name, it.poster, it.rating, ext = it.ext) }
             else Repo.api.series(id).map { Poster(it.id, it.name, it.cover, it.rating) }
         }) { r ->
             loading.visibility = View.GONE
@@ -192,7 +198,7 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
             main.openMedia(listOf(PlayerActivity.Item(r.title, "", r.url, r.image, r.key)))
             return
         }
-        main.openDetail(kind, p.id, p.title, p.image)
+        main.openDetail(kind, p.id, p.title, p.image, p.ext)
     }
 
     companion object {

@@ -119,6 +119,14 @@ class HomeScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layout.
         val scroller = inflater.inflate(R.layout.home_row, rows, false) as HorizontalScrollView
         val strip = scroller.getChildAt(0) as LinearLayout
         entries.forEach { e -> strip.addView(tile(inflater, strip, e)) }
+        // Bouts de rangée : gauche/droite ne sautent pas en diagonale vers une autre rangée.
+        if (strip.childCount > 0) {
+            val first = strip.getChildAt(0)
+            val last = strip.getChildAt(strip.childCount - 1)
+            first.id = View.generateViewId(); first.nextFocusLeftId = first.id
+            if (last.id == View.NO_ID) last.id = View.generateViewId()
+            last.nextFocusRightId = last.id
+        }
         rows.addView(scroller)
     }
 

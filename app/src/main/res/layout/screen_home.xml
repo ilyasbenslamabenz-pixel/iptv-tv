@@ -100,7 +100,9 @@
         android:layout_marginBottom="12dp"
         android:clipChildren="false"
         android:clipToPadding="false"
+        android:fadingEdgeLength="40dp"
         android:overScrollMode="never"
+        android:requiresFadingEdge="vertical"
         android:scrollbars="none">
 
         <LinearLayout

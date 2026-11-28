@@ -92,18 +92,20 @@ class Xtream(
      * Télécharge du JSON. Avec [cacheKey], la réponse est gardée sur disque :
      * réutilisée tant qu'elle a moins de [maxAgeMs], et en secours si le réseau échoue.
      */
-    private fun getJson(url: String, cacheKey: String? = null, maxAgeMs: Long = 0): Any {
+    private fun getJson(url: String, cacheKey: String? = null, maxAgeMs: Long = 0, attempts: Int = 3, timeoutMs: Int = 15_000): Any {
         val file = if (cacheKey != null && cacheDir != null) java.io.File(cacheDir, "api_$cacheKey.json") else null
         if (file != null && file.exists() && System.currentTimeMillis() - file.lastModified() < maxAgeMs) {
             try { return parse(file.readText()) } catch (e: Exception) { file.delete() }
         }
-        val text = try {
-            Net.getString(url).trim()
+        val text: String
+        val json: Any
+        try {
+            text = Net.getString(url, attempts, timeoutMs).trim()
+            json = parse(text) // une page HTML ou vide déclenche aussi le secours
         } catch (e: Exception) {
             if (file != null && file.exists()) return parse(file.readText())
             throw e
         }
-        val json = parse(text)
         if (file != null && text.length > 2) {
             try {
                 val tmp = java.io.File(file.path + ".tmp")
@@ -134,17 +136,19 @@ class Xtream(
         val o = getJson(api(null)) as? JSONObject ?: throw IllegalStateException("Réponse serveur invalide")
         val ui = o.optJSONObject("user_info") ?: throw IllegalStateException("Identifiants refusés")
         val auth = ui.optInt("auth", 0) == 1
-        val status = ui.optString("status", "")
-        val exp = ui.optString("exp_date", "").toLongOrNull()?.times(1000)
+        val status = ui.s("status")
+        val exp = ui.s("exp_date").toLongOrNull()?.times(1000)
         val formats = ui.optJSONArray("allowed_output_formats")?.let { a ->
-            (0 until a.length()).map { a.optString(it) }
+            (0 until a.length()).map { a.s(it) }
         } ?: emptyList()
-        val tzName = o.optJSONObject("server_info")?.optString("timezone").orEmpty()
-        val tz = if (tzName.isBlank()) TimeZone.getDefault() else TimeZone.getTimeZone(tzName)
+        val tzName = o.optJSONObject("server_info")?.s("timezone").orEmpty()
+        // getTimeZone renvoie GMT sans prévenir pour un nom inconnu : on garde alors l'heure de la TV.
+        val tz = TimeZone.getTimeZone(tzName).takeIf { tzName.isNotBlank() && (it.id != "GMT" || tzName == "GMT") }
+            ?: TimeZone.getDefault()
         return Account(
             active = auth && (status.isEmpty() || status.equals("Active", true)),
             status = status, expires = exp,
-            maxConnections = ui.optString("max_connections", "1").toIntOrNull() ?: 1,
+            maxConnections = ui.s("max_connections").ifBlank { "1" }.toIntOrNull() ?: 1,
             formats = formats, serverTimeZone = tz
         )
     }
@@ -155,7 +159,7 @@ class Xtream(
         val a = getArray(api(action), action, LIST_TTL)
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Category(o.optString("category_id"), o.optString("category_name").trim())
+            Category(o.s("category_id"), o.s("category_name").trim())
         }
     }
 
@@ -170,15 +174,15 @@ class Xtream(
         val out = ArrayList<Channel>(a.length())
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val id = o.optString("stream_id").toIntOrNull() ?: continue
+            val id = o.s("stream_id").toIntOrNull() ?: continue
             out += Channel(
                 id = id,
-                num = o.optString("num").toIntOrNull() ?: (i + 1),
-                name = o.optString("name").trim(),
-                logo = o.optString("stream_icon").cleanUrl(),
-                categoryId = o.optString("category_id"),
-                archive = o.optString("tv_archive") == "1",
-                archiveDays = o.optString("tv_archive_duration").toIntOrNull() ?: 0
+                num = o.s("num").toIntOrNull() ?: (i + 1),
+                name = o.s("name").trim(),
+                logo = o.s("stream_icon").cleanUrl(),
+                categoryId = o.s("category_id"),
+                archive = o.s("tv_archive").let { it == "1" || it.equals("true", true) },
+                archiveDays = o.s("tv_archive_duration").toIntOrNull() ?: 0
             )
         }
         return out
@@ -188,27 +192,27 @@ class Xtream(
 
     /** Programme en cours + suivants (léger). */
     fun shortEpg(streamId: Int, limit: Int = 4): List<Program> =
-        parseEpg(getJson(api("get_short_epg", "stream_id" to streamId, "limit" to limit)))
+        parseEpg(getJson(api("get_short_epg", "stream_id" to streamId, "limit" to limit), attempts = 2, timeoutMs = 8_000))
 
     /** Grille complète : passé (replay) + à venir. */
     fun fullEpg(streamId: Int): List<Program> =
-        parseEpg(getJson(api("get_simple_data_table", "stream_id" to streamId)))
+        parseEpg(getJson(api("get_simple_data_table", "stream_id" to streamId), attempts = 2, timeoutMs = 10_000))
 
     private fun parseEpg(json: Any): List<Program> {
         val a = (json as? JSONObject)?.optJSONArray("epg_listings") ?: (json as? JSONArray) ?: return emptyList()
         val out = ArrayList<Program>(a.length())
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val start = o.optString("start_timestamp").toLongOrNull()?.times(1000) ?: continue
-            val end = (o.optString("stop_timestamp").ifBlank { o.optString("end_timestamp") })
+            val start = o.s("start_timestamp").toLongOrNull()?.times(1000) ?: continue
+            val end = (o.s("stop_timestamp").ifBlank { o.s("end_timestamp") })
                 .toLongOrNull()?.times(1000) ?: continue
             if (end <= start) continue
             out += Program(
-                title = b64(o.optString("title")).ifBlank { "Programme" },
-                description = b64(o.optString("description")),
+                title = b64(o.s("title")).ifBlank { "Programme" },
+                description = b64(o.s("description")),
                 start = start, end = end,
-                hasArchive = o.optString("has_archive") == "1",
-                startServer = o.optString("start").takeIf { it.length >= 16 }
+                hasArchive = o.s("has_archive").let { it == "1" || it.equals("true", true) },
+                startServer = o.s("start").takeIf { it.length >= 16 }
             )
         }
         out.sortBy { it.start }
@@ -224,11 +228,11 @@ class Xtream(
         val out = ArrayList<Movie>(a.length())
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val id = o.optString("stream_id").toIntOrNull() ?: continue
+            val id = o.s("stream_id").toIntOrNull() ?: continue
             out += Movie(
-                id, o.optString("name").trim(), o.optString("stream_icon").cleanUrl(),
-                o.optString("category_id"), o.optString("rating").cleanRating(),
-                o.optString("container_extension").ifBlank { "mp4" }
+                id, o.s("name").trim(), o.s("stream_icon").cleanUrl(),
+                o.s("category_id"), o.s("rating").cleanRating(),
+                o.s("container_extension").ifBlank { "mp4" }
             )
         }
         return out
@@ -239,16 +243,16 @@ class Xtream(
         val info = o.optJSONObject("info") ?: JSONObject()
         val data = o.optJSONObject("movie_data") ?: JSONObject()
         return MovieInfo(
-            plot = info.optString("plot").ifBlank { info.optString("description") }.trim(),
-            genre = info.optString("genre"),
-            year = info.optString("releasedate").take(4).ifBlank { info.optString("year") },
-            duration = info.optString("duration"),
-            rating = info.optString("rating").cleanRating(),
+            plot = info.s("plot").ifBlank { info.s("description") }.trim(),
+            genre = info.s("genre"),
+            year = info.s("releasedate").take(4).ifBlank { info.s("year") },
+            duration = info.s("duration"),
+            rating = info.s("rating").cleanRating(),
             backdrop = firstUrl(info.opt("backdrop_path")),
-            poster = info.optString("movie_image").cleanUrl() ?: info.optString("cover_big").cleanUrl(),
-            cast = info.optString("cast").ifBlank { info.optString("actors") },
-            director = info.optString("director"),
-            ext = data.optString("container_extension").ifBlank { "mp4" }
+            poster = info.s("movie_image").cleanUrl() ?: info.s("cover_big").cleanUrl(),
+            cast = info.s("cast").ifBlank { info.s("actors") },
+            director = info.s("director"),
+            ext = data.s("container_extension").ifBlank { "mp4" }
         )
     }
 
@@ -260,10 +264,10 @@ class Xtream(
         val out = ArrayList<Series>(a.length())
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val id = o.optString("series_id").toIntOrNull() ?: continue
+            val id = o.s("series_id").toIntOrNull() ?: continue
             out += Series(
-                id, o.optString("name").trim(), o.optString("cover").cleanUrl(),
-                o.optString("category_id"), o.optString("rating").cleanRating(), o.optString("plot")
+                id, o.s("name").trim(), o.s("cover").cleanUrl(),
+                o.s("category_id"), o.s("rating").cleanRating(), o.s("plot")
             )
         }
         return out
@@ -277,18 +281,18 @@ class Xtream(
             if (arr == null) return
             for (i in 0 until arr.length()) {
                 val e = arr.optJSONObject(i) ?: continue
-                val eid = e.optString("id")
+                val eid = e.s("id")
                 if (eid.isBlank()) continue
-                val season = e.optString("season").toIntOrNull() ?: seasonHint
+                val season = e.s("season").toIntOrNull() ?: seasonHint
                 val ei = e.optJSONObject("info") ?: JSONObject()
                 seasons.getOrPut(season) { ArrayList() } += Episode(
                     id = eid, season = season,
-                    number = e.optString("episode_num").toIntOrNull() ?: (i + 1),
-                    title = e.optString("title").trim(),
-                    ext = e.optString("container_extension").ifBlank { "mp4" },
-                    plot = ei.optString("plot"),
-                    image = ei.optString("movie_image").cleanUrl(),
-                    durationSec = ei.optString("duration_secs").toIntOrNull() ?: 0
+                    number = e.s("episode_num").toIntOrNull() ?: (i + 1),
+                    title = e.s("title").trim(),
+                    ext = e.s("container_extension").ifBlank { "mp4" },
+                    plot = ei.s("plot"),
+                    image = ei.s("movie_image").cleanUrl(),
+                    durationSec = ei.s("duration_secs").toIntOrNull() ?: 0
                 )
             }
         }
@@ -303,10 +307,10 @@ class Xtream(
         }
         seasons.values.forEach { list -> list.sortBy { it.number } }
         return SeriesInfo(
-            plot = info.optString("plot").trim(), genre = info.optString("genre"),
-            year = info.optString("releaseDate").ifBlank { info.optString("release_date") }.take(4),
-            rating = info.optString("rating").cleanRating(),
-            backdrop = firstUrl(info.opt("backdrop_path")), cover = info.optString("cover").cleanUrl(),
+            plot = info.s("plot").trim(), genre = info.s("genre"),
+            year = info.s("releaseDate").ifBlank { info.s("release_date") }.take(4),
+            rating = info.s("rating").cleanRating(),
+            backdrop = firstUrl(info.opt("backdrop_path")), cover = info.s("cover").cleanUrl(),
             seasons = seasons
         )
     }
@@ -349,11 +353,15 @@ class Xtream(
     }
 
     private fun firstUrl(v: Any?): String? = when (v) {
-        is JSONArray -> (0 until v.length()).asSequence().map { v.optString(it).cleanUrl() }.firstOrNull { it != null }
+        is JSONArray -> (0 until v.length()).asSequence().map { v.s(it).cleanUrl() }.firstOrNull { it != null }
         is String -> v.cleanUrl()
         else -> null
     }
 }
+
+/** Comme optString, mais une valeur JSON null donne "" (et pas le texte "null"). */
+private fun JSONObject.s(key: String): String = if (isNull(key)) "" else optString(key).trim()
+private fun JSONArray.s(index: Int): String = if (isNull(index)) "" else optString(index).trim()
 
 private val BASE64 = Regex("^[A-Za-z0-9+/\\r\\n]+={0,2}$")
 

@@ -12,7 +12,9 @@ import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
+import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import ch.ilyas.iptvtv.core.Net
@@ -47,24 +49,32 @@ object PlayerFactory {
 
         val mediaSources = DefaultMediaSourceFactory(dataSource, extractors)
             // Plus d'essais automatiques avant d'abandonner un segment.
-            .setLoadErrorHandlingPolicy(DefaultLoadErrorHandlingPolicy(if (mode == Mode.VOD) 8 else 6))
+            .setLoadErrorHandlingPolicy(IptvErrorPolicy(if (mode == Mode.VOD) 8 else 6))
 
         val loadControl = when (mode) {
             Mode.LIVE -> DefaultLoadControl.Builder()
                 .setBufferDurationsMs(20_000, 50_000, 1_500, 3_000)
+                .setPrioritizeTimeOverSizeThresholds(true)
+            // Films/séries : grosse réserve, mais plafonnée en mémoire (box TV à 1–2 Go).
             Mode.VOD -> DefaultLoadControl.Builder()
                 .setBufferDurationsMs(30_000, 120_000, 2_500, 5_000)
-                .setBackBuffer(30_000, true)
+                .setTargetBufferBytes(64 * 1024 * 1024)
+                .setPrioritizeTimeOverSizeThresholds(false)
+                .setBackBuffer(15_000, false)
             Mode.PREVIEW -> DefaultLoadControl.Builder()
                 .setBufferDurationsMs(8_000, 20_000, 1_000, 2_000)
-        }.setPrioritizeTimeOverSizeThresholds(true).build()
+                .setPrioritizeTimeOverSizeThresholds(true)
+        }.build()
 
         val trackSelector = DefaultTrackSelector(context).apply {
             val p = buildUponParameters()
                 .setPreferredAudioLanguages("fr", "fre", "fra")
                 .setPreferredTextLanguages("fr", "fre", "fra")
                 .setExceedRendererCapabilitiesIfNecessary(true)
-            if (mode == Mode.PREVIEW) p.setMaxVideoSize(1280, 720)
+            if (mode == Mode.PREVIEW) {
+                p.setMaxVideoSize(1280, 720)
+                p.setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true) // aperçu muet : pas de décodage audio
+            }
             setParameters(p)
         }
 
@@ -102,14 +112,29 @@ object PlayerFactory {
             path.endsWith(".mpd") -> b.setMimeType(MimeTypes.APPLICATION_MPD)
         }
         if (live) {
+            // Pas de décalage cible imposé : Media3 garde ~3 segments de marge, ce qui
+            // laisse le tampon se remplir (moins de coupures avec des segments de 10 s).
             b.setLiveConfiguration(
                 MediaItem.LiveConfiguration.Builder()
-                    .setTargetOffsetMs(8_000)
                     .setMinPlaybackSpeed(0.97f)
                     .setMaxPlaybackSpeed(1.03f)
                     .build()
             )
         }
         return b.build()
+    }
+
+    /**
+     * Ne réessaie pas en boucle quand le serveur refuse (identifiants, limite d'écrans, contenu absent) :
+     * insister ferait bloquer le compte. Le [Reconnector] gère ces cas avec des délais plus longs.
+     */
+    private class IptvErrorPolicy(retries: Int) : DefaultLoadErrorHandlingPolicy(retries) {
+        override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
+            val e = info.exception
+            if (e is HttpDataSource.InvalidResponseCodeException && e.responseCode in 400..599 && e.responseCode != 503) {
+                return C.TIME_UNSET
+            }
+            return super.getRetryDelayMsFor(info)
+        }
     }
 }

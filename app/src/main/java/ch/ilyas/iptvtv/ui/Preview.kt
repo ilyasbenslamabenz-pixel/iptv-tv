@@ -70,6 +70,7 @@ class Preview(private val context: Context) {
             override fun onRenderedFirstFrame() { onVideoVisible?.invoke(true) }
             override fun onPlaybackStateChanged(state: Int) {
                 if (state == Player.STATE_IDLE) onVideoVisible?.invoke(false)
+                if (state == Player.STATE_ENDED) reconnector?.onUnexpectedEnd() // coupure côté serveur
             }
         })
         reconnector = Reconnector(context, p, { _, _ -> }) reload@{ attempt ->

@@ -112,8 +112,11 @@ class EpgGridView @JvmOverloads constructor(
             if (now - (requestedAt[ch.id] ?: 0L) > 5 * 60_000L) {
                 requestedAt[ch.id] = now
                 Repo.full(ch.id) {
-                    invalidate()
-                    if (focusedChannel()?.id == ch.id) notifyFocus()
+                    // Hors du dessin en cours (la réponse peut arriver tout de suite depuis le cache).
+                    post {
+                        invalidate()
+                        if (focusedChannel()?.id == ch.id) notifyFocus()
+                    }
                 }
             }
         }

@@ -12,5 +12,6 @@
     <color name="brand_blue">#FF378ADD</color>
     <color name="activated">#FF262626</color>
     <color name="highlight">#33FFFFFF</color>
+    <color name="dialog_focus">#FF3A3A3A</color>
     <color name="transparent">#00000000</color>
 </resources>
