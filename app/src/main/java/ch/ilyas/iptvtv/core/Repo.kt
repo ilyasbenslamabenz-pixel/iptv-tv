@@ -154,6 +154,44 @@ object Repo {
      * Charge une fois la liste complète des films et séries (gardée 6 h en cache disque).
      * [done] sur le thread principal ; false si le serveur n'a pas répondu.
      */
+    private val indexFile get() = java.io.File(appContext.cacheDir, "search_index.tsv")
+
+    /** Relit l'index léger enregistré (quelques dixièmes de seconde, même avec des dizaines de milliers de titres). */
+    private fun readIndexFile(): List<SearchItem>? = try {
+        val f = indexFile
+        if (!f.exists() || System.currentTimeMillis() - f.lastModified() > 24 * 3600_000L) null
+        else f.bufferedReader().useLines { lines ->
+            lines.mapNotNull { l ->
+                val c = l.split('\t')
+                if (c.size < 7) null else SearchItem(
+                    if (c[0] == "M") SearchItem.Kind.MOVIE else SearchItem.Kind.SERIES,
+                    c[1].toIntOrNull() ?: return@mapNotNull null, c[2], c[3].ifBlank { null }, c[4], c[5], c[6]
+                )
+            }.toList()
+        }.takeIf { it.isNotEmpty() }
+    } catch (e: Exception) { null }
+
+    private fun writeIndexFile(items: List<SearchItem>) {
+        try {
+            fun clean(s: String) = s.replace('\t', ' ').replace('\n', ' ').replace('\r', ' ')
+            val tmp = java.io.File(indexFile.path + ".tmp")
+            tmp.bufferedWriter().use { w ->
+                items.forEach { i ->
+                    w.append(if (i.kind == SearchItem.Kind.MOVIE) "M" else "S").append('\t')
+                        .append(i.id.toString()).append('\t').append(clean(i.name)).append('\t')
+                        .append(i.image ?: "").append('\t').append(clean(i.subtitle)).append('\t')
+                        .append(i.ext).append('\t').append(i.norm).append('\n')
+                }
+            }
+            tmp.renameTo(indexFile)
+        } catch (e: Exception) { /* facultatif */ }
+    }
+
+    /** Prépare la recherche en arrière-plan (appelé au démarrage). */
+    fun preloadSearch() {
+        if (vodIndex == null) loadVodIndex { }
+    }
+
     fun loadVodIndex(done: (Boolean) -> Unit) {
         if (vodIndex != null) { done(true); return }
         synchronized(indexWaiters) { indexWaiters.add(done) }
@@ -161,6 +199,15 @@ object Repo {
         vodIndexLoading = true
         val gen = indexGen
         Async.io.execute {
+            // 1) Index déjà enregistré : disponible tout de suite.
+            readIndexFile()?.let { saved ->
+                if (gen != indexGen) return@execute
+                vodIndex = saved
+                vodIndexLoading = false
+                val waiters = synchronized(indexWaiters) { indexWaiters.toList().also { indexWaiters.clear() } }
+                Async.main.post { waiters.forEach { it(true) } }
+                return@execute
+            }
             val out = ArrayList<SearchItem>()
             var ok = true
             try {
@@ -181,7 +228,7 @@ object Repo {
             } catch (e: Exception) { ok = false }
             if (gen != indexGen) return@execute // identifiants changés entre-temps : résultat périmé
             // Index complet seulement : si films ou séries ont échoué, on réessaiera plus tard.
-            if (ok && out.isNotEmpty()) vodIndex = out
+            if (ok && out.isNotEmpty()) { vodIndex = out; writeIndexFile(out) }
             vodIndexLoading = false
             val waiters = synchronized(indexWaiters) { indexWaiters.toList().also { indexWaiters.clear() } }
             val partial = out.toList()
@@ -299,6 +346,7 @@ object Repo {
         channels = emptyList(); liveCategories = emptyList(); account = null; loaded = false
         vodIndex = null
         partialIndex = null
+        try { java.io.File(context.applicationContext.cacheDir, "search_index.tsv").delete() } catch (e: Exception) { }
         indexGen++
         vodIndexLoading = false
         synchronized(indexWaiters) { indexWaiters.clear() }

@@ -33,6 +33,10 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
         val resume: Prefs.Resume? = null, val ext: String = ""
     )
 
+    private fun favKey(id: Int) = if (kind == Kind.MOVIES) Favorites.movieKey(id) else Favorites.seriesKey(id)
+    private fun favorites(): List<Prefs.VodFav> =
+        main.prefs.vodFavorites().filter { it.kind == if (kind == Kind.MOVIES) "movie" else "series" }
+
     private val cats: ListView = find(R.id.vod_cats)
     private val grid: GridView = find(R.id.vod_grid)
     private val header: TextView = find(R.id.vod_header)
@@ -98,6 +102,19 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
         grid.onItemClickListener = AdapterView.OnItemClickListener { _, _, pos, _ ->
             posterAdapter.items.getOrNull(pos)?.let { open(it) }
         }
+        // Appui long sur OK : ajouter / retirer des favoris.
+        grid.onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ ->
+            val p = posterAdapter.items.getOrNull(pos) ?: return@OnItemLongClickListener true
+            if (p.resume != null) return@OnItemLongClickListener true
+            val hadFavs = favorites().isNotEmpty()
+            val fav = if (kind == Kind.MOVIES) Favorites.toggleMovie(main, p.id, p.title, p.image, p.ext)
+            else Favorites.toggleSeries(main, p.id, p.title, p.image)
+            Favorites.toast(main, p.title, fav)
+            if (currentCat == FAV) showCategory(FAV, keepPosition = pos) else posterAdapter.notifyDataSetChanged()
+            if (hadFavs != favorites().isNotEmpty()) rebuildCategoryList()
+            true
+        }
+        posterAdapter.isFavorite = { p -> p.resume == null && main.prefs.isVodFavorite(favKey(p.id)) }
         grid.setOnKeyListener { _, keyCode, event ->
             // Gauche sur la première colonne : retour aux catégories.
             val cols = grid.numColumns.coerceAtLeast(1)
@@ -109,12 +126,13 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
 
     override fun onShow() {
         if (!loadedCategories) loadCategories()
-        else if (currentCat == RESUME) showCategory(RESUME) // la liste "en cours" a pu changer
+        else {
+            rebuildCategoryList() // "En cours" et "Favoris" ont pu changer
+            if (currentCat == RESUME || currentCat == FAV) showCategory(currentCat!!) else posterAdapter.notifyDataSetChanged()
+        }
     }
 
-    override fun onResume() {
-        if (currentCat == RESUME) showCategory(RESUME)
-    }
+    override fun onResume() = onShow()
 
     override fun focusDefault() {
         if (posterAdapter.count > 0) grid.requestFocus() else cats.requestFocus()
@@ -139,12 +157,8 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
             r.onSuccess { list ->
                 loadedCategories = true
                 categories = list
-                val ids = ArrayList<String>()
-                val rows = ArrayList<TextListAdapter.Row>()
-                if (resumeItems().isNotEmpty()) { ids += RESUME; rows += TextListAdapter.Row("En cours") }
-                list.forEach { ids += it.id; rows += TextListAdapter.Row(it.name) }
-                catIds = ids
-                catAdapter.items = rows
+                rebuildCategoryList()
+                val ids = catIds
                 if (ids.isEmpty()) {
                     empty.visibility = View.VISIBLE
                     empty.text = if (kind == Kind.MOVIES) "Aucun film dans ton abonnement." else "Aucune série dans ton abonnement."
@@ -156,13 +170,35 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
         }
     }
 
-    private fun showCategory(id: String) {
+    /** Liste des catégories : "En cours" et "★ Favoris" en tête quand ils ne sont pas vides. */
+    private fun rebuildCategoryList() {
+        val ids = ArrayList<String>()
+        val rows = ArrayList<TextListAdapter.Row>()
+        if (resumeItems().isNotEmpty()) { ids += RESUME; rows += TextListAdapter.Row("En cours") }
+        if (favorites().isNotEmpty()) { ids += FAV; rows += TextListAdapter.Row("★  Favoris", "${favorites().size}") }
+        categories.forEach { ids += it.id; rows += TextListAdapter.Row(it.name) }
+        catIds = ids
+        catAdapter.items = rows
+        if (currentCat != null && currentCat !in ids && ids.isNotEmpty()) showCategory(ids.first())
+        else currentCat?.let { TvList.activate(cats, ids.indexOf(it)) }
+    }
+
+    private fun showCategory(id: String, keepPosition: Int = 0) {
         currentCat = id
         TvList.activate(cats, catIds.indexOf(id))
-        header.text = if (id == RESUME) "En cours" else categories.firstOrNull { it.id == id }?.name ?: ""
+        header.text = when (id) {
+            RESUME -> "En cours"
+            FAV -> "★  Favoris"
+            else -> categories.firstOrNull { it.id == id }?.name ?: ""
+        }
         empty.visibility = View.GONE
         if (id == RESUME) {
             setPosters(resumeItems().mapIndexed { i, r -> Poster(i, r.title, r.image, "", r) })
+            return
+        }
+        if (id == FAV) {
+            setPosters(favorites().map { f -> Poster(f.id, f.title, f.image, "", ext = f.ext) }, keepPosition)
+            if (posterAdapter.count == 0) cats.requestFocus()
             return
         }
         cache[id]?.let { setPosters(it); return }
@@ -181,11 +217,11 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
         }
     }
 
-    private fun setPosters(list: List<Poster>) {
+    private fun setPosters(list: List<Poster>, position: Int = 0) {
         posterAdapter.items = list
         header.text = header.text.toString().substringBefore("  ·") + "  ·  ${list.size}"
         lastSelected = null
-        grid.setSelection(0)
+        grid.setSelection(position.coerceAtMost((list.size - 1).coerceAtLeast(0)))
         if (list.isEmpty()) {
             empty.visibility = View.VISIBLE
             empty.text = "Catégorie vide."
@@ -203,6 +239,7 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
 
     companion object {
         private const val RESUME = "__resume__"
+        private const val FAV = "__fav__"
     }
 }
 
@@ -212,6 +249,7 @@ class PosterAdapter(private val context: Context) : BaseAdapter() {
         set(v) { field = v; notifyDataSetChanged() }
 
     private val maxPx = context.dp(200)
+    var isFavorite: (VodScreen.Poster) -> Boolean = { false }
 
     override fun getCount() = items.size
     override fun getItem(position: Int) = items[position]
@@ -222,6 +260,7 @@ class PosterAdapter(private val context: Context) : BaseAdapter() {
         val title: TextView = v.findViewById(R.id.poster_title)
         val rating: TextView = v.findViewById(R.id.poster_rating)
         val progress: ProgressBar = v.findViewById(R.id.poster_progress)
+        val fav: View = v.findViewById(R.id.poster_fav)
     }
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
@@ -230,6 +269,7 @@ class PosterAdapter(private val context: Context) : BaseAdapter() {
         val p = items[position]
         v.scaleX = 1f; v.scaleY = 1f
         h.title.text = p.title
+        h.fav.visibility = if (isFavorite(p)) View.VISIBLE else View.GONE
         if (p.rating.isBlank()) h.rating.visibility = View.GONE else { h.rating.visibility = View.VISIBLE; h.rating.text = "★ ${p.rating}" }
         val r = p.resume
         if (r != null && r.duration > 0) {

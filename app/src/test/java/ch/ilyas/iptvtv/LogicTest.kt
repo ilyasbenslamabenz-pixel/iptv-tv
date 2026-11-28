@@ -67,6 +67,21 @@ class LogicTest {
     }
 
     @Test
+    fun vodFavorites_toggle_newestFirst() {
+        val p = Prefs.get(ctx)
+        val a = Prefs.VodFav("fav:movie:1", "movie", 1, "Film A", null, "mkv")
+        val b = Prefs.VodFav("fav:series:2", "series", 2, "Série B", "http://x/b.jpg", "")
+        assertTrue(p.toggleVodFavorite(a))
+        assertTrue(p.toggleVodFavorite(b))
+        assertEquals(listOf("fav:series:2", "fav:movie:1"), p.vodFavorites().map { it.key })
+        assertEquals("mkv", p.vodFavorites().last().ext)
+        assertFalse(p.toggleVodFavorite(a))
+        assertFalse(p.isVodFavorite("fav:movie:1"))
+        assertTrue(p.isVodFavorite("fav:series:2"))
+        p.toggleVodFavorite(b)
+    }
+
+    @Test
     fun recents_mostRecentFirst_noDuplicates() {
         val p = Prefs.get(ctx)
         p.pushRecentChannel(1); p.pushRecentChannel(2); p.pushRecentChannel(1)

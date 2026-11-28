@@ -88,6 +88,14 @@ key DPAD_CENTER; sleep 3
 key BACK; sleep 3; shot retour_fiche_film
 crashcheck films
 
+# --- Favoris films : appui long sur une affiche puis catégorie "★ Favoris"
+goto_tab 4
+key DPAD_DOWN; sleep 2; key DPAD_RIGHT; sleep 1
+longok; sleep 1; shot films_favori_ajoute
+key DPAD_LEFT; sleep 1; key DPAD_UP DPAD_UP DPAD_UP; sleep 2; shot films_categorie_favoris
+key DPAD_RIGHT; sleep 2; shot films_favoris_grille
+crashcheck favoris
+
 # --- Séries
 goto_tab 5; shot series
 key DPAD_DOWN; sleep 2; key DPAD_CENTER; sleep 6; shot fiche_serie
@@ -110,6 +118,7 @@ key DPAD_DOWN; sleep 1; shot recherche_resultat_selectionne
 key DPAD_CENTER; sleep 5; shot recherche_ouvre_fiche
 key BACK; sleep 2
 adb shell input text "serie"; sleep 3; shot recherche_serie
+key DPAD_DOWN; sleep 1; longok; sleep 1; shot recherche_favori_appui_long
 crashcheck recherche
 
 # --- Chaîne refusée par le serveur (403) : message clair, pas d'acharnement

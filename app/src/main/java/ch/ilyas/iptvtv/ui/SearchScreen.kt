@@ -30,7 +30,8 @@ class SearchScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
     private val status: TextView = find(R.id.search_status)
     private val list: ListView = find(R.id.search_results)
     private val adapter = SearchAdapter(main)
-    private val debounce = Debouncer(350)
+    private val debounce = Debouncer(200)
+    private var searchGen = 0
     private var indexState = "idle" // idle, loading, ready, failed
 
     init {
@@ -44,8 +45,7 @@ class SearchScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
         })
         input.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
-                debounce.cancel(); runSearch(); hideKeyboard()
-                if (adapter.hasResults()) list.requestFocus()
+                debounce.cancel(); runSearch(focusResults = true); hideKeyboard()
                 true
             } else false
         }
@@ -57,6 +57,14 @@ class SearchScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
         voice.setOnClickListener { main.startVoiceSearch() }
         list.onItemClickListener = AdapterView.OnItemClickListener { _, _, pos, _ ->
             (adapter.getItem(pos) as? SearchItem)?.let { open(it) }
+        }
+        // Appui long sur OK : ajouter / retirer des favoris (chaîne, film ou série).
+        list.onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ ->
+            val item = adapter.getItem(pos) as? SearchItem ?: return@OnItemLongClickListener true
+            val fav = Favorites.toggle(main, item)
+            adapter.notifyDataSetChanged()
+            Favorites.toast(main, item.name, fav)
+            true
         }
         list.setOnKeyListener { _, keyCode, event ->
             // Haut sur le premier résultat : retour au champ de recherche.
@@ -86,8 +94,7 @@ class SearchScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
         input.setText(text)
         input.setSelection(text.length)
         debounce.cancel()
-        runSearch()
-        if (adapter.hasResults()) { list.requestFocus(); list.setSelection(adapter.firstEnabled()) }
+        runSearch(focusResults = true)
     }
 
     private fun loadIndex() {
@@ -99,13 +106,22 @@ class SearchScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
         }
     }
 
-    private fun runSearch() {
+    /** La recherche tourne en arrière-plan : la saisie reste fluide même avec des milliers de titres. */
+    private fun runSearch(focusResults: Boolean = false) {
         val q = input.text.toString()
-        val results = if (q.isBlank()) emptyList() else Repo.search(q)
+        val gen = ++searchGen
+        if (q.isBlank()) { showResults(emptyList(), focusResults); return }
+        ch.ilyas.iptvtv.core.Async.run({ gen == searchGen }, { Repo.search(q) }) { r ->
+            showResults(r.getOrDefault(emptyList()), focusResults)
+        }
+    }
+
+    private fun showResults(results: List<SearchItem>, focusResults: Boolean) {
         adapter.setResults(results)
         list.isFocusable = adapter.hasResults()
         list.setSelection(0)
         updateStatus()
+        if (focusResults && adapter.hasResults()) { list.requestFocus(); list.setSelection(adapter.firstEnabled()) }
     }
 
     private fun updateStatus() {
@@ -181,6 +197,7 @@ class SearchAdapter(private val context: Context) : BaseAdapter() {
         val v = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_search_row, parent, false)
         val img = v.findViewById<ImageView>(R.id.sr_image)
         v.findViewById<TextView>(R.id.sr_title).text = item.name
+        v.findViewById<View>(R.id.sr_fav).visibility = if (Favorites.isFavorite(context, item)) View.VISIBLE else View.GONE
         v.findViewById<TextView>(R.id.sr_subtitle).text = item.subtitle
         val lp = img.layoutParams
         if (item.kind == SearchItem.Kind.CHANNEL) {

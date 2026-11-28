@@ -61,6 +61,36 @@ class Prefs private constructor(context: Context) {
         return now
     }
 
+    // ---- Favoris films et séries ----
+    data class VodFav(val key: String, val kind: String, val id: Int, val title: String, val image: String?, val ext: String)
+
+    fun vodFavorites(): List<VodFav> {
+        val arr = try { JSONArray(sp.getString("vod_favs", "[]")) } catch (e: Exception) { JSONArray() }
+        return (0 until arr.length()).mapNotNull { i ->
+            val o = arr.optJSONObject(i) ?: return@mapNotNull null
+            VodFav(o.optString("k"), o.optString("kind"), o.optInt("id"), o.optString("t"),
+                o.optString("i").ifBlank { null }, o.optString("e"))
+        }
+    }
+
+    fun isVodFavorite(key: String) = vodFavorites().any { it.key == key }
+
+    /** @return true si l'élément est maintenant en favori (les plus récents en premier). */
+    fun toggleVodFavorite(f: VodFav): Boolean {
+        val list = vodFavorites().toMutableList()
+        val removed = list.removeAll { it.key == f.key }
+        if (!removed) list.add(0, f)
+        val arr = JSONArray()
+        list.take(300).forEach {
+            arr.put(JSONObject().apply {
+                put("k", it.key); put("kind", it.kind); put("id", it.id); put("t", it.title)
+                put("i", it.image ?: ""); put("e", it.ext)
+            })
+        }
+        sp.edit().putString("vod_favs", arr.toString()).apply()
+        return !removed
+    }
+
     // ---- Chaînes récentes (les plus récentes d'abord) ----
     fun recentChannels(): List<Int> =
         sp.getString("recents", "")!!.split(',').mapNotNull { it.toIntOrNull() }

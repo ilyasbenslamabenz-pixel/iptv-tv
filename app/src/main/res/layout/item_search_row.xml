@@ -55,4 +55,13 @@
             android:textColor="@color/text_on_select_muted"
             android:textSize="13sp" />
     </LinearLayout>
+
+    <ImageView
+        android:id="@+id/sr_fav"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="12dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_star"
+        android:visibility="gone" />
 </LinearLayout>

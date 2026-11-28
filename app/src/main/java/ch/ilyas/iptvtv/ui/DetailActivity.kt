@@ -41,6 +41,7 @@ class DetailActivity : Activity() {
     private lateinit var extra: TextView
     private lateinit var play: TextView
     private lateinit var restart: TextView
+    private lateinit var favButton: TextView
     private lateinit var seasonsBox: View
     private lateinit var seasonTabs: LinearLayout
     private lateinit var episodes: ListView
@@ -69,6 +70,7 @@ class DetailActivity : Activity() {
         extra = findViewById(R.id.detail_extra)
         play = findViewById(R.id.detail_play)
         restart = findViewById(R.id.detail_restart)
+        favButton = findViewById(R.id.detail_fav)
         seasonsBox = findViewById(R.id.detail_seasons_box)
         seasonTabs = findViewById(R.id.detail_seasons)
         episodes = findViewById(R.id.detail_episodes)
@@ -79,6 +81,15 @@ class DetailActivity : Activity() {
         Images.load(backdrop, image, dp(480))
         play.scaleOnFocus(1.05f)
         restart.scaleOnFocus(1.05f)
+        favButton.scaleOnFocus(1.05f)
+        refreshFavButton()
+        favButton.setOnClickListener {
+            val fav = if (kind == VodScreen.Kind.MOVIES)
+                Favorites.toggleMovie(this, id, name, image, movieUrl?.substringAfterLast('.') ?: intent.getStringExtra(EXTRA_EXT).orEmpty())
+            else Favorites.toggleSeries(this, id, name, image)
+            Favorites.toast(this, name, fav)
+            refreshFavButton()
+        }
         play.visibility = View.INVISIBLE
         restart.visibility = View.GONE
         seasonsBox.visibility = View.GONE
@@ -98,11 +109,13 @@ class DetailActivity : Activity() {
             extra.visibility = View.GONE
             poster.layoutParams = poster.layoutParams.apply { width = dp(110); height = dp(165) }
             title.textSize = 30f
-            play.setOnKeyListener { _, keyCode, event ->
+            val toSeasons = View.OnKeyListener { _, keyCode, event ->
                 if (event.action == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_DPAD_DOWN && seasonTabs.childCount > 0) {
                     seasonTabs.getChildAt(season)?.requestFocus(); true
                 } else false
             }
+            play.setOnKeyListener(toSeasons)
+            favButton.setOnKeyListener(toSeasons)
         }
         if (kind == VodScreen.Kind.MOVIES) loadMovie() else loadSeries()
     }
@@ -115,6 +128,11 @@ class DetailActivity : Activity() {
     override fun onDestroy() {
         alive = false
         super.onDestroy()
+    }
+
+    private fun refreshFavButton() {
+        val key = if (kind == VodScreen.Kind.MOVIES) Favorites.movieKey(id) else Favorites.seriesKey(id)
+        favButton.text = if (prefs.isVodFavorite(key)) "★   Dans mes favoris" else "☆   Ajouter aux favoris"
     }
 
     // ---------------- Film ----------------

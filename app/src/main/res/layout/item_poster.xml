@@ -31,6 +31,18 @@
             android:paddingBottom="3dp"
             android:textSize="11sp" />
 
+        <ImageView
+            android:id="@+id/poster_fav"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="6dp"
+            android:background="@drawable/badge_bg"
+            android:contentDescription="@null"
+            android:padding="3dp"
+            android:src="@drawable/ic_star"
+            android:visibility="gone" />
+
         <ProgressBar
             android:id="@+id/poster_progress"
             style="@style/ThinProgress"

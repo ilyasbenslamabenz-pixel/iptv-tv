@@ -40,6 +40,7 @@ class HomeScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layout.
     private sealed class Entry(val key: String) {
         class Live(val channel: Channel, val list: List<Channel>, val categoryId: String) : Entry("c${channel.id}")
         class Resume(val r: Prefs.Resume) : Entry("r${r.key}")
+        class Fav(val f: Prefs.VodFav) : Entry("f${f.key}")
     }
 
     private var focusedKey: String? = null
@@ -97,6 +98,8 @@ class HomeScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layout.
         if (favs.isNotEmpty()) addRow("Favoris", favs.take(40).map { Entry.Live(it, favs, Repo.CAT_FAV) })
         val resumes = main.prefs.resumeList()
         if (resumes.isNotEmpty()) addRow("Films et séries en cours", resumes.take(20).map { Entry.Resume(it) })
+        val vodFavs = main.prefs.vodFavorites()
+        if (vodFavs.isNotEmpty()) addRow("Mes films et séries favoris", vodFavs.take(30).map { Entry.Fav(it) })
 
         // Puis les catégories : la dernière utilisée en premier.
         val cats = Repo.liveCategories
@@ -146,6 +149,13 @@ class HomeScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layout.
                 bar.visibility = View.GONE
                 Images.load(logo, e.channel.logo, tileLogoPx)
             }
+            is Entry.Fav -> {
+                name.text = e.f.title
+                num.visibility = View.GONE
+                logo.visibility = View.GONE
+                bar.visibility = View.GONE
+                Images.load(image, e.f.image, main.dp(240))
+            }
             is Entry.Resume -> {
                 name.text = e.r.title
                 num.visibility = View.GONE
@@ -171,6 +181,7 @@ class HomeScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layout.
         when (e) {
             is Entry.Live -> showChannel(e.channel)
             is Entry.Resume -> showResume(e.r)
+            is Entry.Fav -> showFav(e.f)
         }
     }
 
@@ -220,8 +231,25 @@ class HomeScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layout.
         progress.progress = if (r.duration > 0) (r.position * 1000 / r.duration).toInt() else 0
     }
 
+    private fun showFav(f: Prefs.VodFav) {
+        heroChannelId = -1
+        main.preview.stop()
+        bigLogo.visibility = View.GONE
+        backdrop.visibility = View.VISIBLE
+        Images.load(backdrop, f.image, main.dp(480))
+        badge.text = if (f.kind == "movie") "★  FILM FAVORI" else "★  SÉRIE FAVORITE"
+        badge.setTextColor(main.getColorCompat(R.color.live))
+        title.text = f.title
+        meta.text = "OK pour ouvrir la fiche"
+        progress.visibility = View.INVISIBLE
+    }
+
     private fun open(e: Entry) {
         when (e) {
+            is Entry.Fav -> main.openDetail(
+                if (e.f.kind == "movie") VodScreen.Kind.MOVIES else VodScreen.Kind.SERIES,
+                e.f.id, e.f.title, e.f.image, e.f.ext
+            )
             is Entry.Live -> main.openLive(e.channel, e.list, e.categoryId)
             is Entry.Resume -> main.openMedia(listOf(PlayerActivity.Item(e.r.title, "", e.r.url, e.r.image, e.r.key)))
         }

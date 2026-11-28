@@ -92,6 +92,8 @@ class MainActivity : Activity() {
 
         select(Tab.HOME)
         content.post { screens[Tab.HOME]?.focusDefault() }
+        // Prépare la recherche films/séries en arrière-plan (prête quand on ouvre l'onglet).
+        Async.main.postDelayed({ if (!isFinishing) Repo.preloadSearch() }, 4_000)
     }
 
     private fun tabOf(v: View?): Tab? = if (v == null) null else tabViews.entries.firstOrNull { it.value === v }?.key
