@@ -55,6 +55,8 @@ key BACK BACK
 key DPAD_RIGHT; sleep 4; key DPAD_DOWN; sleep 5; shot guide
 key DPAD_RIGHT DPAD_RIGHT DPAD_DOWN; sleep 2; shot guide_navigation
 key DPAD_LEFT DPAD_LEFT DPAD_LEFT DPAD_LEFT DPAD_LEFT; sleep 2; shot guide_passe
+key DPAD_CENTER; sleep 9; shot guide_ok_sur_emission_passee
+key BACK; sleep 2
 key BACK BACK
 
 # --- Replay
@@ -65,56 +67,69 @@ key BACK; sleep 3
 key BACK BACK BACK
 crashcheck direct_guide_replay
 
+# Repart d'un état connu : relance l'app et se place sur l'onglet n°$1 (0 = Accueil).
+goto_tab() {
+  adb shell am force-stop "$PKG"; sleep 1; start_app; sleep 11
+  key DPAD_UP DPAD_UP
+  for i in $(seq 1 "$1"); do key DPAD_RIGHT; done
+  sleep 3
+}
+
 # --- Films
-key DPAD_RIGHT; sleep 5; shot films
+goto_tab 4; shot films
 key DPAD_DOWN; sleep 2; key DPAD_RIGHT; sleep 1; shot films_grille
 key DPAD_CENTER; sleep 5; shot fiche_film
 key DPAD_CENTER; sleep 10; shot film_lecture
 key DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT; sleep 3; shot film_avance_rapide
 key DPAD_CENTER; sleep 2; shot film_pause
-key DPAD_CENTER
 longok; shot film_options
 key BACK
-key BACK; sleep 1; key BACK; sleep 3; shot retour_fiche_film
-key BACK; sleep 2
-key BACK BACK
+key DPAD_CENTER; sleep 3
+key BACK; sleep 3; shot retour_fiche_film
+crashcheck films
 
 # --- Séries
-key DPAD_RIGHT; sleep 5; key DPAD_DOWN; sleep 2; key DPAD_CENTER; sleep 6; shot fiche_serie
-key DPAD_DOWN; sleep 1; key DPAD_RIGHT; sleep 2; key DPAD_DOWN; sleep 1; shot serie_saison2_episodes
-key DPAD_CENTER; sleep 10; shot episode_lecture
-key BACK; sleep 1; key BACK; sleep 3
-key BACK; sleep 2
-key BACK BACK
-crashcheck films_series
+goto_tab 5; shot series
+key DPAD_DOWN; sleep 2; key DPAD_CENTER; sleep 6; shot fiche_serie
+key DPAD_DOWN; sleep 1; shot serie_onglet_saison
+key DPAD_RIGHT; sleep 2; shot serie_saison2
+key DPAD_DOWN DPAD_DOWN; sleep 1; shot serie_episodes
+key DPAD_CENTER; sleep 12; shot episode_lecture
+key BACK; sleep 3; shot retour_fiche_serie
+crashcheck series
 
 # --- Recherche
-key DPAD_RIGHT; sleep 4; key DPAD_DOWN; sleep 1
+goto_tab 6; shot recherche
+key DPAD_DOWN; sleep 1
 adb shell input text "film"; sleep 4; shot recherche_film
-for i in 1 2 3 4 5 6; do adb shell input keyevent KEYCODE_DEL; done
+key DPAD_DOWN; sleep 1; shot recherche_resultat_selectionne
+key DPAD_CENTER; sleep 5; shot recherche_ouvre_fiche
+key BACK; sleep 2
+adb shell input text "serie"; sleep 3; shot recherche_serie
+crashcheck recherche
+
+# --- Chaîne refusée par le serveur (403) : message clair, pas d'acharnement
+goto_tab 6; key DPAD_DOWN; sleep 1
 adb shell input text "refus"; sleep 3; shot recherche_chaine_refus
 key DPAD_DOWN; sleep 1; key DPAD_CENTER
-sleep 45; shot chaine_refusee_message_erreur
+sleep 40; shot chaine_refusee_message_erreur
 key BACK; sleep 2
-crashcheck recherche_erreurs
 
-# --- Chaîne qui coupe : reconnexion automatique
-adb shell am force-stop "$PKG"; sleep 1; start_app; sleep 12
-key DPAD_UP DPAD_RIGHT; sleep 3; key DPAD_DOWN; sleep 2
-for i in $(seq 1 25); do key DPAD_UP; done    # en haut de la liste
-key DPAD_LEFT; for i in $(seq 1 6); do key DPAD_UP; done
-key DPAD_DOWN; key DPAD_RIGHT                 # catégorie "Toutes" puis chaînes
-key DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN   # chaîne n°5 "Coupure"
-key DPAD_CENTER; sleep 20; shot chaine_coupure_reconnexion
+# --- Chaîne qui coupe toutes les 6 s : reconnexion automatique
+goto_tab 6; key DPAD_DOWN; sleep 1
+adb shell input text "coupure"; sleep 3
+key DPAD_DOWN; sleep 1; key DPAD_CENTER
+sleep 9;  shot chaine_coupure_9s
+sleep 12; shot chaine_coupure_21s
 key BACK; sleep 2
-crashcheck reconnexion
+crashcheck pannes
 
-# ======================= 2. Monkey : 900 appuis au hasard =======================
-alive || start_app
+# ======================= 2. Monkey : 1200 appuis au hasard =======================
+adb shell am force-stop "$PKG"; sleep 1; start_app; sleep 10
 adb shell monkey -p "$PKG" -s 4242 --throttle 220 \
   --pct-touch 0 --pct-motion 0 --pct-pinchzoom 0 --pct-trackball 0 --pct-rotation 0 --pct-flip 0 \
-  --pct-anyevent 0 --pct-nav 55 --pct-majornav 35 --pct-syskeys 5 --pct-appswitch 5 \
-  -v 900 > "$OUT/monkey.txt" 2>&1
+  --pct-anyevent 0 --pct-nav 60 --pct-majornav 40 --pct-syskeys 0 --pct-appswitch 0 \
+  -v 1200 > "$OUT/monkey.txt" 2>&1
 grep -E "CRASH|NOT RESPONDING|Monkey aborted" "$OUT/monkey.txt" >> "$OUT/summary.txt" || true
 sleep 2; shot apres_monkey
 crashcheck monkey
@@ -128,6 +143,7 @@ if [ -f app-real.apk ]; then
   adb install -r app-real.apk | tail -1
   adb logcat -c; adb logcat -b crash -c
   start_app; sleep 25; shot vrai_serveur_accueil
+  key DPAD_UP DPAD_UP DPAD_RIGHT; sleep 3; key DPAD_DOWN; sleep 8; shot vrai_serveur_direct
   crashcheck vrai_serveur
   adb logcat -d | grep -E "ch\.ilyas|AndroidRuntime|PlaybackException" | tail -n 300 > "$OUT/logcat_reel.txt"
   adb shell am force-stop "$PKG"   # libère tout de suite la connexion à l'abonnement

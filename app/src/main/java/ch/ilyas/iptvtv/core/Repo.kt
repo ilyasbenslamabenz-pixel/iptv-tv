@@ -55,7 +55,22 @@ object Repo {
 
     private fun hasLiveCache() = java.io.File(appContext.cacheDir, "api_live_streams.json").exists()
 
-    private fun setLive(cats: List<Category>, list: List<Channel>) {
+    private val DECOR = Regex("-{3,}|#{3,}|={3,}|\\*{3,}|_{3,}|~{3,}")
+    private const val DECOR_CHARS = "▼▲►◄★☆●○◆◇■□▪▫═━─│║▬♦♥♠♣✦✧✪✯"
+
+    /**
+     * Fausses chaînes "séparateurs" que certains fournisseurs ajoutent dans la liste
+     * (ex. "▼●★ --- |FR| TNT FHD |FR| --- ★●▼") : elles n'ont pas de flux, on les masque.
+     */
+    fun isSeparator(name: String): Boolean {
+        val n = name.trim()
+        if (n.isEmpty() || DECOR.containsMatchIn(n)) return true
+        if (n.count { it in DECOR_CHARS } >= 2) return true
+        return n.none { it.isLetterOrDigit() }
+    }
+
+    private fun setLive(cats: List<Category>, all: List<Channel>) {
+        val list = all.filter { !isSeparator(it.name) }
         val grouped = list.groupBy { it.categoryId }
         byCategory = grouped
         byId = list.associateBy { it.id }

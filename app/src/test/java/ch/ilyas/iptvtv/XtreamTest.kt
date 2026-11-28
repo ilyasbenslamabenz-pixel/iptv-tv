@@ -3,7 +3,6 @@ package ch.ilyas.iptvtv
 import ch.ilyas.iptvtv.core.Net
 import ch.ilyas.iptvtv.core.Program
 import ch.ilyas.iptvtv.core.Xtream
-import com.sun.net.httpserver.HttpServer
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -16,7 +15,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
-import java.net.InetSocketAddress
 import java.nio.file.Files
 import java.util.Base64
 import java.util.TimeZone
@@ -31,31 +29,24 @@ import java.util.concurrent.atomic.AtomicInteger
 @Config(sdk = [33])
 class XtreamTest {
 
-    private lateinit var server: HttpServer
+    private lateinit var server: TinyHttpServer
     private val routes = HashMap<String, () -> Pair<Int, String>>()
     private val hits = AtomicInteger()
 
     @Before
     fun start() {
-        server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/") { ex ->
+        server = TinyHttpServer { path ->
             hits.incrementAndGet()
-            val q = ex.requestURI.rawQuery ?: ""
-            val action = Regex("action=([a-z_]+)").find(q)?.groupValues?.get(1) ?: "auth"
-            val (code, body) = routes[action]?.invoke() ?: (404 to "")
-            val bytes = body.toByteArray(Charsets.UTF_8)
-            ex.sendResponseHeaders(code, if (bytes.isEmpty()) -1 else bytes.size.toLong())
-            if (bytes.isNotEmpty()) ex.responseBody.use { it.write(bytes) }
-            ex.close()
+            val action = Regex("action=([a-z_]+)").find(path)?.groupValues?.get(1) ?: "auth"
+            routes[action]?.invoke() ?: (404 to "")
         }
-        server.start()
     }
 
     @After
-    fun stop() = server.stop(0)
+    fun stop() = server.stop()
 
     private fun api(cache: File? = null) =
-        Xtream("http://127.0.0.1:${server.address.port}", "user", "p w", cache)
+        Xtream("http://127.0.0.1:${server.port}", "user", "p w", cache)
 
     private fun b64(s: String) = Base64.getEncoder().encodeToString(s.toByteArray(Charsets.UTF_8))
 
@@ -206,7 +197,7 @@ class XtreamTest {
 
     @Test
     fun streamUrls_encodeCredentialsAsPathSegments() {
-        val base = "http://127.0.0.1:${server.address.port}"
+        val base = "http://127.0.0.1:${server.port}"
         assertEquals("$base/live/user/p%20w/12.ts", api().liveUrl(12, "ts"))
         assertEquals("$base/movie/user/p%20w/5.mkv", api().movieUrl(5, "mkv"))
     }

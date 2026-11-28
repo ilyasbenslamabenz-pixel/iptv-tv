@@ -29,6 +29,17 @@ class LogicTest {
     }
 
     @Test
+    fun separatorChannels_areDetected() {
+        assertTrue(Repo.isSeparator("▼●★ --- |FR| TNT FHD |FR| --- ★●▼"))
+        assertTrue(Repo.isSeparator("####### SPORT #######"))
+        assertTrue(Repo.isSeparator("  ★★★  "))
+        assertTrue(Repo.isSeparator(""))
+        assertFalse(Repo.isSeparator("FR | TF1 FHD"))
+        assertFalse(Repo.isSeparator("Planète+ HD"))
+        assertFalse(Repo.isSeparator("M6"))
+    }
+
+    @Test
     fun durations_andProgress() {
         assertEquals("1:02:03", Fmt.duration(3_723_000))
         assertEquals("1:05", Fmt.duration(65_000))
