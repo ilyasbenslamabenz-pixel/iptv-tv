@@ -82,7 +82,9 @@ object PlayerFactory {
 
         val renderers = DefaultRenderersFactory(context)
             .setEnableDecoderFallback(true)
-            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF)
+            // Décodeurs de la TV en priorité, FFmpeg en secours pour les sons qu'elle ne sait pas lire
+            // (très fréquent sur les séries : Dolby AC3/E-AC3, DTS). Sans ça : image mais pas de son.
+            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
 
         val audio = AudioAttributes.Builder()
             .setUsage(C.USAGE_MEDIA)
@@ -100,6 +102,7 @@ object PlayerFactory {
             .setSeekForwardIncrementMs(30_000)
             .build()
             .apply {
+                addAnalyticsListener(androidx.media3.exoplayer.util.EventLogger()) // diagnostic (journal)
                 if (mode == Mode.PREVIEW) volume = 0f
                 videoScalingMode = C.VIDEO_SCALING_MODE_SCALE_TO_FIT
             }

@@ -71,7 +71,7 @@ def series_info(sid):
     eps = {}
     for s in (1, 2):
         eps[str(s)] = [{"id": f"{sid}{s}{e}", "episode_num": e, "title": f"Épisode {e}",
-                        "container_extension": "mp4", "season": s,
+                        "container_extension": "mkv", "season": s,
                         "info": {"plot": "Résumé de l'épisode.", "duration_secs": "120"}} for e in range(1, 5)]
     # une série sur deux renvoie les épisodes sous forme de liste (variante de certains serveurs)
     if sid % 2: eps = [eps["1"], eps["2"]]
@@ -186,7 +186,9 @@ class H(BaseHTTPRequestHandler):
             return self.stream_live(os.path.join(MEDIA, "live.ts"), cut_after=6 if cid == 5 else None)
         m = re.match(r"^/live/test/test/(.+\.ts)$", p) or re.match(r"^/hls/(.+\.ts)$", p)
         if m: return self.send_file(os.path.join(MEDIA, "hls", os.path.basename(m.group(1))), "video/mp2t")
-        if re.match(r"^/(movie|series)/test/test/\w+\.\w+$", p):
+        if re.match(r"^/series/test/test/\w+\.\w+$", p):
+            return self.send_file(os.path.join(MEDIA, "episode_ac3.mkv"), "video/x-matroska")
+        if re.match(r"^/movie/test/test/\w+\.\w+$", p):
             return self.send_file(os.path.join(MEDIA, "movie.mp4"), "video/mp4")
         if re.match(r"^/timeshift/test/test/\d+/[\d:-]+/\d+\.ts$", p):
             return self.stream_live(os.path.join(MEDIA, "live.ts"))

@@ -95,6 +95,10 @@ key DPAD_DOWN; sleep 1; shot serie_onglet_saison
 key DPAD_RIGHT; sleep 2; shot serie_saison2
 key DPAD_DOWN DPAD_DOWN; sleep 1; shot serie_episodes
 key DPAD_CENTER; sleep 12; shot episode_lecture
+# Son Dolby AC3 de l'épisode : un décodeur audio doit démarrer (TV ou FFmpeg)
+adb logcat -d | grep -iE "audioDecoderInitialized|audioInputFormat|ffmpeg" | tail -n 20 > "$OUT/audio_episode.txt"
+if grep -qi "audioDecoderInitialized" "$OUT/audio_episode.txt"; then log "son épisode AC3 : décodeur audio OK"
+else echo "SON : aucun décodeur audio pour l'épisode AC3" >> "$OUT/summary.txt"; log "son épisode AC3 : PAS de décodeur"; fi
 key BACK; sleep 3; shot retour_fiche_serie
 crashcheck series
 
