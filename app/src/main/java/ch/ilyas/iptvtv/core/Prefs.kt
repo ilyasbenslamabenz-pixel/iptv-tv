@@ -34,6 +34,11 @@ class Prefs private constructor(context: Context) {
         get() = sp.getBoolean("preview", true)
         set(v) = sp.edit().putBoolean("preview", v).apply()
 
+    /** Synchro son/image par la puce vidéo (tunneling) : plus précise sur les TV compatibles. */
+    var hardwareSync: Boolean
+        get() = sp.getBoolean("hw_sync", false)
+        set(v) = sp.edit().putBoolean("hw_sync", v).apply()
+
     var lastCategoryId: String?
         get() = sp.getString("last_cat", null)
         set(v) = sp.edit().putString("last_cat", v).apply()

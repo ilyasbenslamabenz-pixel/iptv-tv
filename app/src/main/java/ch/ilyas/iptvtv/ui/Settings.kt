@@ -19,6 +19,7 @@ object Settings {
             "Mon abonnement",
             "Format du direct : $formatLabel",
             "Aperçu vidéo en fond : " + if (p.previewEnabled) "activé" else "désactivé",
+            "Synchro matérielle son/image : " + if (p.hardwareSync) "activée" else "désactivée",
             "Actualiser les chaînes",
             "Vider le cache des images",
             "Identifiants IPTV",
@@ -34,19 +35,27 @@ object Settings {
                     p.previewEnabled = !p.previewEnabled
                     if (!p.previewEnabled) main.preview.stop()
                 }
-                3 -> Dialogs.confirm(main, "Actualiser", "Recharger la liste des chaînes depuis le serveur ?", "Actualiser") {
+                3 -> {
+                    p.hardwareSync = !p.hardwareSync
+                    Dialogs.message(
+                        main, "Synchro son/image",
+                        if (p.hardwareSync) "Activée. Si l'image reste noire ou saccade sur ta TV, désactive-la."
+                        else "Désactivée (mode standard, compatible avec toutes les TV)."
+                    )
+                }
+                4 -> Dialogs.confirm(main, "Actualiser", "Recharger la liste des chaînes depuis le serveur ?", "Actualiser") {
                     main.restartApp()
                 }
-                4 -> {
+                5 -> {
                     Images.clearMemory()
                     Async.images.execute { java.io.File(main.cacheDir, "img").listFiles()?.forEach { it.delete() } }
                     Dialogs.message(main, "Cache", "Le cache des images a été vidé.")
                 }
-                5 -> Dialogs.credentials(main, p.serverUrl, p.username, p.password) { url, user, pass ->
+                6 -> Dialogs.credentials(main, p.serverUrl, p.username, p.password) { url, user, pass ->
                     p.serverUrl = url; p.username = user; p.password = pass
                     main.restartApp()
                 }
-                6 -> Dialogs.message(
+                7 -> Dialogs.message(
                     main, "À propos",
                     "Noa TV ${BuildConfig.VERSION_NAME}\nLecteur IPTV privé pour ${BuildConfig.OWNER_NAME}.\n" +
                         "Appui long sur OK : options (langue, sous-titres, favoris)."

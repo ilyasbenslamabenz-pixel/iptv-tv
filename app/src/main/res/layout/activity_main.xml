@@ -33,6 +33,7 @@
         <TextView android:id="@+id/nav_replay" style="@style/NavTab" android:text="@string/nav_replay" />
         <TextView android:id="@+id/nav_movies" style="@style/NavTab" android:text="@string/nav_movies" />
         <TextView android:id="@+id/nav_series" style="@style/NavTab" android:text="@string/nav_series" />
+        <TextView android:id="@+id/nav_search" style="@style/NavTab" android:text="@string/nav_search" />
 
         <View
             android:layout_width="0dp"

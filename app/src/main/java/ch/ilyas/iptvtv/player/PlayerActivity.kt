@@ -463,6 +463,7 @@ class PlayerActivity : Activity() {
         labels += "Langue audio"; actions += { chooseTrack(C.TRACK_TYPE_AUDIO) }
         labels += "Sous-titres"; actions += { chooseTrack(C.TRACK_TYPE_TEXT) }
         labels += "Format d'image : " + resizeLabel(); actions += { cycleResize() }
+        labels += "Resynchroniser le son"; actions += { resync() }
         if (live) {
             val ch = channel
             if (ch != null) {
@@ -513,6 +514,21 @@ class PlayerActivity : Activity() {
             }
             current.trackSelectionParameters = b.build()
         }
+    }
+
+    /**
+     * Recale son et image : relit à la même position (films) ou au bord du direct,
+     * ce qui remet les deux flux sur la même horloge si le serveur a envoyé un flux décalé.
+     */
+    private fun resync() {
+        val p = player ?: return
+        if (live || !p.isCurrentMediaItemSeekable) {
+            if (p.isCurrentMediaItemLive && p.isCurrentMediaItemSeekable) p.seekToDefaultPosition()
+            else reload(0)
+        } else {
+            p.seekTo(p.currentPosition)
+        }
+        showHint("Son et image resynchronisés")
     }
 
     private fun resizeLabel() = when (resizeMode) {

@@ -98,6 +98,83 @@ object Repo {
         return if (formats.isEmpty() || "ts" in formats) "ts" else "m3u8"
     }
 
+    // ---------- Recherche ----------
+
+    /** Élément cherchable (chaîne, film ou série), avec son nom simplifié (sans accents, minuscules). */
+    data class SearchItem(
+        val kind: Kind, val id: Int, val name: String, val image: String?,
+        val subtitle: String, val ext: String, val norm: String
+    ) { enum class Kind { CHANNEL, MOVIE, SERIES } }
+
+    @Volatile var vodIndex: List<SearchItem>? = null
+        private set
+    @Volatile private var vodIndexLoading = false
+
+    fun normalize(s: String): String =
+        java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}+"), "")
+            .lowercase(java.util.Locale.ROOT)
+            .replace(Regex("[^a-z0-9]+"), " ")
+            .trim()
+
+    /**
+     * Charge une fois la liste complète des films et séries (gardée 6 h en cache disque).
+     * [done] sur le thread principal ; false si le serveur n'a pas répondu.
+     */
+    fun loadVodIndex(done: (Boolean) -> Unit) {
+        if (vodIndex != null) { done(true); return }
+        if (vodIndexLoading) return
+        vodIndexLoading = true
+        Async.io.execute {
+            val out = ArrayList<SearchItem>()
+            var ok = true
+            try {
+                val mc = api.movieCategories().associate { it.id to it.name }
+                api.movies(null).forEach { m ->
+                    out += SearchItem(SearchItem.Kind.MOVIE, m.id, m.name, m.poster,
+                        listOfNotNull("Film", mc[m.categoryId], m.rating.takeIf { it.isNotBlank() }?.let { "★ $it" }).joinToString("  ·  "),
+                        m.ext, normalize(m.name))
+                }
+            } catch (e: Exception) { ok = false }
+            try {
+                val sc = api.seriesCategories().associate { it.id to it.name }
+                api.series(null).forEach { s ->
+                    out += SearchItem(SearchItem.Kind.SERIES, s.id, s.name, s.cover,
+                        listOfNotNull("Série", sc[s.categoryId], s.rating.takeIf { it.isNotBlank() }?.let { "★ $it" }).joinToString("  ·  "),
+                        "", normalize(s.name))
+                }
+            } catch (e: Exception) { ok = false }
+            if (out.isNotEmpty()) vodIndex = out
+            vodIndexLoading = false
+            Async.main.post { done(ok || out.isNotEmpty()) }
+        }
+    }
+
+    /** Recherche : tous les mots tapés doivent apparaître (début de mot en priorité). */
+    fun search(query: String, limitPerKind: Int = 60): List<SearchItem> {
+        val words = normalize(query).split(' ').filter { it.isNotBlank() }
+        if (words.isEmpty()) return emptyList()
+        fun score(norm: String): Int {
+            var s = 0
+            for (w in words) {
+                val i = norm.indexOf(w)
+                if (i < 0) return -1
+                s += if (i == 0) 0 else if (norm[i - 1] == ' ') 1 else 3
+            }
+            return s * 1000 + norm.length
+        }
+        val chans = channels.asSequence().mapNotNull { c ->
+            val n = normalize(c.name); val sc = score(n)
+            if (sc < 0) null else sc to SearchItem(SearchItem.Kind.CHANNEL, c.id, c.name, c.logo,
+                "Chaîne ${c.num}  ·  ${categoryName(c.categoryId)}", "", n)
+        }.sortedBy { it.first }.take(limitPerKind).map { it.second }.toList()
+        val vod = vodIndex.orEmpty()
+        fun pick(kind: SearchItem.Kind) = vod.asSequence().filter { it.kind == kind }
+            .mapNotNull { item -> score(item.norm).takeIf { it >= 0 }?.let { it to item } }
+            .sortedBy { it.first }.take(limitPerKind).map { it.second }.toList()
+        return chans + pick(SearchItem.Kind.MOVIE) + pick(SearchItem.Kind.SERIES)
+    }
+
     // ---------- Guide TV ----------
 
     private class Cached(val programs: List<Program>, val at: Long)
@@ -178,6 +255,7 @@ object Repo {
         api.clearCache()
         shortEpg.clear(); fullEpg.clear()
         channels = emptyList(); liveCategories = emptyList(); account = null; loaded = false
+        vodIndex = null
         init(context)
     }
 }

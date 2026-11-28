@@ -22,7 +22,7 @@ import ch.ilyas.iptvtv.player.PlayerActivity
 /** Écran principal : barre d'onglets en haut + contenu de l'onglet choisi. */
 class MainActivity : Activity() {
 
-    enum class Tab { HOME, LIVE, GUIDE, REPLAY, MOVIES, SERIES }
+    enum class Tab { HOME, LIVE, GUIDE, REPLAY, MOVIES, SERIES, SEARCH }
 
     lateinit var preview: Preview
         private set
@@ -73,7 +73,8 @@ class MainActivity : Activity() {
             Tab.GUIDE to findViewById(R.id.nav_guide),
             Tab.REPLAY to findViewById(R.id.nav_replay),
             Tab.MOVIES to findViewById(R.id.nav_movies),
-            Tab.SERIES to findViewById(R.id.nav_series)
+            Tab.SERIES to findViewById(R.id.nav_series),
+            Tab.SEARCH to findViewById(R.id.nav_search)
         )
         tabViews.forEach { (tab, v) ->
             v.setOnClickListener { switcher.cancel(); select(tab); screens[tab]?.focusDefault() }
@@ -115,6 +116,37 @@ class MainActivity : Activity() {
         Tab.REPLAY -> ReplayScreen(this, parent)
         Tab.MOVIES -> VodScreen(this, parent, VodScreen.Kind.MOVIES)
         Tab.SERIES -> VodScreen(this, parent, VodScreen.Kind.SERIES)
+        Tab.SEARCH -> SearchScreen(this, parent)
+    }
+
+    // ---------- Recherche vocale ----------
+
+    fun startVoiceSearch() {
+        val intent = Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, "fr-FR")
+            .putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, "Quel film, série ou chaîne ?")
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQ_VOICE)
+        } catch (e: Exception) {
+            Dialogs.message(this, "Dictée", "La dictée vocale n'est pas disponible sur cette TV. Utilise le clavier.")
+        }
+    }
+
+    @Deprecated("API Activity")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQ_VOICE || resultCode != RESULT_OK) return
+        val text = data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() ?: return
+        switcher.cancel()
+        select(Tab.SEARCH)
+        (screens[Tab.SEARCH] as? SearchScreen)?.setQuery(text)
+    }
+
+    companion object {
+        private const val REQ_VOICE = 41
     }
 
     fun focusNav() {
@@ -178,6 +210,10 @@ class MainActivity : Activity() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        // Touche "Recherche" de la télécommande : ouvre directement la dictée.
+        if (keyCode == KeyEvent.KEYCODE_SEARCH) {
+            switcher.cancel(); select(Tab.SEARCH); startVoiceSearch(); return true
+        }
         val screen = current?.let { screens[it] }
         if (screen != null && !navHasFocus() && screen.onKeyDown(keyCode, event)) return true
         return super.onKeyDown(keyCode, event)

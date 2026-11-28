@@ -7,6 +7,9 @@
     <string name="nav_replay">Replay</string>
     <string name="nav_movies">Films</string>
     <string name="nav_series">Séries</string>
+    <string name="nav_search">Recherche</string>
+    <string name="search_hint">Film, série ou chaîne…</string>
+    <string name="search_voice">Dicter</string>
     <string name="nav_settings">Réglages</string>
     <string name="retry">Réessayer</string>
     <string name="credentials">Identifiants</string>

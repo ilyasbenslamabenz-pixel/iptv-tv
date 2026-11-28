@@ -71,6 +71,8 @@ object PlayerFactory {
                 .setPreferredAudioLanguages("fr", "fre", "fra")
                 .setPreferredTextLanguages("fr", "fre", "fra")
                 .setExceedRendererCapabilitiesIfNecessary(true)
+            // Synchro matérielle son/image (réglage) : jamais pour l'aperçu muet.
+            if (mode != Mode.PREVIEW && ch.ilyas.iptvtv.core.Prefs.get(context).hardwareSync) p.setTunnelingEnabled(true)
             if (mode == Mode.PREVIEW) {
                 p.setMaxVideoSize(1280, 720)
                 p.setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true) // aperçu muet : pas de décodage audio
@@ -115,12 +117,12 @@ object PlayerFactory {
             path.endsWith(".mpd") -> b.setMimeType(MimeTypes.APPLICATION_MPD)
         }
         if (live) {
-            // Pas de décalage cible imposé : Media3 garde ~3 segments de marge, ce qui
-            // laisse le tampon se remplir (moins de coupures avec des segments de 10 s).
+            // Vitesse toujours exactement 1× : aucun étirement du son, synchro son/image intacte.
+            // Pas de décalage cible imposé : Media3 garde ~3 segments de marge (moins de coupures).
             b.setLiveConfiguration(
                 MediaItem.LiveConfiguration.Builder()
-                    .setMinPlaybackSpeed(0.97f)
-                    .setMaxPlaybackSpeed(1.03f)
+                    .setMinPlaybackSpeed(1f)
+                    .setMaxPlaybackSpeed(1f)
                     .build()
             )
         }
