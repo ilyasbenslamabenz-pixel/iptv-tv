@@ -24,6 +24,19 @@ class Prefs private constructor(context: Context) {
         get() = sp.getString("xt_pass", null)?.takeIf { it.isNotBlank() } ?: BuildConfig.XT_PASS
         set(v) = sp.edit().putString("xt_pass", v.trim()).apply()
 
+    /**
+     * Enregistre sur la box les identifiants intégrés à l'APK (s'il y en a) : les mises à jour,
+     * publiées sans identifiants, continuent ainsi de fonctionner.
+     */
+    fun persistBuiltInCredentials() {
+        if (sp.getString("xt_url", null).isNullOrBlank() && BuildConfig.XT_URL.isNotBlank()) {
+            sp.edit().putString("xt_url", BuildConfig.XT_URL)
+                .putString("xt_user", BuildConfig.XT_USER)
+                .putString("xt_pass", BuildConfig.XT_PASS)
+                .apply()
+        }
+    }
+
     /** "auto", "m3u8" ou "ts". */
     var liveFormat: String
         get() = sp.getString("live_format", "auto") ?: "auto"

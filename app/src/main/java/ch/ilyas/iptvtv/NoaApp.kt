@@ -7,6 +7,7 @@ import ch.ilyas.iptvtv.core.Repo
 class NoaApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        ch.ilyas.iptvtv.core.Prefs.get(this).persistBuiltInCredentials()
         Repo.init(this)
         Images.init(this)
     }

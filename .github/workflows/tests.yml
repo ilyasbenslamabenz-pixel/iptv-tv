@@ -120,6 +120,8 @@ jobs:
             [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -vf scale=960:-1 -q:v 4 "/tmp/r/screens/$(basename "${f%.png}").jpg"
           done
           tail -n 300 media/requests.log > /tmp/r/requetes_faux_serveur.txt 2>/dev/null || true
+          # Rien qui vienne du vrai abonnement dans les rapports (le dépôt peut être public).
+          rm -f /tmp/r/logcat_reel.txt /tmp/r/screens/*vrai_serveur* 2>/dev/null || true
           cd /tmp/r
           { echo "sha=${{ github.sha }}"; echo "date=$(date -u +%FT%TZ)"; } > status.txt
           git init -q && git checkout -q -b test-results

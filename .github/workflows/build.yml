@@ -16,6 +16,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,13 +30,36 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      # Même clé de signature à chaque build : les mises à jour s'installent sans désinstaller.
-      - name: Clé de signature
+      # Même clé de signature à chaque build : les mises à jour s'installent par-dessus.
+      - name: Clé de signature (cache)
         uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore
           key: noatv-signing-key-v1
 
+      # Copie chiffrée de la clé dans le dépôt (secret SIGNING_PASS) : elle ne se perd jamais,
+      # même si le cache GitHub expire. Sans ce secret, on garde le cache seul.
+      - name: Clé de signature (copie durable)
+        env:
+          SIGNING_PASS: ${{ secrets.SIGNING_PASS }}
+        run: |
+          if [ -z "$SIGNING_PASS" ]; then echo "Secret SIGNING_PASS absent : clé gardée dans le cache uniquement."; exit 0; fi
+          mkdir -p ~/.android
+          if [ -f ci/signing.keystore.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ci/signing.keystore.enc -out ~/.android/debug.keystore -pass env:SIGNING_PASS
+            echo "Clé restaurée depuis la copie chiffrée."
+          elif [ -f ~/.android/debug.keystore ]; then
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in ~/.android/debug.keystore -out ci/signing.keystore.enc -pass env:SIGNING_PASS
+            git config user.name ci && git config user.email ci@noatv.local
+            git add ci/signing.keystore.enc
+            git commit -m "Copie chiffrée de la clé de signature (mises à jour)"
+            git push origin HEAD:main
+            echo "Copie chiffrée de la clé enregistrée."
+          fi
+
+      # Mode de publication : tant que le fichier ci/PUBLIC_RELEASE n'existe pas (dépôt privé),
+      # l'APK publié contient les identifiants. Ensuite, l'APK publié n'en contient plus aucun :
+      # l'app les a déjà enregistrés sur la box.
       - name: Compiler
         env:
           XT_URL: ${{ secrets.XT_URL }}
@@ -42,31 +67,33 @@ jobs:
           XT_PASS: ${{ secrets.XT_PASS }}
         run: |
           set -o pipefail
+          if [ -f ci/PUBLIC_RELEASE ]; then
+            echo "Version publique : sans identifiants."
+            unset XT_URL XT_USER XT_PASS
+          fi
           gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
           cp app/build/outputs/apk/release/app-release.apk NoaTV.apk
+          NOTES=$(git log -1 --pretty=%s | head -c 300)
+          python3 -c "import json,sys; json.dump({'versionCode': int(sys.argv[1]), 'versionName': '1.'+sys.argv[1], 'notes': sys.argv[2]}, open('version.json','w'), ensure_ascii=False)" "$BUILD_NUMBER" "$NOTES"
+          cat version.json
 
-      - name: Joindre l'APK au build
-        uses: actions/upload-artifact@v4
-        with:
-          name: NoaTV-apk
-          path: NoaTV.apk
-
+      # Une seule publication "latest", recréée à chaque build (l'ancienne version disparaît).
       - name: Publier la dernière version
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Noa TV - dernière version
-          body: "Version compilée depuis ${{ github.sha }}"
-          files: NoaTV.apk
-          make_latest: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest NoaTV.apk version.json \
+            --title "Noa TV 1.$BUILD_NUMBER" \
+            --notes "$(git log -1 --pretty=%s)" \
+            --target "${{ github.sha }}" --latest
 
       # Résumé du build sur la branche ci-results (lisible sans accès à l'interface GitHub).
       - name: Rapport de compilation
         if: always()
         env:
           HAS_URL: ${{ secrets.XT_URL != '' }}
-          HAS_USER: ${{ secrets.XT_USER != '' }}
-          HAS_PASS: ${{ secrets.XT_PASS != '' }}
+          HAS_SIGN: ${{ secrets.SIGNING_PASS != '' }}
         run: |
           mkdir -p /tmp/ci && cd /tmp/ci
           git init -q && git checkout -q -b ci-results
@@ -74,7 +101,9 @@ jobs:
             echo "status=${{ job.status }}"
             echo "sha=${{ github.sha }}"
             echo "date=$(date -u +%FT%TZ)"
-            echo "secrets: url=$HAS_URL user=$HAS_USER pass=$HAS_PASS"
+            echo "version=1.$BUILD_NUMBER"
+            echo "publique=$([ -f "$GITHUB_WORKSPACE/ci/PUBLIC_RELEASE" ] && echo oui || echo non)"
+            echo "secrets: url=$HAS_URL signature=$HAS_SIGN"
             ls -la "$GITHUB_WORKSPACE/NoaTV.apk" 2>/dev/null || echo "apk=absent"
           } > status.txt
           tail -n 400 "$GITHUB_WORKSPACE/build.log" > build-tail.log 2>/dev/null || true

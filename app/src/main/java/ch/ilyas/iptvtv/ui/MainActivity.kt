@@ -94,6 +94,16 @@ class MainActivity : Activity() {
         content.post { screens[Tab.HOME]?.focusDefault() }
         // Prépare la recherche films/séries en arrière-plan (prête quand on ouvre l'onglet).
         Async.main.postDelayed({ if (!isFinishing) Repo.preloadSearch() }, 4_000)
+        // Vérifie discrètement s'il existe une nouvelle version.
+        Async.main.postDelayed({
+            if (isFinishing) return@postDelayed
+            ch.ilyas.iptvtv.core.Updater.check { info, _ ->
+                if (info != null && !isFinishing) {
+                    findViewById<TextView>(R.id.nav_settings).text = "Réglages  •"
+                    android.widget.Toast.makeText(this, "Nouvelle version ${info.name} : Réglages → Mettre à jour", android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+        }, 8_000)
     }
 
     private fun tabOf(v: View?): Tab? = if (v == null) null else tabViews.entries.firstOrNull { it.value === v }?.key
@@ -196,6 +206,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         if (resumed) current?.let { screens[it]?.onResume() }
+        ch.ilyas.iptvtv.core.Updater.resumePendingInstall(this)
         resumed = true
     }
 

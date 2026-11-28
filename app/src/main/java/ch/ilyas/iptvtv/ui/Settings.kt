@@ -16,6 +16,8 @@ object Settings {
         val p = Prefs.get(main)
         val formatLabel = when (p.liveFormat) { "m3u8" -> "HLS"; "ts" -> "TS"; else -> "Automatique" }
         val labels = listOf(
+            if (ch.ilyas.iptvtv.core.Updater.available != null) "★  Mettre à jour Noa TV (nouvelle version ${ch.ilyas.iptvtv.core.Updater.available?.name})"
+            else "Mettre à jour Noa TV (version ${BuildConfig.VERSION_NAME})",
             "Mon abonnement",
             "Format du direct : $formatLabel",
             "Aperçu vidéo en fond : " + if (p.previewEnabled) "activé" else "désactivé",
@@ -26,7 +28,8 @@ object Settings {
             "À propos"
         )
         Dialogs.list(main, "Réglages", labels) { i ->
-            when (i) {
+            when (i - 1) {
+                -1 -> ch.ilyas.iptvtv.core.Updater.run(main)
                 0 -> account(main)
                 1 -> Dialogs.list(main, "Format du direct", listOf("Automatique (conseillé)", "HLS (m3u8)", "TS")) { f ->
                     p.liveFormat = when (f) { 1 -> "m3u8"; 2 -> "ts"; else -> "auto" }

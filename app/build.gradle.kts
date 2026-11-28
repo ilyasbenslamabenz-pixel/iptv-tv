@@ -24,8 +24,10 @@ android {
         applicationId = "ch.ilyas.iptvtv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        // Numéro de version = numéro du build GitHub (toujours croissant) : sert au bouton "Mise à jour".
+        val build = System.getenv("BUILD_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = build
+        versionName = "1.$build"
         buildConfigField("String", "XT_URL", "\"${secret("XT_URL")}\"")
         buildConfigField("String", "XT_USER", "\"${secret("XT_USER")}\"")
         buildConfigField("String", "XT_PASS", "\"${secret("XT_PASS")}\"")
