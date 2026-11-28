@@ -104,6 +104,25 @@ class Prefs private constructor(context: Context) {
         return !removed
     }
 
+    // ---- Épisode -> série (pour enchaîner la suite quand on reprend un épisode) ----
+    data class SeriesRef(val id: Int, val name: String, val image: String?)
+
+    fun rememberSeries(episodeIds: List<String>, ref: SeriesRef) {
+        val o = try { JSONObject(sp.getString("ep_series", "{}")) } catch (e: Exception) { JSONObject() }
+        val value = "${ref.id}\u0001${ref.name}\u0001${ref.image ?: ""}"
+        episodeIds.forEach { o.put(it, value) }
+        // Limite la taille : on repart de zéro au-delà de 3000 épisodes mémorisés.
+        val out = if (o.length() > 3000) JSONObject().apply { episodeIds.forEach { put(it, value) } } else o
+        sp.edit().putString("ep_series", out.toString()).apply()
+    }
+
+    fun seriesOfEpisode(episodeId: String): SeriesRef? {
+        val o = try { JSONObject(sp.getString("ep_series", "{}")) } catch (e: Exception) { return null }
+        val parts = o.optString(episodeId).split('\u0001')
+        val id = parts.getOrNull(0)?.toIntOrNull() ?: return null
+        return SeriesRef(id, parts.getOrElse(1) { "" }, parts.getOrNull(2)?.ifBlank { null })
+    }
+
     // ---- Chaînes récentes (les plus récentes d'abord) ----
     fun recentChannels(): List<Int> =
         sp.getString("recents", "")!!.split(',').mapNotNull { it.toIntOrNull() }

@@ -15,7 +15,8 @@ ffmpeg -loglevel error -y -f lavfi -i "smptehdbars=size=1280x720:rate=25" -f lav
   -t 120 -c:v libx264 -preset ultrafast -b:v 1500k -g 50 -pix_fmt yuv420p -c:a aac -b:a 128k \
   -movflags +faststart "$D/movie.mp4"
 # Épisodes de séries : MKV avec son Dolby AC3 (format que beaucoup de box ne décodent pas seules)
-ffmpeg -loglevel error -y -i "$D/movie.mp4" -t 90 -c:v copy -c:a ac3 -b:a 192k "$D/episode_ac3.mkv"
+# (6 min : assez long pour le panneau "Épisode suivant" qui apparaît à la fin)
+ffmpeg -loglevel error -y -stream_loop 2 -i "$D/movie.mp4" -t 360 -c:v copy -c:a ac3 -b:a 192k "$D/episode_ac3.mkv"
 # Logos de chaînes et affiches
 colors=(0x185FA5 0x3B6D11 0x993556 0x0F6E56 0x854F0B)
 for i in $(seq 1 20); do

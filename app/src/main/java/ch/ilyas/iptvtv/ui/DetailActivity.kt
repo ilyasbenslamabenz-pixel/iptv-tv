@@ -285,15 +285,8 @@ class DetailActivity : Activity() {
         val info = series ?: return
         val all = info.seasons.values.flatten()
         val start = all.indexOfFirst { it.id == e.id }.coerceAtLeast(0)
-        val queue = all.drop(start).take(50).map { ep ->
-            PlayerActivity.Item(
-                title = "$name  ·  S${ep.season} E${ep.number}",
-                subtitle = ep.title,
-                url = Repo.api.episodeUrl(ep),
-                image = ep.image ?: image,
-                resumeKey = episodeKey(ep)
-            )
-        }
+        prefs.rememberSeries(all.map { it.id }, Prefs.SeriesRef(id, name, image))
+        val queue = ch.ilyas.iptvtv.player.EpisodeQueue.items(name, image, all.drop(start).take(50))
         PlayerActivity.startMedia(this, queue, 0)
     }
 

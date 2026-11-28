@@ -10,6 +10,9 @@
     <string name="nav_search">Recherche</string>
     <string name="search_hint">Film, série ou chaîne…</string>
     <string name="search_voice">Dicter</string>
+    <string name="next_episode">⏭  Épisode suivant</string>
+    <string name="next_episode_label">Épisode suivant</string>
+    <string name="next_episode_hint">OK : maintenant  ·  Retour : rester</string>
     <string name="nav_settings">Réglages</string>
     <string name="retry">Réessayer</string>
     <string name="credentials">Identifiants</string>

@@ -111,6 +111,13 @@ key DPAD_CENTER; sleep 12; shot episode_lecture
 adb logcat -d | grep -iE "audioDecoderInitialized|audioInputFormat|ffmpeg" | tail -n 20 > "$OUT/audio_episode.txt"
 if grep -qi "audioDecoderInitialized" "$OUT/audio_episode.txt"; then log "son épisode AC3 : décodeur audio OK"
 else echo "SON : aucun décodeur audio pour l'épisode AC3" >> "$OUT/summary.txt"; log "son épisode AC3 : PAS de décodeur"; fi
+# Fin d'épisode : avance jusqu'au générique, le panneau apparaît puis la suite démarre seule
+for i in $(seq 1 33); do adb shell input keyevent KEYCODE_DPAD_RIGHT; sleep 0.4; done
+sleep 6;  shot episode_panneau_suivant
+sleep 14; shot episode_suivant_auto
+# Bouton de la barre : Bas pour le sélectionner, OK pour lancer l'épisode d'après
+key DPAD_UP; sleep 1; key DPAD_DOWN; sleep 1; shot episode_bouton_suivant_selectionne
+key DPAD_CENTER; sleep 8; shot episode_suivant_bouton
 key BACK; sleep 3; shot retour_fiche_serie
 crashcheck series
 

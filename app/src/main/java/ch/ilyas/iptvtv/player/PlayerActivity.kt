@@ -85,15 +85,27 @@ class PlayerActivity : Activity() {
     private var nowNext: List<Program> = emptyList()
     private var started = false
     private var swallowOkUp = false
+    private lateinit var nextPanel: View
+    private lateinit var nextTitle: TextView
+    private lateinit var nextCountdown: TextView
+    private lateinit var infoNextBtn: TextView
+    /** Panneau de fin masqué par Retour : on laisse finir le générique (la suite démarre quand même à la fin). */
+    private var nextDismissed = false
+    /** Bouton "Épisode suivant" de la barre sélectionné (avec Bas). */
+    private var nextBtnSelected = false
+    /** Moment où l'épisode suivant démarre tout seul (compte à rebours du panneau). */
+    private var autoNextAt = 0L
+    private var extendTried = false
     private val tuneDebounce = Runnable { applyTune() }
 
-    private val hideInfo = Runnable { infoBar.visibility = View.GONE }
+    private val hideInfo = Runnable { infoBar.visibility = View.GONE; selectNextButton(false) }
     private val hideHint = Runnable { hint.visibility = View.GONE }
     private val commitSeek = Runnable { applyPendingSeek() }
     private val commitNumber = Runnable { zapToNumber() }
     private val ticker = object : Runnable {
         override fun run() {
             if (infoBar.visibility == View.VISIBLE) updateProgress()
+            if (!live) updateNextPanel()
             Async.main.postDelayed(this, 500)
         }
     }
@@ -143,6 +155,10 @@ class PlayerActivity : Activity() {
         zapTitle = findViewById(R.id.zap_title)
         numberBox = findViewById(R.id.number_box)
         hint = findViewById(R.id.hint_text)
+        nextPanel = findViewById(R.id.next_panel)
+        nextTitle = findViewById(R.id.next_title)
+        nextCountdown = findViewById(R.id.next_countdown)
+        infoNextBtn = findViewById(R.id.info_next_btn)
         playerView.useController = false
         playerView.setKeepContentOnPlayerReset(true)
         playerView.isFocusable = false
@@ -361,7 +377,99 @@ class PlayerActivity : Activity() {
         infoNext.text = next?.let { n -> "À suivre  ${n.title}" } ?: ""
         infoNext.visibility = if (next != null) View.VISIBLE else View.GONE
         infoProgress.visibility = View.VISIBLE
+        nextDismissed = false; autoNextAt = 0L; nextPanel.visibility = View.GONE
+        selectNextButton(false)
+        updateNextButton()
+        maybeExtendQueue()
         showInfoBar(5_000)
+    }
+
+    // ---------------- Épisode suivant ----------------
+
+    private fun nextItem(): Item? = queue.getOrNull(queueIndex + 1)
+
+    private fun updateNextButton() {
+        val next = nextItem()
+        infoNextBtn.visibility = if (next != null && !live) View.VISIBLE else View.GONE
+        infoNext.text = next?.let { n -> "À suivre  ${n.title}  ·  ${n.subtitle}" } ?: ""
+        infoNext.visibility = if (next != null) View.VISIBLE else View.GONE
+    }
+
+    private fun selectNextButton(selected: Boolean) {
+        nextBtnSelected = selected && nextItem() != null
+        infoNextBtn.isSelected = nextBtnSelected
+    }
+
+    /**
+     * Sur les 40 dernières secondes (générique), affiche "Épisode suivant" avec un compte à rebours
+     * de 10 s, puis lance la suite tout seul : pas besoin d'appuyer sur OK.
+     */
+    private fun updateNextPanel() {
+        val p = player ?: return
+        val next = nextItem()
+        val dur = p.duration
+        if (next == null || nextDismissed || dur == C.TIME_UNSET || dur < 5 * 60_000L || !p.isPlaying && autoNextAt == 0L) {
+            if (next == null || nextDismissed) { nextPanel.visibility = View.GONE; autoNextAt = 0L }
+            return
+        }
+        if (!p.isPlaying && autoNextAt != 0L) autoNextAt += 500 // en pause : le compte à rebours s'arrête
+        val remaining = dur - p.currentPosition
+        if (remaining > 40_000) {
+            if (nextPanel.visibility == View.VISIBLE) { nextPanel.visibility = View.GONE; autoNextAt = 0L }
+            return
+        }
+        val now = System.currentTimeMillis()
+        if (autoNextAt == 0L) autoNextAt = now + minOf(10_000L, remaining)
+        nextTitle.text = "${next.title}\n${next.subtitle}"
+        val left = ((autoNextAt - now + 999) / 1000).coerceAtLeast(0)
+        nextCountdown.text = "Lecture dans $left s"
+        nextPanel.visibility = View.VISIBLE
+        if (now >= autoNextAt && p.isPlaying) playNext(auto = true)
+    }
+
+    /** Passe à l'épisode suivant (bouton, panneau, touche "suivant" ou fin d'épisode). */
+    private fun playNext(auto: Boolean = false) {
+        val next = nextItem() ?: return
+        val it = item
+        // L'épisode quitté compte comme vu s'il était presque fini.
+        val p = player
+        if (it?.resumeKey != null && p != null) {
+            val dur = p.duration
+            val nearEnd = dur != C.TIME_UNSET && dur > 0 && dur - p.currentPosition < 3 * 60_000L
+            if (nearEnd) prefs.saveResume(Prefs.Resume(it.resumeKey, it.title, it.image, it.url, Long.MAX_VALUE / 2, 1, System.currentTimeMillis()))
+            else saveResume()
+        }
+        queueIndex++
+        item = next
+        startPosition = 0
+        showHint(if (auto) "Épisode suivant" else "Épisode suivant : ${next.subtitle.ifBlank { next.title }}")
+        playItem(resume = true)
+    }
+
+    /**
+     * Épisode lancé seul (depuis l'accueil, "En cours" ou la recherche) : on retrouve la série
+     * et on ajoute les épisodes suivants à la file.
+     */
+    private fun maybeExtendQueue() {
+        if (extendTried) return
+        val it = item ?: return
+        val key = it.resumeKey ?: return
+        if (!key.startsWith("episode:") || nextItem() != null) return
+        extendTried = true
+        val epId = key.removePrefix("episode:")
+        val ref = prefs.seriesOfEpisode(epId) ?: return
+        Async.run({ !isFinishing }, { Repo.api.seriesInfo(ref.id) }) { r ->
+            r.onSuccess { info ->
+                val all = info.seasons.values.flatten()
+                val idx = all.indexOfFirst { e -> e.id == epId }
+                if (idx < 0) return@onSuccess
+                val more = EpisodeQueue.items(ref.name, ref.image, all.drop(idx + 1).take(50))
+                if (more.isNotEmpty() && queueIndex == queue.size - 1) {
+                    queue = queue + more
+                    updateNextButton()
+                }
+            }
+        }
     }
 
     /** Fin "propre" du flux mais bien avant la fin réelle : c'est une coupure, on reprend. */
@@ -381,13 +489,8 @@ class PlayerActivity : Activity() {
         if (it?.resumeKey != null) {
             prefs.saveResume(Prefs.Resume(it.resumeKey, it.title, it.image, it.url, Long.MAX_VALUE / 2, 1, System.currentTimeMillis()))
         }
-        val next = queue.getOrNull(queueIndex + 1)
-        if (next == null) { finish(); return }
-        queueIndex++
-        item = next
-        startPosition = 0
-        showHint("Épisode suivant")
-        playItem(resume = true)
+        if (nextItem() == null) { finish(); return }
+        playNext(auto = true)
     }
 
     private fun saveResume() {
@@ -475,6 +578,7 @@ class PlayerActivity : Activity() {
             }
             labels += "Liste des chaînes"; actions += { openZapPanel() }
         } else {
+            if (nextItem() != null) { labels += "Épisode suivant"; actions += { playNext() } }
             labels += "Revenir au début"; actions += { player?.seekTo(0) }
         }
         Dialogs.list(this, "Options", labels) { i -> actions[i]() }
@@ -580,28 +684,41 @@ class PlayerActivity : Activity() {
             KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_PAGE_UP -> if (live) { zap(+1); return true }
             KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_PAGE_DOWN -> if (live) { zap(-1); return true }
             KeyEvent.KEYCODE_DPAD_UP -> {
-                if (live) { zap(-1) } else showInfoBar(4_000)
+                if (live) { zap(-1) } else { selectNextButton(false); showInfoBar(4_000) }
                 return true
             }
             KeyEvent.KEYCODE_DPAD_DOWN -> {
-                if (live) { zap(+1) } else showInfoBar(4_000)
+                if (live) { zap(+1) } else {
+                    // Bas : sélectionne le bouton "Épisode suivant" de la barre (s'il y a une suite).
+                    if (infoBar.visibility == View.VISIBLE && nextItem() != null) { selectNextButton(true); showInfoBar(6_000) }
+                    else showInfoBar(4_000)
+                }
                 return true
             }
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> {
+                selectNextButton(false)
                 if (live) { if (event.repeatCount == 0) openZapPanel() } else seekBy(-seekStep(event))
                 return true
             }
             KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
+                selectNextButton(false)
                 if (live) showLiveInfo() else seekBy(seekStep(event))
                 return true
             }
             KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE -> {
                 togglePause(); return true
             }
-            KeyEvent.KEYCODE_MEDIA_NEXT -> { if (live) zap(+1) else seekBy(5 * 60_000); return true }
+            KeyEvent.KEYCODE_MEDIA_NEXT -> {
+                if (live) zap(+1) else if (nextItem() != null) playNext() else seekBy(5 * 60_000)
+                return true
+            }
             KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { if (live) zap(-1) else seekBy(-5 * 60_000); return true }
             KeyEvent.KEYCODE_BACK -> {
-                if (infoBar.visibility == View.VISIBLE && !live) { infoBar.visibility = View.GONE; return true }
+                if (nextPanel.visibility == View.VISIBLE) {
+                    // Retour : on reste sur le générique, sans enchaîner tout de suite.
+                    nextDismissed = true; autoNextAt = 0L; nextPanel.visibility = View.GONE; return true
+                }
+                if (infoBar.visibility == View.VISIBLE && !live) { infoBar.visibility = View.GONE; selectNextButton(false); return true }
                 if (numberBox.visibility == View.VISIBLE) {
                     numberBuffer = ""; numberBox.visibility = View.GONE
                     Async.main.removeCallbacks(commitNumber); return true
@@ -623,6 +740,8 @@ class PlayerActivity : Activity() {
             if (event.isCanceled || event.isLongPress) return true
             if (live) {
                 if (infoBar.visibility == View.VISIBLE) infoBar.visibility = View.GONE else showLiveInfo()
+            } else if (nextPanel.visibility == View.VISIBLE || (nextBtnSelected && infoBar.visibility == View.VISIBLE)) {
+                playNext()
             } else {
                 togglePause()
             }
