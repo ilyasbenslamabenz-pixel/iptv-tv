@@ -1,0 +1,111 @@
+package ch.ilyas.iptvtv.core
+
+import android.content.Context
+import android.content.SharedPreferences
+import ch.ilyas.iptvtv.BuildConfig
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Réglages persistants : identifiants, favoris, récents, positions de reprise. */
+class Prefs private constructor(context: Context) {
+
+    private val sp: SharedPreferences =
+        context.applicationContext.getSharedPreferences("noatv", Context.MODE_PRIVATE)
+
+    var serverUrl: String
+        get() = sp.getString("xt_url", null)?.takeIf { it.isNotBlank() } ?: BuildConfig.XT_URL
+        set(v) = sp.edit().putString("xt_url", v.trim()).apply()
+
+    var username: String
+        get() = sp.getString("xt_user", null)?.takeIf { it.isNotBlank() } ?: BuildConfig.XT_USER
+        set(v) = sp.edit().putString("xt_user", v.trim()).apply()
+
+    var password: String
+        get() = sp.getString("xt_pass", null)?.takeIf { it.isNotBlank() } ?: BuildConfig.XT_PASS
+        set(v) = sp.edit().putString("xt_pass", v.trim()).apply()
+
+    /** "auto", "m3u8" ou "ts". */
+    var liveFormat: String
+        get() = sp.getString("live_format", "auto") ?: "auto"
+        set(v) = sp.edit().putString("live_format", v).apply()
+
+    /** Aperçu vidéo en fond sur l'accueil et dans le direct. */
+    var previewEnabled: Boolean
+        get() = sp.getBoolean("preview", true)
+        set(v) = sp.edit().putBoolean("preview", v).apply()
+
+    var lastCategoryId: String?
+        get() = sp.getString("last_cat", null)
+        set(v) = sp.edit().putString("last_cat", v).apply()
+
+    var lastChannelId: Int
+        get() = sp.getInt("last_channel", -1)
+        set(v) = sp.edit().putInt("last_channel", v).apply()
+
+    // ---- Favoris (ids de chaînes) ----
+    fun favorites(): Set<Int> =
+        sp.getStringSet("favs", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet()
+
+    fun isFavorite(id: Int) = id in favorites()
+
+    /** @return true si la chaîne est maintenant en favori. */
+    fun toggleFavorite(id: Int): Boolean {
+        val set = favorites().toMutableSet()
+        val now = if (id in set) { set.remove(id); false } else { set.add(id); true }
+        sp.edit().putStringSet("favs", set.map { it.toString() }.toSet()).apply()
+        return now
+    }
+
+    // ---- Chaînes récentes (les plus récentes d'abord) ----
+    fun recentChannels(): List<Int> =
+        sp.getString("recents", "")!!.split(',').mapNotNull { it.toIntOrNull() }
+
+    fun pushRecentChannel(id: Int) {
+        val list = recentChannels().toMutableList()
+        list.remove(id)
+        list.add(0, id)
+        sp.edit().putString("recents", list.take(20).joinToString(",")).apply()
+    }
+
+    // ---- Reprise films / épisodes ----
+    data class Resume(
+        val key: String, val title: String, val image: String?, val url: String,
+        val position: Long, val duration: Long, val updated: Long
+    )
+
+    fun resumeList(): List<Resume> {
+        val arr = try { JSONArray(sp.getString("resume", "[]")) } catch (e: Exception) { JSONArray() }
+        val out = ArrayList<Resume>()
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            out += Resume(
+                o.optString("k"), o.optString("t"), o.optString("i").ifBlank { null },
+                o.optString("u"), o.optLong("p"), o.optLong("d"), o.optLong("w")
+            )
+        }
+        return out.sortedByDescending { it.updated }
+    }
+
+    fun resumePosition(key: String): Long =
+        resumeList().firstOrNull { it.key == key }?.position ?: 0L
+
+    fun saveResume(r: Resume) {
+        val list = resumeList().filter { it.key != r.key }.toMutableList()
+        val nearEnd = r.duration > 0 && r.position > r.duration * 0.95
+        if (!nearEnd && r.position > 30_000) list.add(0, r)
+        val arr = JSONArray()
+        list.take(30).forEach {
+            arr.put(JSONObject().apply {
+                put("k", it.key); put("t", it.title); put("i", it.image ?: "")
+                put("u", it.url); put("p", it.position); put("d", it.duration); put("w", it.updated)
+            })
+        }
+        sp.edit().putString("resume", arr.toString()).apply()
+    }
+
+    companion object {
+        @Volatile private var instance: Prefs? = null
+        fun get(context: Context): Prefs =
+            instance ?: synchronized(this) { instance ?: Prefs(context).also { instance = it } }
+    }
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/safe_h"
+    android:paddingTop="@dimen/nav_height"
+    android:paddingEnd="@dimen/safe_h">
+
+    <ListView
+        android:id="@+id/vod_cats"
+        style="@style/TvList"
+        android:layout_width="240dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="@dimen/safe_v" />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="@dimen/safe_v"
+        android:background="@color/line" />
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/vod_header"
+            style="@style/Text.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="#FFD0D0D0" />
+
+        <GridView
+            android:id="@+id/vod_grid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="40dp"
+            android:clipToPadding="false"
+            android:columnWidth="@dimen/poster_w"
+            android:drawSelectorOnTop="false"
+            android:horizontalSpacing="18dp"
+            android:numColumns="auto_fit"
+            android:overScrollMode="never"
+            android:paddingTop="10dp"
+            android:paddingBottom="40dp"
+            android:scrollbars="none"
+            android:stretchMode="spacingWidthUniform"
+            android:verticalSpacing="22dp" />
+
+        <TextView
+            android:id="@+id/vod_empty"
+            style="@style/Text.Meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="60dp"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/vod_loading"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/text"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

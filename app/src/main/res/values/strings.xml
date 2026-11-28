@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noa TV</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_live">Direct</string>
+    <string name="nav_guide">Guide TV</string>
+    <string name="nav_replay">Replay</string>
+    <string name="nav_movies">Films</string>
+    <string name="nav_series">Séries</string>
+    <string name="nav_settings">Réglages</string>
+    <string name="retry">Réessayer</string>
+    <string name="credentials">Identifiants</string>
+    <string name="restart">Depuis le début</string>
+    <string name="seasons">Saisons</string>
+    <string name="channels">Chaînes</string>
+</resources>

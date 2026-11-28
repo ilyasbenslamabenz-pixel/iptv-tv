@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/poster_w"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="@dimen/poster_w"
+        android:layout_height="@dimen/poster_h"
+        android:background="@color/surface_high"
+        android:duplicateParentState="true"
+        android:foreground="@drawable/focus_frame">
+
+        <ImageView
+            android:id="@+id/poster_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:id="@+id/poster_rating"
+            style="@style/Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:background="@drawable/badge_bg"
+            android:paddingStart="6dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="3dp"
+            android:textSize="11sp" />
+
+        <ProgressBar
+            android:id="@+id/poster_progress"
+            style="@style/ThinProgress"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_gravity="bottom"
+            android:indeterminateOnly="false"
+            android:progressDrawable="@drawable/progress_thin" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/poster_title"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:lines="2"
+        android:textColor="#FFD8D8D8"
+        android:textSize="13sp" />
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Marges de sécurité TV (overscan) -->
+    <dimen name="safe_h">48dp</dimen>
+    <dimen name="safe_v">27dp</dimen>
+    <dimen name="nav_height">72dp</dimen>
+    <dimen name="tile_w">184dp</dimen>
+    <dimen name="tile_h">104dp</dimen>
+    <dimen name="poster_w">128dp</dimen>
+    <dimen name="poster_h">192dp</dimen>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond d'une ligne : rien quand sélectionnée (la barre blanche est dessous), gris si active -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:drawable="@color/transparent" />
+    <item android:state_activated="true" android:drawable="@color/activated" />
+    <item android:drawable="@color/transparent" />
+</selector>

@@ -1,0 +1,71 @@
+package ch.ilyas.iptvtv.ui
+
+import ch.ilyas.iptvtv.BuildConfig
+import ch.ilyas.iptvtv.core.Async
+import ch.ilyas.iptvtv.core.Images
+import ch.ilyas.iptvtv.core.Prefs
+import ch.ilyas.iptvtv.core.Repo
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/** Menu Réglages. */
+object Settings {
+
+    fun open(main: MainActivity) {
+        val p = Prefs.get(main)
+        val formatLabel = when (p.liveFormat) { "m3u8" -> "HLS"; "ts" -> "TS"; else -> "Automatique" }
+        val labels = listOf(
+            "Mon abonnement",
+            "Format du direct : $formatLabel",
+            "Aperçu vidéo en fond : " + if (p.previewEnabled) "activé" else "désactivé",
+            "Actualiser les chaînes",
+            "Vider le cache des images",
+            "Identifiants IPTV",
+            "À propos"
+        )
+        Dialogs.list(main, "Réglages", labels) { i ->
+            when (i) {
+                0 -> account(main)
+                1 -> Dialogs.list(main, "Format du direct", listOf("Automatique (conseillé)", "HLS (m3u8)", "TS")) { f ->
+                    p.liveFormat = when (f) { 1 -> "m3u8"; 2 -> "ts"; else -> "auto" }
+                }
+                2 -> {
+                    p.previewEnabled = !p.previewEnabled
+                    if (!p.previewEnabled) main.preview.stop()
+                }
+                3 -> Dialogs.confirm(main, "Actualiser", "Recharger la liste des chaînes depuis le serveur ?", "Actualiser") {
+                    main.restartApp()
+                }
+                4 -> {
+                    Images.clearMemory()
+                    Async.images.execute { java.io.File(main.cacheDir, "img").listFiles()?.forEach { it.delete() } }
+                    Dialogs.message(main, "Cache", "Le cache des images a été vidé.")
+                }
+                5 -> Dialogs.credentials(main, p.serverUrl, p.username, p.password) { url, user, pass ->
+                    p.serverUrl = url; p.username = user; p.password = pass
+                    main.restartApp()
+                }
+                6 -> Dialogs.message(
+                    main, "À propos",
+                    "Noa TV ${BuildConfig.VERSION_NAME}\nLecteur IPTV privé pour ${BuildConfig.OWNER_NAME}.\n" +
+                        "Appui long sur OK : options (langue, sous-titres, favoris)."
+                )
+            }
+        }
+    }
+
+    private fun account(main: MainActivity) {
+        val a = Repo.account
+        if (a == null) {
+            Dialogs.message(main, "Mon abonnement", "Informations indisponibles (hors ligne).")
+            return
+        }
+        val exp = a.expires?.let { SimpleDateFormat("d MMMM yyyy", Locale.FRANCE).format(Date(it)) } ?: "illimitée"
+        Dialogs.message(
+            main, "Mon abonnement",
+            "Statut : ${a.status.ifBlank { "actif" }}\nExpiration : $exp\n" +
+                "Écrans simultanés : ${a.maxConnections}\nChaînes : ${Repo.channels.size}"
+        )
+    }
+}

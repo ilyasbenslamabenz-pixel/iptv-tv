@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF000000</color>
+    <color name="surface">#FF141414</color>
+    <color name="surface_high">#FF1E1E1E</color>
+    <color name="line">#FF2A2A2A</color>
+    <color name="text">#FFF2F2F2</color>
+    <color name="text_muted">#FF9A9A9A</color>
+    <color name="text_dim">#FF6A6A6A</color>
+    <color name="ink">#FF000000</color>
+    <color name="live">#FFEF9F27</color>
+    <color name="brand_blue">#FF378ADD</color>
+    <color name="activated">#FF262626</color>
+    <color name="highlight">#33FFFFFF</color>
+    <color name="transparent">#00000000</color>
+</resources>

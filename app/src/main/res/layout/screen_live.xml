@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/safe_h"
+    android:paddingTop="@dimen/nav_height"
+    android:paddingEnd="@dimen/safe_h"
+    android:paddingBottom="@dimen/safe_v">
+
+    <ListView
+        android:id="@+id/live_cats"
+        style="@style/TvList"
+        android:layout_width="230dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="12dp" />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="14dp"
+        android:background="@color/line" />
+
+    <ListView
+        android:id="@+id/live_channels"
+        style="@style/TvList"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="400dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="400dp"
+            android:layout_height="225dp"
+            android:background="@color/surface">
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/live_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:focusable="false"
+                app:resize_mode="fit"
+                app:show_buffering="never"
+                app:shutter_background_color="@color/transparent"
+                app:surface_type="surface_view"
+                app:use_controller="false" />
+
+            <ImageView
+                android:id="@+id/live_preview_logo"
+                android:layout_width="160dp"
+                android:layout_height="100dp"
+                android:layout_gravity="center"
+                android:alpha="0.5"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/live_name"
+            style="@style/Text.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/live" />
+
+        <TextView
+            android:id="@+id/live_now"
+            style="@style/Text.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:maxLines="2" />
+
+        <TextView
+            android:id="@+id/live_now_time"
+            style="@style/Text.Meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <ProgressBar
+            android:id="@+id/live_progress"
+            style="@style/ThinProgress"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_marginTop="10dp"
+            android:indeterminateOnly="false"
+            android:progressDrawable="@drawable/progress_thin" />
+
+        <TextView
+            android:id="@+id/live_desc"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:ellipsize="end"
+            android:maxLines="4"
+            android:textColor="#FFC8C8C8"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/live_next"
+            style="@style/Text.Meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:ellipsize="end"
+            android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>
