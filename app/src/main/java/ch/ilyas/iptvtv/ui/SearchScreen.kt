@@ -67,7 +67,9 @@ class SearchScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
     }
 
     override fun onShow() {
+        if (Repo.vodIndex != null) indexState = "ready"
         if (indexState == "idle" || indexState == "failed") loadIndex()
+        if (input.text.isNotBlank()) runSearch() else updateStatus()
     }
 
     override fun focusDefault() {

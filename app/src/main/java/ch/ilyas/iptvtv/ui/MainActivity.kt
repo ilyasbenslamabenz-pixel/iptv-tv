@@ -212,6 +212,7 @@ class MainActivity : Activity() {
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         // Touche "Recherche" de la télécommande : ouvre directement la dictée.
         if (keyCode == KeyEvent.KEYCODE_SEARCH) {
+            if (event.repeatCount > 0) return true
             switcher.cancel(); select(Tab.SEARCH); startVoiceSearch(); return true
         }
         val screen = current?.let { screens[it] }

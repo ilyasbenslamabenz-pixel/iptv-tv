@@ -524,9 +524,10 @@ class PlayerActivity : Activity() {
         val p = player ?: return
         if (live || !p.isCurrentMediaItemSeekable) {
             if (p.isCurrentMediaItemLive && p.isCurrentMediaItemSeekable) p.seekToDefaultPosition()
-            else reload(0)
+            else reload(1) // reconnexion au même format
         } else {
-            p.seekTo(p.currentPosition)
+            // Media3 ignore un saut vers la position actuelle : on recule d'une demi-seconde.
+            p.seekTo((p.currentPosition - 500).coerceAtLeast(0))
         }
         showHint("Son et image resynchronisés")
     }

@@ -108,14 +108,32 @@ object Repo {
 
     @Volatile var vodIndex: List<SearchItem>? = null
         private set
+    /** Résultats partiels (films ou séries seulement) utilisés en attendant un index complet. */
+    @Volatile private var partialIndex: List<SearchItem>? = null
     @Volatile private var vodIndexLoading = false
+    @Volatile private var indexGen = 0
+    private val indexWaiters = ArrayList<(Boolean) -> Unit>()
+
+    private val ACCENTS = Regex("\\p{Mn}+")
+    private val NON_ALNUM = Regex("[^a-z0-9]+")
 
     fun normalize(s: String): String =
-        java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD)
-            .replace(Regex("\\p{Mn}+"), "")
-            .lowercase(java.util.Locale.ROOT)
-            .replace(Regex("[^a-z0-9]+"), " ")
-            .trim()
+        NON_ALNUM.replace(
+            ACCENTS.replace(java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD), "")
+                .lowercase(java.util.Locale.ROOT), " "
+        ).trim()
+
+    /** Noms de chaînes déjà simplifiés (recalculés seulement si la liste change). */
+    private var normChannelsFor: List<Channel>? = null
+    private var normChannels: List<Pair<Channel, String>> = emptyList()
+    private fun normalizedChannels(): List<Pair<Channel, String>> {
+        val list = channels
+        if (normChannelsFor !== list) {
+            normChannels = list.map { it to normalize(it.name) }
+            normChannelsFor = list
+        }
+        return normChannels
+    }
 
     /**
      * Charge une fois la liste complète des films et séries (gardée 6 h en cache disque).
@@ -123,8 +141,10 @@ object Repo {
      */
     fun loadVodIndex(done: (Boolean) -> Unit) {
         if (vodIndex != null) { done(true); return }
+        synchronized(indexWaiters) { indexWaiters.add(done) }
         if (vodIndexLoading) return
         vodIndexLoading = true
+        val gen = indexGen
         Async.io.execute {
             val out = ArrayList<SearchItem>()
             var ok = true
@@ -144,9 +164,16 @@ object Repo {
                         "", normalize(s.name))
                 }
             } catch (e: Exception) { ok = false }
-            if (out.isNotEmpty()) vodIndex = out
+            if (gen != indexGen) return@execute // identifiants changés entre-temps : résultat périmé
+            // Index complet seulement : si films ou séries ont échoué, on réessaiera plus tard.
+            if (ok && out.isNotEmpty()) vodIndex = out
             vodIndexLoading = false
-            Async.main.post { done(ok || out.isNotEmpty()) }
+            val waiters = synchronized(indexWaiters) { indexWaiters.toList().also { indexWaiters.clear() } }
+            val partial = out.toList()
+            Async.main.post {
+                if (!ok && partial.isNotEmpty() && vodIndex == null) partialIndex = partial
+                waiters.forEach { it(ok || partial.isNotEmpty()) }
+            }
         }
     }
 
@@ -163,12 +190,12 @@ object Repo {
             }
             return s * 1000 + norm.length
         }
-        val chans = channels.asSequence().mapNotNull { c ->
-            val n = normalize(c.name); val sc = score(n)
+        val chans = normalizedChannels().asSequence().mapNotNull { (c, n) ->
+            val sc = score(n)
             if (sc < 0) null else sc to SearchItem(SearchItem.Kind.CHANNEL, c.id, c.name, c.logo,
                 "Chaîne ${c.num}  ·  ${categoryName(c.categoryId)}", "", n)
         }.sortedBy { it.first }.take(limitPerKind).map { it.second }.toList()
-        val vod = vodIndex.orEmpty()
+        val vod = vodIndex ?: partialIndex.orEmpty()
         fun pick(kind: SearchItem.Kind) = vod.asSequence().filter { it.kind == kind }
             .mapNotNull { item -> score(item.norm).takeIf { it >= 0 }?.let { it to item } }
             .sortedBy { it.first }.take(limitPerKind).map { it.second }.toList()
@@ -256,6 +283,10 @@ object Repo {
         shortEpg.clear(); fullEpg.clear()
         channels = emptyList(); liveCategories = emptyList(); account = null; loaded = false
         vodIndex = null
+        partialIndex = null
+        indexGen++
+        vodIndexLoading = false
+        synchronized(indexWaiters) { indexWaiters.clear() }
         init(context)
     }
 }
