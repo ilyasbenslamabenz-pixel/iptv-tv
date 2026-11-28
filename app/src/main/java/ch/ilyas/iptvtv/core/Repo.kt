@@ -210,22 +210,23 @@ object Repo {
             }
             val out = ArrayList<SearchItem>()
             var ok = true
+            // Lecture au fil du téléchargement : jamais tout le catalogue brut en mémoire.
             try {
                 val mc = api.movieCategories().associate { it.id to it.name }
-                api.movies(null).forEach { m ->
-                    out += SearchItem(SearchItem.Kind.MOVIE, m.id, m.name, m.poster,
-                        listOfNotNull("Film", mc[m.categoryId], m.rating.takeIf { it.isNotBlank() }?.let { "★ $it" }).joinToString("  ·  "),
-                        m.ext, normalize(m.name))
+                api.forEachVod(series = false) { id, name, icon, cat, rating, ext ->
+                    out += SearchItem(SearchItem.Kind.MOVIE, id, name, icon,
+                        listOfNotNull("Film", mc[cat], rating.takeIf { it.isNotBlank() }?.let { "★ $it" }).joinToString("  ·  "),
+                        ext, normalize(name))
                 }
-            } catch (e: Exception) { ok = false }
+            } catch (e: Throwable) { ok = false }
             try {
                 val sc = api.seriesCategories().associate { it.id to it.name }
-                api.series(null).forEach { s ->
-                    out += SearchItem(SearchItem.Kind.SERIES, s.id, s.name, s.cover,
-                        listOfNotNull("Série", sc[s.categoryId], s.rating.takeIf { it.isNotBlank() }?.let { "★ $it" }).joinToString("  ·  "),
-                        "", normalize(s.name))
+                api.forEachVod(series = true) { id, name, icon, cat, rating, _ ->
+                    out += SearchItem(SearchItem.Kind.SERIES, id, name, icon,
+                        listOfNotNull("Série", sc[cat], rating.takeIf { it.isNotBlank() }?.let { "★ $it" }).joinToString("  ·  "),
+                        "", normalize(name))
                 }
-            } catch (e: Exception) { ok = false }
+            } catch (e: Throwable) { ok = false }
             if (gen != indexGen) return@execute // identifiants changés entre-temps : résultat périmé
             // Index complet seulement : si films ou séries ont échoué, on réessaiera plus tard.
             if (ok && out.isNotEmpty()) { vodIndex = out; writeIndexFile(out) }

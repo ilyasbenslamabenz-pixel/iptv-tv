@@ -34,6 +34,32 @@ object Net {
     fun getString(url: String, attempts: Int = 3, timeoutMs: Int = 15_000): String =
         String(getBytes(url, attempts, timeoutMs), Charsets.UTF_8)
 
+    /** Ouvre la réponse en flux (sans tout charger en mémoire). Suit les redirections. */
+    fun openStream(start: String, timeoutMs: Int = 20_000): InputStream {
+        var url = start
+        repeat(6) {
+            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                connectTimeout = timeoutMs
+                readTimeout = timeoutMs * 2
+                instanceFollowRedirects = false
+                setRequestProperty("User-Agent", USER_AGENT)
+                setRequestProperty("Accept-Encoding", "gzip")
+            }
+            val code = try { conn.responseCode } catch (e: IOException) { conn.disconnect(); throw e }
+            if (code in 300..399) {
+                val loc = conn.getHeaderField("Location")
+                conn.disconnect()
+                if (loc == null) throw HttpException(code)
+                url = URL(URL(url), loc).toString()
+                return@repeat
+            }
+            if (code !in 200..299) { conn.disconnect(); throw HttpException(code) }
+            val raw: InputStream = conn.inputStream
+            return if ("gzip".equals(conn.contentEncoding, true)) GZIPInputStream(raw) else raw
+        }
+        throw IOException("Trop de redirections")
+    }
+
     private fun getOnce(start: String, timeoutMs: Int): ByteArray {
         var url = start
         repeat(6) {

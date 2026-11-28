@@ -8,7 +8,7 @@ mkdir -p "$OUT/screens"
 : > "$OUT/summary.txt"
 step=0
 
-log()   { echo "$*" | tee -a "$OUT/steps.txt"; }
+log()   { echo "$(date +%T) $*" | tee -a "$OUT/steps.txt"; }
 shot()  { step=$((step+1)); local n; n=$(printf "%02d_%s" "$step" "$1"); adb exec-out screencap -p > "$OUT/screens/$n.png"; log "capture $n"; }
 key()   { for k in "$@"; do adb shell input keyevent "KEYCODE_$k"; sleep 0.8; done; }
 longok(){ adb shell input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 1.5; }
@@ -170,5 +170,11 @@ if [ -f app-real.apk ]; then
   adb shell am force-stop "$PKG"   # libère tout de suite la connexion à l'abonnement
 fi
 
+# Rapports détaillés de blocage (ANR) d'Android, s'il y en a eu
+if grep -q "ANR" "$OUT/summary.txt"; then
+  adb root >/dev/null 2>&1; sleep 3
+  adb pull /data/anr "$OUT/anr" >/dev/null 2>&1 || true
+  ls -la "$OUT/anr" >> "$OUT/steps.txt" 2>/dev/null || true
+fi
 [ -s "$OUT/summary.txt" ] || echo "Aucun plantage détecté." > "$OUT/summary.txt"
 log "fin du parcours"

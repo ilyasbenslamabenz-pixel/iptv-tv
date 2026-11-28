@@ -157,6 +157,29 @@ class XtreamTest {
     // ---------------- Films / séries ----------------
 
     @Test
+    fun forEachVod_streamsCatalog_withNullsAndMixedTypes() {
+        routes["get_vod_streams"] = {
+            200 to """[
+                {"stream_id":1,"name":" Film A ","stream_icon":"http://x/a.jpg","category_id":"10","rating":"7,5","container_extension":"mkv","extra":{"x":[1,2]}},
+                {"stream_id":"2","name":"Film B","stream_icon":null,"category_id":10,"rating":null,"container_extension":null},
+                {"stream_id":null,"name":"invalide"},
+                42
+            ]"""
+        }
+        val got = ArrayList<String>()
+        api().forEachVod(series = false) { id, name, icon, cat, rating, ext -> got += "$id|$name|$icon|$cat|$rating|$ext" }
+        assertEquals(listOf("1|Film A|http://x/a.jpg|10|7.5|mkv", "2|Film B|null|10||mp4"), got)
+    }
+
+    @Test
+    fun forEachVod_series_usesSeriesIdAndCover() {
+        routes["get_series"] = { 200 to """[{"series_id":"7","name":"Série","cover":"http://x/c.jpg","category_id":"3","rating":8}]""" }
+        val got = ArrayList<String>()
+        api().forEachVod(series = true) { id, name, icon, cat, rating, _ -> got += "$id|$name|$icon|$cat|$rating" }
+        assertEquals(listOf("7|Série|http://x/c.jpg|3|8.0"), got)
+    }
+
+    @Test
     fun movieInfo_nullExtension_defaultsToMp4() {
         routes["get_vod_info"] = { 200 to """{"info":{"plot":"Histoire","releasedate":"2021-05-01","rating":"7,25","backdrop_path":["","http://x/b.jpg"]},"movie_data":{"stream_id":5,"container_extension":null}}""" }
         val m = api().movieInfo(5)

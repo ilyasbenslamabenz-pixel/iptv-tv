@@ -115,6 +115,7 @@ jobs:
           [ -s /tmp/r/unit.txt ] || echo "Pas de résultats (compilation des tests échouée ?)" > /tmp/r/unit.txt
           grep -nE "^e: |error:|FAILED|What went wrong" -A3 unit.log | head -80 >> /tmp/r/unit.txt || true
           cp -r test-out/*.txt /tmp/r/ 2>/dev/null || true
+          mkdir -p /tmp/r/anr && cp test-out/anr/* /tmp/r/anr/ 2>/dev/null || true
           for f in test-out/screens/*.png; do
             [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -vf scale=960:-1 -q:v 4 "/tmp/r/screens/$(basename "${f%.png}").jpg"
           done

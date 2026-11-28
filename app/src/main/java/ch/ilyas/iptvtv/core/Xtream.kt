@@ -240,6 +240,48 @@ class Xtream(
         return out
     }
 
+    /**
+     * Parcourt tout le catalogue films ([series] = false) ou séries au fil du téléchargement,
+     * en ne gardant que l'essentiel : la mémoire reste faible même avec 100 000 titres.
+     * [onItem] reçoit (id, nom, image, catégorie, note, extension).
+     */
+    fun forEachVod(series: Boolean, onItem: (Int, String, String?, String, String, String) -> Unit) {
+        val url = if (series) api("get_series") else api("get_vod_streams")
+        Net.openStream(url, 30_000).use { input ->
+            val r = android.util.JsonReader(java.io.InputStreamReader(input, Charsets.UTF_8))
+            r.isLenient = true
+            if (r.peek() != android.util.JsonToken.BEGIN_ARRAY) return
+            r.beginArray()
+            while (r.hasNext()) {
+                if (r.peek() != android.util.JsonToken.BEGIN_OBJECT) { r.skipValue(); continue }
+                r.beginObject()
+                var id = -1; var name = ""; var icon: String? = null
+                var cat = ""; var rating = ""; var ext = ""
+                while (r.hasNext()) {
+                    val key = r.nextName()
+                    if (r.peek() == android.util.JsonToken.NULL) { r.nextNull(); continue }
+                    when (key) {
+                        "stream_id", "series_id" -> id = readText(r).toIntOrNull() ?: -1
+                        "name" -> name = readText(r).trim()
+                        "stream_icon", "cover" -> icon = readText(r).cleanUrl() ?: icon
+                        "category_id" -> cat = readText(r)
+                        "rating" -> rating = readText(r).cleanRating()
+                        "container_extension" -> ext = readText(r)
+                        else -> r.skipValue()
+                    }
+                }
+                r.endObject()
+                if (id >= 0 && name.isNotEmpty()) onItem(id, name, icon, cat, rating, ext.ifBlank { if (series) "" else "mp4" })
+            }
+        }
+    }
+
+    private fun readText(r: android.util.JsonReader): String = when (r.peek()) {
+        android.util.JsonToken.STRING, android.util.JsonToken.NUMBER -> r.nextString()
+        android.util.JsonToken.BOOLEAN -> r.nextBoolean().toString()
+        else -> { r.skipValue(); "" }
+    }
+
     fun movieInfo(id: Int): MovieInfo {
         val o = getJson(api("get_vod_info", "vod_id" to id)) as? JSONObject ?: JSONObject()
         val info = o.optJSONObject("info") ?: JSONObject()
