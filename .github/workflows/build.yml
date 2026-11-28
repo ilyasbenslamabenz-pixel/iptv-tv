@@ -63,6 +63,10 @@ jobs:
       # Résumé du build sur la branche ci-results (lisible sans accès à l'interface GitHub).
       - name: Rapport de compilation
         if: always()
+        env:
+          HAS_URL: ${{ secrets.XT_URL != '' }}
+          HAS_USER: ${{ secrets.XT_USER != '' }}
+          HAS_PASS: ${{ secrets.XT_PASS != '' }}
         run: |
           mkdir -p /tmp/ci && cd /tmp/ci
           git init -q && git checkout -q -b ci-results
@@ -70,6 +74,7 @@ jobs:
             echo "status=${{ job.status }}"
             echo "sha=${{ github.sha }}"
             echo "date=$(date -u +%FT%TZ)"
+            echo "secrets: url=$HAS_URL user=$HAS_USER pass=$HAS_PASS"
             ls -la "$GITHUB_WORKSPACE/NoaTV.apk" 2>/dev/null || echo "apk=absent"
           } > status.txt
           tail -n 400 "$GITHUB_WORKSPACE/build.log" > build-tail.log 2>/dev/null || true
