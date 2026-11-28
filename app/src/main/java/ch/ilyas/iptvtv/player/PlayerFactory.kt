@@ -103,6 +103,9 @@ object PlayerFactory {
             }
     }
 
+    /** Codes où le serveur refuse vraiment (identifiants, limite d'écrans, contenu absent). Les 5xx passagers sont réessayés. */
+    fun isRefusal(code: Int) = code == 401 || code == 403 || code == 404 || code == 410 || code == 458 || code == 509
+
     /** Construit l'élément à lire en précisant le type quand l'extension le permet. */
     fun item(url: String, live: Boolean): MediaItem {
         val path = url.substringBefore('?').lowercase()
@@ -131,7 +134,7 @@ object PlayerFactory {
     private class IptvErrorPolicy(retries: Int) : DefaultLoadErrorHandlingPolicy(retries) {
         override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
             val e = info.exception
-            if (e is HttpDataSource.InvalidResponseCodeException && e.responseCode in 400..599 && e.responseCode != 503) {
+            if (e is HttpDataSource.InvalidResponseCodeException && isRefusal(e.responseCode)) {
                 return C.TIME_UNSET
             }
             return super.getRetryDelayMsFor(info)

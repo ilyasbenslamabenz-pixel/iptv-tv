@@ -92,7 +92,7 @@ class VodScreen(main: MainActivity, parent: ViewGroup, private val kind: Kind) :
                 for (i in 0 until grid.childCount) grid.getChildAt(i).isSelected = false
             } else {
                 grid.requestLayout()
-                grid.post { grid.selectedView?.let { v -> lastSelected = v; v.animate().scaleX(1.06f).scaleY(1.06f).setDuration(140).start() } }
+                grid.post { if (grid.hasFocus()) grid.selectedView?.let { v -> lastSelected = v; v.animate().scaleX(1.06f).scaleY(1.06f).setDuration(140).start() } }
             }
         }
         grid.onItemClickListener = AdapterView.OnItemClickListener { _, _, pos, _ ->

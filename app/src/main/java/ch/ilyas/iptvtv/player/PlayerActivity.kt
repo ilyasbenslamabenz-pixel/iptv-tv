@@ -250,6 +250,8 @@ class PlayerActivity : Activity() {
      */
     private fun tune(ch: Channel, fromZap: Boolean) {
         channel = ch
+        prefs.lastChannelId = ch.id
+        prefs.pushRecentChannel(ch.id)
         Async.main.removeCallbacks(tuneDebounce)
         if (fromZap) Async.main.postDelayed(tuneDebounce, 450) else applyTune()
         nowNext = Repo.cachedNowNext(ch.id) ?: emptyList()
@@ -264,8 +266,6 @@ class PlayerActivity : Activity() {
         val ch = channel ?: return
         val p = player ?: return
         reconnector?.resetAttempts()
-        prefs.lastChannelId = ch.id
-        prefs.pushRecentChannel(ch.id)
         p.setMediaItem(PlayerFactory.item(Repo.api.liveUrl(ch.id, liveExt), live = true))
         p.prepare()
         p.play()
@@ -367,6 +367,8 @@ class PlayerActivity : Activity() {
     /** Fin "propre" du flux mais bien avant la fin réelle : c'est une coupure, on reprend. */
     private fun endedTooEarly(): Boolean {
         val p = player ?: return false
+        // Flux sans retour en arrière possible : relancer repartirait de zéro, on considère la fin.
+        if (!p.isCurrentMediaItemSeekable) return false
         val pos = p.currentPosition
         val dur = p.duration
         if (dur != C.TIME_UNSET && dur > 0) return pos < dur - 30_000

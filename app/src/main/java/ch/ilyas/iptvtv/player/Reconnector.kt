@@ -87,7 +87,7 @@ class Reconnector(
             player.prepare()
             return
         }
-        val refused = httpCode(error)?.let { it in 400..599 } ?: false
+        val refused = httpCode(error)?.let { PlayerFactory.isRefusal(it) } ?: false
         if (refused) maxAttempts = minOf(maxAttempts, 3)
         attempt++
         if (attempt > maxAttempts) {
