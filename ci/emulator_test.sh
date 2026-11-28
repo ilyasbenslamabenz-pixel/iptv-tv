@@ -90,7 +90,10 @@ crashcheck films
 
 # --- Favoris films : appui long sur une affiche puis catégorie "★ Favoris"
 goto_tab 4
-key DPAD_DOWN; sleep 2; key DPAD_RIGHT; sleep 1
+key DPAD_DOWN; sleep 2; key DPAD_LEFT; sleep 1
+for i in 1 2 3 4; do key DPAD_UP; done
+key DPAD_DOWN DPAD_DOWN; sleep 2     # catégorie "Action" (après "En cours" et/ou "Favoris")
+key DPAD_RIGHT; sleep 1; key DPAD_RIGHT; sleep 1
 longok; sleep 1; shot films_favori_ajoute
 key DPAD_LEFT; sleep 1; key DPAD_UP DPAD_UP DPAD_UP; sleep 2; shot films_categorie_favoris
 key DPAD_RIGHT; sleep 2; shot films_favoris_grille
@@ -114,24 +117,29 @@ crashcheck series
 goto_tab 6; shot recherche
 key DPAD_DOWN; sleep 1
 adb shell input text "film"; sleep 4; shot recherche_film
-key DPAD_DOWN; sleep 1; shot recherche_resultat_selectionne
+adb shell input keyevent KEYCODE_ENTER; sleep 2; shot recherche_resultat_selectionne
 key DPAD_CENTER; sleep 5; shot recherche_ouvre_fiche
 key BACK; sleep 2
-adb shell input text "serie"; sleep 3; shot recherche_serie
-key DPAD_DOWN; sleep 1; longok; sleep 1; shot recherche_favori_appui_long
+key BACK; sleep 1      # retour au champ de recherche
+adb shell input keyevent KEYCODE_MOVE_END
+for i in 1 2 3 4 5 6; do adb shell input keyevent KEYCODE_DEL; done
+adb shell input text "serie"; sleep 3
+adb shell input keyevent KEYCODE_ENTER; sleep 2; shot recherche_serie
+longok; sleep 1; shot recherche_favori_appui_long
 crashcheck recherche
 
 # --- Chaîne refusée par le serveur (403) : message clair, pas d'acharnement
 goto_tab 6; key DPAD_DOWN; sleep 1
-adb shell input text "refus"; sleep 3; shot recherche_chaine_refus
-key DPAD_DOWN; sleep 1; key DPAD_CENTER
+adb shell input text "refus"; sleep 3
+adb shell input keyevent KEYCODE_ENTER; sleep 2; shot recherche_chaine_refus
+key DPAD_CENTER
 sleep 40; shot chaine_refusee_message_erreur
 key BACK; sleep 2
 
 # --- Chaîne qui coupe toutes les 6 s : reconnexion automatique
 goto_tab 6; key DPAD_DOWN; sleep 1
 adb shell input text "coupure"; sleep 3
-key DPAD_DOWN; sleep 1; key DPAD_CENTER
+adb shell input keyevent KEYCODE_ENTER; sleep 2; key DPAD_CENTER
 sleep 9;  shot chaine_coupure_9s
 sleep 12; shot chaine_coupure_21s
 key BACK; sleep 2

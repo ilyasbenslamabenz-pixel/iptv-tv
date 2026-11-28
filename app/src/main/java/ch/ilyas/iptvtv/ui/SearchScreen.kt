@@ -43,8 +43,9 @@ class SearchScreen(main: MainActivity, parent: ViewGroup) : Screen(main, R.layou
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable?) { debounce.submit { runSearch() } }
         })
-        input.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
+        input.setOnEditorActionListener { _, actionId, event ->
+            val enterKey = event != null && event.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN
+            if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE || enterKey) {
                 debounce.cancel(); runSearch(focusResults = true); hideKeyboard()
                 true
             } else false
