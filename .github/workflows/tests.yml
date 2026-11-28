@@ -1,0 +1,127 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tests
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Clé de signature
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: noatv-signing-key-v1
+
+      # ---------- 1. Tests unitaires ----------
+      - name: Tests unitaires
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          gradle testDebugUnitTest --no-daemon 2>&1 | tee unit.log
+
+      # ---------- 2. APK pour le faux serveur, et APK réel ----------
+      - name: APK de test (faux serveur)
+        env:
+          XT_URL: http://10.0.2.2:8080
+          XT_USER: test
+          XT_PASS: test
+        run: |
+          gradle assembleRelease --no-daemon -q
+          cp app/build/outputs/apk/release/app-release.apk app-mock.apk
+
+      - name: APK réel
+        env:
+          XT_URL: ${{ secrets.XT_URL }}
+          XT_USER: ${{ secrets.XT_USER }}
+          XT_PASS: ${{ secrets.XT_PASS }}
+        run: |
+          if [ -n "$XT_URL" ]; then
+            gradle assembleRelease --no-daemon -q
+            cp app/build/outputs/apk/release/app-release.apk app-real.apk
+          fi
+
+      - name: Vidéos de test et faux serveur IPTV
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          bash ci/make_media.sh media
+          nohup python3 ci/mock_xtream.py media 8080 > mock.log 2>&1 &
+          sleep 2
+          curl -sf "http://127.0.0.1:8080/player_api.php?username=test&password=test" | head -c 120
+
+      - name: Activer KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # ---------- 3. TV Android virtuelle ----------
+      - name: Parcours sur TV virtuelle
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          ram-size: 2048M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash ci/emulator_test.sh
+
+      # ---------- Rapport sur la branche test-results ----------
+      - name: Rapport de tests
+        if: always()
+        run: |
+          mkdir -p /tmp/r/screens
+          python3 - <<'PY' > /tmp/r/unit.txt
+          import glob, xml.etree.ElementTree as ET
+          total = fails = 0; lines = []
+          for f in sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml")):
+              r = ET.parse(f).getroot()
+              for tc in r.iter("testcase"):
+                  total += 1
+                  bad = tc.find("failure") if tc.find("failure") is not None else tc.find("error")
+                  name = tc.get("classname").split(".")[-1] + "." + tc.get("name")
+                  if bad is not None:
+                      fails += 1
+                      lines.append("ÉCHEC  " + name + "\n" + (bad.get("message") or "")[:600] + "\n" + (bad.text or "")[:1500])
+                  else:
+                      lines.append("ok     " + name)
+          print(f"Tests unitaires : {total - fails}/{total} réussis")
+          print("\n".join(lines))
+          PY
+          [ -s /tmp/r/unit.txt ] || echo "Pas de résultats (compilation des tests échouée ?)" > /tmp/r/unit.txt
+          grep -nE "^e: |error:|FAILED|What went wrong" -A3 unit.log | head -80 >> /tmp/r/unit.txt || true
+          cp -r test-out/*.txt /tmp/r/ 2>/dev/null || true
+          for f in test-out/screens/*.png; do
+            [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -vf scale=960:-1 -q:v 4 "/tmp/r/screens/$(basename "${f%.png}").jpg"
+          done
+          tail -n 300 media/requests.log > /tmp/r/requetes_faux_serveur.txt 2>/dev/null || true
+          cd /tmp/r
+          { echo "sha=${{ github.sha }}"; echo "date=$(date -u +%FT%TZ)"; } > status.txt
+          git init -q && git checkout -q -b test-results
+          git add -A
+          git -c user.name=ci -c user.email=ci@noatv.local commit -qm "Tests ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" test-results

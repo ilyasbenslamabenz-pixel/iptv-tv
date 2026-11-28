@@ -80,6 +80,8 @@ class Xtream(
     }
 
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
+    /** Encodage pour un segment de chemin (espace = %20, pas "+"). */
+    private fun seg(s: String) = URLEncoder.encode(s, "UTF-8").replace("+", "%20")
 
     private fun api(action: String?, vararg params: Pair<String, Any>): String {
         val sb = StringBuilder("$base/player_api.php?username=${enc(user)}&password=${enc(pass)}")
@@ -317,10 +319,10 @@ class Xtream(
 
     // ---------- Adresses de lecture ----------
 
-    fun liveUrl(id: Int, ext: String) = "$base/live/${enc(user)}/${enc(pass)}/$id.$ext"
+    fun liveUrl(id: Int, ext: String) = "$base/live/${seg(user)}/${seg(pass)}/$id.$ext"
     fun movieUrl(m: Movie) = movieUrl(m.id, m.ext)
-    fun movieUrl(id: Int, ext: String) = "$base/movie/${enc(user)}/${enc(pass)}/$id.$ext"
-    fun episodeUrl(e: Episode) = "$base/series/${enc(user)}/${enc(pass)}/${e.id}.${e.ext}"
+    fun movieUrl(id: Int, ext: String) = "$base/movie/${seg(user)}/${seg(pass)}/$id.$ext"
+    fun episodeUrl(e: Episode) = "$base/series/${seg(user)}/${seg(pass)}/${e.id}.${e.ext}"
 
     /** Replay (timeshift) d'une émission passée. */
     fun replayUrl(channelId: Int, p: Program, serverTz: TimeZone): String {
@@ -329,7 +331,7 @@ class Xtream(
             s.substring(0, 10) + ":" + s.substring(11, 13) + "-" + s.substring(14, 16)
         } ?: SimpleDateFormat("yyyy-MM-dd:HH-mm", Locale.US).apply { timeZone = serverTz }.format(Date(p.start))
         val minutes = ((p.end - p.start) / 60_000L).toInt().coerceAtLeast(1) + 2
-        return "$base/timeshift/${enc(user)}/${enc(pass)}/$minutes/$start/$channelId.ts"
+        return "$base/timeshift/${seg(user)}/${seg(pass)}/$minutes/$start/$channelId.ts"
     }
 
     // ---------- Aides ----------
