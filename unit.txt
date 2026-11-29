@@ -1,0 +1,25 @@
+Tests unitaires : 24/24 réussis
+ok     LogicTest.recents_mostRecentFirst_noDuplicates
+ok     LogicTest.normalize_removesAccentsCaseAndPunctuation
+ok     LogicTest.vodFavorites_toggle_newestFirst
+ok     LogicTest.durations_andProgress
+ok     LogicTest.resume_onlyKeptBetween30sAndNearEnd
+ok     LogicTest.separatorChannels_areDetected
+ok     LogicTest.favorites_toggle
+ok     LogicTest.dayLabel_handlesYesterdayAndToday
+ok     XtreamTest.lists_fallBackToCache_whenServerSendsHtml
+ok     XtreamTest.replayUrl_usesServerStartTime_andDurationInMinutes
+ok     XtreamTest.forEachVod_streamsCatalog_withNullsAndMixedTypes
+ok     XtreamTest.seriesInfo_episodesAsArray
+ok     XtreamTest.epg_decodesBase64_keepsPlainText_skipsBrokenAndDuplicates
+ok     XtreamTest.emptyOrNullBody_givesEmptyList
+ok     XtreamTest.seriesInfo_episodesAsObject
+ok     XtreamTest.account_unknownTimezoneFallsBackToDevice_andNullsAreSafe
+ok     XtreamTest.account_refused
+ok     XtreamTest.http401_failsFast_withoutRetries
+ok     XtreamTest.account_isParsed
+ok     XtreamTest.forEachVod_series_usesSeriesIdAndCover
+ok     XtreamTest.streamUrls_encodeCredentialsAsPathSegments
+ok     XtreamTest.liveStreams_handleMixedTypesAndNulls
+ok     XtreamTest.replayUrl_withoutServerTime_formatsInServerTimezone
+ok     XtreamTest.movieInfo_nullExtension_defaultsToMp4

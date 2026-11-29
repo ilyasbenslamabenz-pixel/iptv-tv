@@ -1,0 +1,1500 @@
+11-29 15:04:38.609  9912  9912 D AndroidRuntime: Shutting down VM
+11-29 15:04:42.875  9929  9929 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:04:42.876  9929  9929 I AndroidRuntime: Using default boot image
+11-29 15:04:42.876  9929  9929 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:04:42.928  9929  9929 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:04:42.931  9929  9929 D AndroidRuntime: Shutting down VM
+11-29 15:04:46.190  9942  9942 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:04:46.191  9942  9942 I AndroidRuntime: Using default boot image
+11-29 15:04:46.191  9942  9942 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:04:46.242  9942  9942 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:04:46.246  9942  9942 D AndroidRuntime: Shutting down VM
+11-29 15:04:48.504  9955  9955 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:04:48.506  9955  9955 I AndroidRuntime: Using default boot image
+11-29 15:04:48.506  9955  9955 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:04:48.561  9955  9955 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:04:48.564  9955  9955 D AndroidRuntime: Shutting down VM
+11-29 15:04:52.839  9971  9971 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:04:52.840  9971  9971 I AndroidRuntime: Using default boot image
+11-29 15:04:52.840  9971  9971 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:04:52.890  9971  9971 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:04:52.893  9971  9971 D AndroidRuntime: Shutting down VM
+11-29 15:04:56.163  9984  9984 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:04:56.165  9984  9984 I AndroidRuntime: Using default boot image
+11-29 15:04:56.165  9984  9984 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:04:56.212  9984  9984 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:04:56.216  9984  9984 D AndroidRuntime: Shutting down VM
+11-29 15:04:58.475 10000 10000 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:04:58.477 10000 10000 I AndroidRuntime: Using default boot image
+11-29 15:04:58.477 10000 10000 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:04:58.526 10000 10000 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:04:58.939 10000 10000 D AndroidRuntime: Shutting down VM
+11-29 15:05:00.934   470  4152 W NotificationService: Toast already killed. pkg=ch.ilyas.iptvtv token=android.os.BinderProxy@c97721d
+11-29 15:05:03.069 10019 10019 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:03.070 10019 10019 I AndroidRuntime: Using default boot image
+11-29 15:05:03.070 10019 10019 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:03.123 10019 10019 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:03.128 10019 10019 D AndroidRuntime: Shutting down VM
+11-29 15:05:04.393 10033 10033 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:04.395 10033 10033 I AndroidRuntime: Using default boot image
+11-29 15:05:04.395 10033 10033 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:04.444 10033 10033 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:04.448 10033 10033 D AndroidRuntime: Shutting down VM
+11-29 15:05:06.707 10046 10046 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:06.708 10046 10046 I AndroidRuntime: Using default boot image
+11-29 15:05:06.708 10046 10046 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:06.761 10046 10046 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:06.765 10046 10046 D AndroidRuntime: Shutting down VM
+11-29 15:05:11.208 10067 10067 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:11.209 10067 10067 I AndroidRuntime: Using default boot image
+11-29 15:05:11.209 10067 10067 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:11.260 10067 10067 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:11.264 10067 10067 D AndroidRuntime: Shutting down VM
+11-29 15:05:14.924   470  4152 I ActivityManager: Force stopping ch.ilyas.iptvtv appid=10076 user=0: from pid 10092
+11-29 15:05:14.924   470  4152 I ActivityManager: Killing 9467:ch.ilyas.iptvtv/u0a76 (adj 0): stop ch.ilyas.iptvtv due to from pid 10092
+11-29 15:05:14.925   470  4152 W ActivityTaskManager: Force removing ActivityRecord{2337799 u0 ch.ilyas.iptvtv/.ui.MainActivity t7 f}}: app died, no saved state
+11-29 15:05:16.017   470   658 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=ch.ilyas.iptvtv/.ui.SplashActivity} from uid 2000
+11-29 15:05:16.052   470   508 I ActivityManager: Start proc 10101:ch.ilyas.iptvtv/u0a76 for pre-top-activity {ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity}
+11-29 15:05:16.110 10101 10101 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 45 lines
+11-29 15:05:16.204 10101 10122 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 3 lines
+11-29 15:05:16.259 10101 10120 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 10 lines
+11-29 15:05:16.671   470   506 D ArtManagerInternalImpl: /data/misc/iorapd/ch.ilyas.iptvtv/1/ch.ilyas.iptvtv.ui.SplashActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 15:05:16.672   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.SplashActivity: +647ms
+11-29 15:05:18.399   470  2372 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.ui.MainActivity} from uid 10076
+11-29 15:05:18.741   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.MainActivity: +341ms
+11-29 15:05:19.486 10101 10137 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:05:19.500 10101 10142 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 3 lines
+11-29 15:05:19.502 10101 10141 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 11 lines
+11-29 15:05:27.742 10365 10365 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:27.744 10365 10365 I AndroidRuntime: Using default boot image
+11-29 15:05:27.744 10365 10365 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:27.825 10365 10365 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:27.830 10365 10365 D AndroidRuntime: Shutting down VM
+11-29 15:05:29.133 10414 10414 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:29.136 10414 10414 I AndroidRuntime: Using default boot image
+11-29 15:05:29.136 10414 10414 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:29.230 10414 10414 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:29.234 10414 10414 D AndroidRuntime: Shutting down VM
+11-29 15:05:30.104   470  2372 W NotificationService: Toast already killed. pkg=ch.ilyas.iptvtv token=android.os.BinderProxy@1670593
+11-29 15:05:30.545 10462 10462 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:30.547 10462 10462 I AndroidRuntime: Using default boot image
+11-29 15:05:30.547 10462 10462 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:30.630 10462 10462 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:30.634 10462 10462 D AndroidRuntime: Shutting down VM
+11-29 15:05:30.896 10101 10486 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:05:30.907 10101 10101 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 59 lines
+11-29 15:05:30.954 10101 10141 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:05:31.719 10101 10492 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 3 lines
+11-29 15:05:31.721 10101 10491 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 12 lines
+11-29 15:05:31.934 10505 10505 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:31.964 10505 10505 I AndroidRuntime: Using default boot image
+11-29 15:05:31.965 10505 10505 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:32.093 10505 10505 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:32.111 10505 10505 D AndroidRuntime: Shutting down VM
+11-29 15:05:32.364 10101 10533 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:05:33.379 10535 10535 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:33.381 10535 10535 I AndroidRuntime: Using default boot image
+11-29 15:05:33.381 10535 10535 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:33.429 10535 10535 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:33.433 10535 10535 D AndroidRuntime: Shutting down VM
+11-29 15:05:34.689 10548 10548 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:34.690 10548 10548 I AndroidRuntime: Using default boot image
+11-29 15:05:34.690 10548 10548 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:34.739 10548 10548 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:34.748 10548 10548 D AndroidRuntime: Shutting down VM
+11-29 15:05:36.005 10562 10562 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:36.007 10562 10562 I AndroidRuntime: Using default boot image
+11-29 15:05:36.007 10562 10562 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:36.056 10562 10562 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:36.064 10562 10562 D AndroidRuntime: Shutting down VM
+11-29 15:05:40.501 10579 10579 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:40.502 10579 10579 I AndroidRuntime: Using default boot image
+11-29 15:05:40.502 10579 10579 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:40.555 10579 10579 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:40.560 10579 10579 D AndroidRuntime: Shutting down VM
+11-29 15:05:43.830 10592 10592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:43.832 10592 10592 I AndroidRuntime: Using default boot image
+11-29 15:05:43.832 10592 10592 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:43.883 10592 10592 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:43.886   470   658 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.ui.DetailActivity (has extras)} from uid 10076
+11-29 15:05:43.890 10592 10592 D AndroidRuntime: Shutting down VM
+11-29 15:05:44.019   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.DetailActivity: +131ms
+11-29 15:05:51.345 10612 10612 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:51.347 10612 10612 I AndroidRuntime: Using default boot image
+11-29 15:05:51.347 10612 10612 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:51.401 10612 10612 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:51.407 10612 10612 D AndroidRuntime: Shutting down VM
+11-29 15:05:53.840 10629 10629 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:53.841 10629 10629 I AndroidRuntime: Using default boot image
+11-29 15:05:53.841 10629 10629 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:53.892 10629 10629 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:53.901 10629 10629 D AndroidRuntime: Shutting down VM
+11-29 15:05:57.334 10652 10652 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:57.336 10652 10652 I AndroidRuntime: Using default boot image
+11-29 15:05:57.336 10652 10652 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:57.389 10652 10652 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:57.400 10652 10652 D AndroidRuntime: Shutting down VM
+11-29 15:05:58.662 10665 10665 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:05:58.664 10665 10665 I AndroidRuntime: Using default boot image
+11-29 15:05:58.664 10665 10665 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:05:58.714 10665 10665 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:05:58.717 10665 10665 D AndroidRuntime: Shutting down VM
+11-29 15:06:01.151 10684 10684 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:01.152 10684 10684 I AndroidRuntime: Using default boot image
+11-29 15:06:01.152 10684 10684 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:01.206 10684 10684 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:01.210   470   658 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.player.PlayerActivity (has extras)} from uid 10076
+11-29 15:06:01.222 10684 10684 D AndroidRuntime: Shutting down VM
+11-29 15:06:01.240 10101 10101 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 39 lines
+11-29 15:06:01.242   470  2372 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/10101 clientId=android.media.AudioManager@e77bceby.d@d4d3a48 callingPack=ch.ilyas.iptvtv req=1 flags=0x0 sdk=34
+11-29 15:06:01.316   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.player.PlayerActivity: +106ms
+11-29 15:06:01.437 10101 10702 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 3 lines
+11-29 15:06:01.440 10101 10701 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:06:01.567 10101 10698 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 10 lines
+11-29 15:06:01.701 10101 10110 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:06:15.139 11062 11062 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:15.157 11062 11062 I AndroidRuntime: Using default boot image
+11-29 15:06:15.157 11062 11062 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:15.224 11062 11062 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:15.271 11062 11062 D AndroidRuntime: Shutting down VM
+11-29 15:06:15.882 10101 10101 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 103 lines
+11-29 15:06:16.226 11147 11147 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:16.235 11147 11147 I AndroidRuntime: Using default boot image
+11-29 15:06:16.235 11147 11147 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:16.341 11147 11147 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:16.361 11147 11147 D AndroidRuntime: Shutting down VM
+11-29 15:06:17.355 11248 11248 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:17.358 11248 11248 I AndroidRuntime: Using default boot image
+11-29 15:06:17.358 11248 11248 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:17.433 11248 11248 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:17.452 11248 11248 D AndroidRuntime: Shutting down VM
+11-29 15:06:18.429 11304 11304 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:18.445 11304 11304 I AndroidRuntime: Using default boot image
+11-29 15:06:18.445 11304 11304 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:18.552 11304 11304 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:18.580 11304 11304 D AndroidRuntime: Shutting down VM
+11-29 15:06:19.498 11366 11366 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:19.500 11366 11366 I AndroidRuntime: Using default boot image
+11-29 15:06:19.500 11366 11366 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:19.558 11366 11366 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:19.562 11366 11366 D AndroidRuntime: Shutting down VM
+11-29 15:06:19.567 11366 11381 I AndroidRuntime: NOTE: attach of thread 'Binder:11366_1' failed
+11-29 15:06:20.515 11424 11424 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:20.556 11424 11424 I AndroidRuntime: Using default boot image
+11-29 15:06:20.556 11424 11424 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:20.688 11424 11424 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:20.697 11424 11424 D AndroidRuntime: Shutting down VM
+11-29 15:06:21.621 11507 11507 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:21.623 11507 11507 I AndroidRuntime: Using default boot image
+11-29 15:06:21.623 11507 11507 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:21.728 11507 11507 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:21.732 11507 11507 D AndroidRuntime: Shutting down VM
+11-29 15:06:22.684 11580 11580 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:22.685 11580 11580 I AndroidRuntime: Using default boot image
+11-29 15:06:22.685 11580 11580 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:22.763 11580 11580 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:22.769 11580 11580 D AndroidRuntime: Shutting down VM
+11-29 15:06:23.684 11670 11670 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:23.692 11670 11670 I AndroidRuntime: Using default boot image
+11-29 15:06:23.692 11670 11670 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:23.788 11670 11670 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:23.791 11670 11670 D AndroidRuntime: Shutting down VM
+11-29 15:06:23.900 11670 11687 I AndroidRuntime: NOTE: attach of thread 'Binder:11670_2' failed
+11-29 15:06:24.768 11764 11764 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:24.770 11764 11764 I AndroidRuntime: Using default boot image
+11-29 15:06:24.770 11764 11764 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:24.836 11764 11764 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:24.856 11764 11764 D AndroidRuntime: Shutting down VM
+11-29 15:06:25.792 10101 10698 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 13 lines
+11-29 15:06:25.931 11812 11812 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:25.988 11812 11812 I AndroidRuntime: Using default boot image
+11-29 15:06:25.988 11812 11812 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:26.271 11812 11812 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:26.279 11812 11812 D AndroidRuntime: Shutting down VM
+11-29 15:06:26.930 10101 10101 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 132 lines
+11-29 15:06:27.190 11923 11923 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:27.196 11923 11923 I AndroidRuntime: Using default boot image
+11-29 15:06:27.196 11923 11923 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:27.257 11923 11923 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:27.272 11923 11923 D AndroidRuntime: Shutting down VM
+11-29 15:06:28.306 11980 11980 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:28.308 11980 11980 I AndroidRuntime: Using default boot image
+11-29 15:06:28.308 11980 11980 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:28.435 11980 11980 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:28.438 11980 11980 D AndroidRuntime: Shutting down VM
+11-29 15:06:29.414 12057 12057 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:29.417 12057 12057 I AndroidRuntime: Using default boot image
+11-29 15:06:29.417 12057 12057 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:29.533 12057 12057 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:29.536 12057 12057 D AndroidRuntime: Shutting down VM
+11-29 15:06:30.556 12128 12128 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:30.558 12128 12128 I AndroidRuntime: Using default boot image
+11-29 15:06:30.558 12128 12128 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:30.628 12128 12128 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:30.644 12128 12128 D AndroidRuntime: Shutting down VM
+11-29 15:06:31.599 12221 12221 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:31.620 12221 12221 I AndroidRuntime: Using default boot image
+11-29 15:06:31.620 12221 12221 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:31.674 12221 12221 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:31.685 12221 12221 D AndroidRuntime: Shutting down VM
+11-29 15:06:32.601 12282 12282 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:32.622 12282 12282 I AndroidRuntime: Using default boot image
+11-29 15:06:32.622 12282 12282 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:32.797 12282 12282 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:32.800 12282 12282 D AndroidRuntime: Shutting down VM
+11-29 15:06:33.783 12383 12383 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:33.784 12383 12383 I AndroidRuntime: Using default boot image
+11-29 15:06:33.784 12383 12383 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:33.846 12383 12383 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:33.853 12383 12383 D AndroidRuntime: Shutting down VM
+11-29 15:06:34.801 12480 12480 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:34.808 12480 12480 I AndroidRuntime: Using default boot image
+11-29 15:06:34.808 12480 12480 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:34.887 12480 12480 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:34.891 12480 12480 D AndroidRuntime: Shutting down VM
+11-29 15:06:35.784 12547 12547 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:35.790 12547 12547 I AndroidRuntime: Using default boot image
+11-29 15:06:35.793 12547 12547 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:35.852 12547 12547 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:35.855 12547 12547 D AndroidRuntime: Shutting down VM
+11-29 15:06:36.783 12602 12602 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:36.786 12602 12602 I AndroidRuntime: Using default boot image
+11-29 15:06:36.786 12602 12602 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:36.858 12602 12602 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:36.875 12602 12602 D AndroidRuntime: Shutting down VM
+11-29 15:06:37.860 12664 12664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:37.862 12664 12664 I AndroidRuntime: Using default boot image
+11-29 15:06:37.862 12664 12664 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:37.984 12664 12664 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:38.005 12664 12664 D AndroidRuntime: Shutting down VM
+11-29 15:06:39.007 12736 12736 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:39.083 12736 12736 I AndroidRuntime: Using default boot image
+11-29 15:06:39.083 12736 12736 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:39.177 12736 12736 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:39.187 12736 12736 D AndroidRuntime: Shutting down VM
+11-29 15:06:40.074 10101 10698 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 12 lines
+11-29 15:06:40.165 12795 12795 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:40.190 12795 12795 I AndroidRuntime: Using default boot image
+11-29 15:06:40.190 12795 12795 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:40.338 12795 12795 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:40.378 12795 12795 D AndroidRuntime: Shutting down VM
+11-29 15:06:41.003 10101 10101 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 100 lines
+11-29 15:06:41.312 12906 12906 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:41.314 12906 12906 I AndroidRuntime: Using default boot image
+11-29 15:06:41.314 12906 12906 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:41.481 12906 12906 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:41.497 12906 12906 D AndroidRuntime: Shutting down VM
+11-29 15:06:42.487 13001 13001 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:42.489 13001 13001 I AndroidRuntime: Using default boot image
+11-29 15:06:42.489 13001 13001 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:42.553 13001 13001 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:42.557 13001 13001 D AndroidRuntime: Shutting down VM
+11-29 15:06:42.581 13001 13017 I AndroidRuntime: NOTE: attach of thread 'Binder:13001_2' failed
+11-29 15:06:43.639 13096 13096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:43.675 13096 13096 I AndroidRuntime: Using default boot image
+11-29 15:06:43.675 13096 13096 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:43.701 10101 10111 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:06:43.706 10101 10113 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:06:43.768 13096 13096 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:43.781 13096 13096 D AndroidRuntime: Shutting down VM
+11-29 15:06:44.698 13159 13159 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:44.700 13159 13159 I AndroidRuntime: Using default boot image
+11-29 15:06:44.700 13159 13159 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:44.841 13159 13159 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:44.848 13159 13159 D AndroidRuntime: Shutting down VM
+11-29 15:06:45.854 13224 13224 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:45.856 13224 13224 I AndroidRuntime: Using default boot image
+11-29 15:06:45.856 13224 13224 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:45.921 13224 13224 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:45.939 13224 13224 D AndroidRuntime: Shutting down VM
+11-29 15:06:46.939 13297 13297 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:46.941 13297 13297 I AndroidRuntime: Using default boot image
+11-29 15:06:46.941 13297 13297 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:47.047 13297 13297 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:47.063 13297 13297 D AndroidRuntime: Shutting down VM
+11-29 15:06:47.991 13379 13379 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:48.006 13379 13379 I AndroidRuntime: Using default boot image
+11-29 15:06:48.006 13379 13379 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:48.181 13379 13379 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:48.193 13379 13379 D AndroidRuntime: Shutting down VM
+11-29 15:06:49.244 13462 13462 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:49.246 13462 13462 I AndroidRuntime: Using default boot image
+11-29 15:06:49.246 13462 13462 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:49.323 13462 13462 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:49.327 13462 13462 D AndroidRuntime: Shutting down VM
+11-29 15:06:49.354 13462 13484 I AndroidRuntime: NOTE: attach of thread 'Binder:13462_1' failed
+11-29 15:06:50.352 13560 13560 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:06:50.367 13560 13560 I AndroidRuntime: Using default boot image
+11-29 15:06:50.367 13560 13560 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:06:50.509 13560 13560 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:06:50.523 13560 13560 D AndroidRuntime: Shutting down VM
+11-29 15:06:59.023 10101 10101 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 59 lines
+11-29 15:06:59.239 10101 10698 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:07:12.088 14144 14144 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:12.089 14144 14144 I AndroidRuntime: Using default boot image
+11-29 15:07:12.089 14144 14144 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:12.164 14144 14144 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:12.168 14144 14144 D AndroidRuntime: Shutting down VM
+11-29 15:07:12.172 14144 14158 I AndroidRuntime: NOTE: attach of thread 'Binder:14144_2' failed
+11-29 15:07:14.490 14216 14216 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:14.506 14216 14216 I AndroidRuntime: Using default boot image
+11-29 15:07:14.506 14216 14216 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:14.581 14216 14216 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:14.592 14216 14216 D AndroidRuntime: Shutting down VM
+11-29 15:07:17.288 14303 14303 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:17.290 14303 14303 I AndroidRuntime: Using default boot image
+11-29 15:07:17.290 14303 14303 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:17.370 14303 14303 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:17.390 10101 10101 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 47 lines
+11-29 15:07:17.408 14303 14303 D AndroidRuntime: Shutting down VM
+11-29 15:07:17.580 10101 10698 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:07:26.985 14574 14574 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:26.986 14574 14574 I AndroidRuntime: Using default boot image
+11-29 15:07:26.986 14574 14574 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:27.086 14574 14574 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:27.126 14574 14574 D AndroidRuntime: Shutting down VM
+11-29 15:07:27.211 10101 14595 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:07:27.235 10101 10701 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:07:27.300 10101 10117 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 2 lines
+11-29 15:07:27.410 10101 10111 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:07:31.894   470  6790 I ActivityManager: Force stopping ch.ilyas.iptvtv appid=10076 user=0: from pid 14610
+11-29 15:07:31.895   470  6790 I ActivityManager: Killing 10101:ch.ilyas.iptvtv/u0a76 (adj 0): stop ch.ilyas.iptvtv due to from pid 14610
+11-29 15:07:31.896   470  6790 W ActivityTaskManager: Force removing ActivityRecord{1b9d832 u0 ch.ilyas.iptvtv/.ui.DetailActivity t8 f}}: app died, no saved state
+11-29 15:07:31.900   470  6790 W ActivityTaskManager: Force removing ActivityRecord{1837e28 u0 ch.ilyas.iptvtv/.ui.MainActivity t8 f}}: app died, no saved state
+11-29 15:07:33.010   470  6790 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=ch.ilyas.iptvtv/.ui.SplashActivity} from uid 2000
+11-29 15:07:33.091   470   508 I ActivityManager: Start proc 14623:ch.ilyas.iptvtv/u0a76 for pre-top-activity {ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity}
+11-29 15:07:33.105 14623 14623 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 45 lines
+11-29 15:07:33.174 14623 14645 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 3 lines
+11-29 15:07:33.261 14623 14643 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 10 lines
+11-29 15:07:33.590   470   506 D ArtManagerInternalImpl: /data/misc/iorapd/ch.ilyas.iptvtv/1/ch.ilyas.iptvtv.ui.SplashActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 15:07:33.591   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.SplashActivity: +569ms
+11-29 15:07:35.394   470  6790 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.ui.MainActivity} from uid 10076
+11-29 15:07:35.751   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.MainActivity: +356ms
+11-29 15:07:36.487 14623 14659 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:07:36.512 14623 14664 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 3 lines
+11-29 15:07:36.519 14623 14663 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 11 lines
+11-29 15:07:44.654 14883 14883 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:44.655 14883 14883 I AndroidRuntime: Using default boot image
+11-29 15:07:44.655 14883 14883 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:44.756 14883 14883 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:44.829 14883 14883 D AndroidRuntime: Shutting down VM
+11-29 15:07:46.116 14934 14934 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:46.117 14934 14934 I AndroidRuntime: Using default boot image
+11-29 15:07:46.117 14934 14934 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:46.177 14934 14934 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:46.186 14934 14934 D AndroidRuntime: Shutting down VM
+11-29 15:07:47.158   470  6730 W NotificationService: Toast already killed. pkg=ch.ilyas.iptvtv token=android.os.BinderProxy@87e7ff9
+11-29 15:07:47.479 14981 14981 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:47.497 14981 14981 I AndroidRuntime: Using default boot image
+11-29 15:07:47.504 14981 14981 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:47.593 14981 14981 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:47.598 14981 14981 D AndroidRuntime: Shutting down VM
+11-29 15:07:47.863 14623 15005 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:07:47.882 14623 14623 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 22 lines
+11-29 15:07:47.915 14623 14663 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:07:47.954 14623 14662 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:07:48.648 14623 14623 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 29 lines
+11-29 15:07:48.692 14623 15011 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 3 lines
+11-29 15:07:48.701 14623 15010 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 12 lines
+11-29 15:07:48.909 15022 15022 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:48.923 15022 15022 I AndroidRuntime: Using default boot image
+11-29 15:07:48.923 15022 15022 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:48.975 15022 15022 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:49.018 15022 15022 D AndroidRuntime: Shutting down VM
+11-29 15:07:49.260 14623 15051 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:07:50.281 15052 15052 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:50.282 15052 15052 I AndroidRuntime: Using default boot image
+11-29 15:07:50.282 15052 15052 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:50.330 15052 15052 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:50.335 15052 15052 D AndroidRuntime: Shutting down VM
+11-29 15:07:51.591 15065 15065 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:51.593 15065 15065 I AndroidRuntime: Using default boot image
+11-29 15:07:51.593 15065 15065 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:51.645 15065 15065 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:51.649 15065 15065 D AndroidRuntime: Shutting down VM
+11-29 15:07:52.915 15079 15079 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:52.916 15079 15079 I AndroidRuntime: Using default boot image
+11-29 15:07:52.916 15079 15079 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:52.964 15079 15079 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:52.967 15079 15079 D AndroidRuntime: Shutting down VM
+11-29 15:07:54.239 15092 15092 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:54.241 15092 15092 I AndroidRuntime: Using default boot image
+11-29 15:07:54.241 15092 15092 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:54.289 15092 15092 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:54.293 15092 15092 D AndroidRuntime: Shutting down VM
+11-29 15:07:58.725 15109 15109 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:07:58.726 15109 15109 I AndroidRuntime: Using default boot image
+11-29 15:07:58.726 15109 15109 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:07:58.776 15109 15109 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:07:58.780 15109 15109 D AndroidRuntime: Shutting down VM
+11-29 15:08:01.039 15123 15123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:01.041 15123 15123 I AndroidRuntime: Using default boot image
+11-29 15:08:01.041 15123 15123 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:01.091 15123 15123 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:01.113   999   999 I AndroidIME: AbstractIme.onActivate():86 LatinTVIme.onActivate() : EditorInfo = inputType=Text imeActionName=SEARCH dump=[inputType=0x80001 imeOptions=0x14000003 privateImeOptions=null actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=Film, série ou chaîne… label=null packageName=ch.ilyas.iptvtv autofillId=1073741832 fieldId=2131165393 fieldName=null extras=null hintLocales=null contentMimeTypes=null ], IncognitoMode = false, DeviceLocked = false
+11-29 15:08:01.321 15123 15123 D AndroidRuntime: Shutting down VM
+11-29 15:08:06.086 15167 15167 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:06.088 15167 15167 I AndroidRuntime: Using default boot image
+11-29 15:08:06.088 15167 15167 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:06.136 15167 15167 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:06.140 15167 15167 D AndroidRuntime: Shutting down VM
+11-29 15:08:08.782 15184 15184 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:08.783 15184 15184 I AndroidRuntime: Using default boot image
+11-29 15:08:08.783 15184 15184 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:08.832 15184 15184 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:08.836   470  6790 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.ui.DetailActivity (has extras)} from uid 10076
+11-29 15:08:08.839 15184 15184 D AndroidRuntime: Shutting down VM
+11-29 15:08:08.953   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.DetailActivity: +116ms
+11-29 15:08:15.313 15204 15204 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:15.314 15204 15204 I AndroidRuntime: Using default boot image
+11-29 15:08:15.314 15204 15204 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:15.369 15204 15204 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:15.385 15204 15204 D AndroidRuntime: Shutting down VM
+11-29 15:08:18.693 15217 15217 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:18.695 15217 15217 I AndroidRuntime: Using default boot image
+11-29 15:08:18.695 15217 15217 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:18.745 15217 15217 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:18.748 15217 15217 D AndroidRuntime: Shutting down VM
+11-29 15:08:21.006 15230 15230 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:21.007 15230 15230 I AndroidRuntime: Using default boot image
+11-29 15:08:21.007 15230 15230 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:21.057 15230 15230 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:21.060 15230 15230 D AndroidRuntime: Shutting down VM
+11-29 15:08:21.510 15243 15243 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:21.511 15243 15243 I AndroidRuntime: Using default boot image
+11-29 15:08:21.526 15243 15243 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:21.572 15243 15243 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:21.575 15243 15243 D AndroidRuntime: Shutting down VM
+11-29 15:08:22.025 15256 15256 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:22.026 15256 15256 I AndroidRuntime: Using default boot image
+11-29 15:08:22.026 15256 15256 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:22.072 15256 15256 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:22.075 15256 15256 D AndroidRuntime: Shutting down VM
+11-29 15:08:22.525 15269 15269 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:22.541 15269 15269 I AndroidRuntime: Using default boot image
+11-29 15:08:22.541 15269 15269 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:22.591 15269 15269 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:22.606 15269 15269 D AndroidRuntime: Shutting down VM
+11-29 15:08:23.057 15282 15282 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:23.058 15282 15282 I AndroidRuntime: Using default boot image
+11-29 15:08:23.058 15282 15282 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:23.105 15282 15282 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:23.108 15282 15282 D AndroidRuntime: Shutting down VM
+11-29 15:08:23.557 15295 15295 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:23.573 15295 15295 I AndroidRuntime: Using default boot image
+11-29 15:08:23.573 15295 15295 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:23.623 15295 15295 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:23.625 15295 15295 D AndroidRuntime: Shutting down VM
+11-29 15:08:24.084 15308 15308 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:24.085 15308 15308 I AndroidRuntime: Using default boot image
+11-29 15:08:24.085 15308 15308 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:24.137 15308 15308 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:24.140 15308 15308 D AndroidRuntime: Shutting down VM
+11-29 15:08:24.593 15321 15321 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:24.609 15321 15321 I AndroidRuntime: Using default boot image
+11-29 15:08:24.609 15321 15321 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:24.662 15321 15321 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:24.678   999   999 I AndroidIME: AbstractIme.onActivate():86 LatinTVIme.onActivate() : EditorInfo = inputType=Text imeActionName=SEARCH dump=[inputType=0x80001 imeOptions=0x1c000003 privateImeOptions=null actionLabel=null actionId=0 initialSelStart=4 initialSelEnd=4 initialCapsMode=0x0 hintText=Film, série ou chaîne… label=null packageName=ch.ilyas.iptvtv autofillId=1073741832 fieldId=2131165393 fieldName=null extras=null hintLocales=null contentMimeTypes=null ], IncognitoMode = false, DeviceLocked = false
+11-29 15:08:24.924 15321 15321 D AndroidRuntime: Shutting down VM
+11-29 15:08:28.386 15335 15335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:28.387 15335 15335 I AndroidRuntime: Using default boot image
+11-29 15:08:28.387 15335 15335 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:28.435 15335 15335 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:28.439 15335 15335 D AndroidRuntime: Shutting down VM
+11-29 15:08:31.075 15352 15352 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:31.077 15352 15352 I AndroidRuntime: Using default boot image
+11-29 15:08:31.077 15352 15352 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:31.126 15352 15352 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:31.534 15352 15352 D AndroidRuntime: Shutting down VM
+11-29 15:08:33.536   470  1765 W NotificationService: Toast already killed. pkg=ch.ilyas.iptvtv token=android.os.BinderProxy@4215917
+11-29 15:08:34.982   470  1765 I ActivityManager: Force stopping ch.ilyas.iptvtv appid=10076 user=0: from pid 15378
+11-29 15:08:34.983   470  1765 I ActivityManager: Killing 14623:ch.ilyas.iptvtv/u0a76 (adj 0): stop ch.ilyas.iptvtv due to from pid 15378
+11-29 15:08:34.988   470  1765 W ActivityTaskManager: Force removing ActivityRecord{c751ad u0 ch.ilyas.iptvtv/.ui.MainActivity t9 f}}: app died, no saved state
+11-29 15:08:34.990   470   559 W InputDispatcher: channel '5345ba9 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+11-29 15:08:34.990   470   559 E InputDispatcher: channel '5345ba9 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+11-29 15:08:35.005   470  1765 W InputDispatcher: Attempted to unregister already unregistered input channel '5345ba9 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.MainActivity (server)'
+11-29 15:08:36.085   470  1765 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=ch.ilyas.iptvtv/.ui.SplashActivity} from uid 2000
+11-29 15:08:36.099   470   508 I ActivityManager: Start proc 15387:ch.ilyas.iptvtv/u0a76 for pre-top-activity {ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity}
+11-29 15:08:36.138 15387 15387 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 45 lines
+11-29 15:08:36.250 15387 15406 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 13 lines
+11-29 15:08:36.590   470   506 D ArtManagerInternalImpl: /data/misc/iorapd/ch.ilyas.iptvtv/1/ch.ilyas.iptvtv.ui.SplashActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 15:08:36.591   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.SplashActivity: +502ms
+11-29 15:08:38.445   470  1319 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.ui.MainActivity} from uid 10076
+11-29 15:08:38.789   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.MainActivity: +343ms
+11-29 15:08:39.522 15387 15423 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:08:39.538 15387 15428 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 3 lines
+11-29 15:08:39.545 15387 15427 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 11 lines
+11-29 15:08:47.668 15648 15648 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:47.670 15648 15648 I AndroidRuntime: Using default boot image
+11-29 15:08:47.670 15648 15648 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:47.764 15648 15648 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:47.770 15648 15648 D AndroidRuntime: Shutting down VM
+11-29 15:08:49.045 15697 15697 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:49.047 15697 15697 I AndroidRuntime: Using default boot image
+11-29 15:08:49.047 15697 15697 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:49.129 15697 15697 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:49.134 15697 15697 D AndroidRuntime: Shutting down VM
+11-29 15:08:50.133   470  1765 W NotificationService: Toast already killed. pkg=ch.ilyas.iptvtv token=android.os.BinderProxy@e092b9b
+11-29 15:08:50.422 15744 15744 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:50.424 15744 15744 I AndroidRuntime: Using default boot image
+11-29 15:08:50.424 15744 15744 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:50.497 15744 15744 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:50.530 15744 15744 D AndroidRuntime: Shutting down VM
+11-29 15:08:50.773 15387 15767 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:08:50.787 15387 15387 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 38 lines
+11-29 15:08:50.811 15387 15427 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:08:50.977 15387 15426 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:08:51.560 15387 15773 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 2 lines
+11-29 15:08:51.576 15387 15772 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 4 lines
+11-29 15:08:51.578 15387 15773 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 1 line
+11-29 15:08:51.583 15387 15387 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 2 lines
+11-29 15:08:51.608 15387 15772 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 2 lines
+11-29 15:08:51.666 15387 15387 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 5 lines
+11-29 15:08:51.843 15784 15784 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:51.861 15784 15784 I AndroidRuntime: Using default boot image
+11-29 15:08:51.861 15784 15784 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:51.969 15784 15784 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:51.972 15784 15784 D AndroidRuntime: Shutting down VM
+11-29 15:08:52.233 15387 15815 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 6 lines
+11-29 15:08:52.240 15387 15772 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 5 lines
+11-29 15:08:52.240 15387 15387 I chatty  : uid=10076(ch.ilyas.iptvtv) expire 2 lines
+11-29 15:08:53.230 15816 15816 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:53.232 15816 15816 I AndroidRuntime: Using default boot image
+11-29 15:08:53.232 15816 15816 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:53.285 15816 15816 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:53.289 15816 15816 D AndroidRuntime: Shutting down VM
+11-29 15:08:54.555 15829 15829 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:54.556 15829 15829 I AndroidRuntime: Using default boot image
+11-29 15:08:54.556 15829 15829 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:54.604 15829 15829 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:54.609 15829 15829 D AndroidRuntime: Shutting down VM
+11-29 15:08:55.873 15843 15843 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:55.874 15843 15843 I AndroidRuntime: Using default boot image
+11-29 15:08:55.874 15843 15843 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:55.922 15843 15843 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:55.926 15843 15843 D AndroidRuntime: Shutting down VM
+11-29 15:08:57.203 15856 15856 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:08:57.204 15856 15856 I AndroidRuntime: Using default boot image
+11-29 15:08:57.204 15856 15856 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:08:57.256 15856 15856 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:08:57.260 15856 15856 D AndroidRuntime: Shutting down VM
+11-29 15:09:01.524 15870 15870 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:09:01.526 15870 15870 I AndroidRuntime: Using default boot image
+11-29 15:09:01.526 15870 15870 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:09:01.575 15870 15870 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:09:01.580 15870 15870 D AndroidRuntime: Shutting down VM
+11-29 15:09:03.838 15883 15883 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:09:03.839 15883 15883 I AndroidRuntime: Using default boot image
+11-29 15:09:03.839 15883 15883 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:09:03.904 15883 15883 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:09:03.912   999   999 I AndroidIME: AbstractIme.onActivate():86 LatinTVIme.onActivate() : EditorInfo = inputType=Text imeActionName=SEARCH dump=[inputType=0x80001 imeOptions=0x14000003 privateImeOptions=null actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=Film, série ou chaîne… label=null packageName=ch.ilyas.iptvtv autofillId=1073741832 fieldId=2131165393 fieldName=null extras=null hintLocales=null contentMimeTypes=null ], IncognitoMode = false, DeviceLocked = false
+11-29 15:09:04.150 15883 15883 D AndroidRuntime: Shutting down VM
+11-29 15:09:07.614 15905 15905 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:09:07.616 15905 15905 I AndroidRuntime: Using default boot image
+11-29 15:09:07.616 15905 15905 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:09:07.664 15905 15905 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:09:07.673 15905 15905 D AndroidRuntime: Shutting down VM
+11-29 15:09:10.343 15922 15922 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:09:10.345 15922 15922 I AndroidRuntime: Using default boot image
+11-29 15:09:10.345 15922 15922 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:09:10.397 15922 15922 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:09:10.401   470  2641 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.player.PlayerActivity (has extras)} from uid 10076
+11-29 15:09:10.404 15922 15922 D AndroidRuntime: Shutting down VM
+11-29 15:09:10.442 15387 15387 I ExoPlayerImpl: Init 3443369 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 15:09:10.457   470  6790 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/15387 clientId=android.media.AudioManager@b695efay.d@629ccab callingPack=ch.ilyas.iptvtv req=1 flags=0x0 sdk=34
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal: Playback error
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:09:10.469 15387 15937 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:09:10.539   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.player.PlayerActivity: +137ms
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal: Playback error
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:09:16.552 15387 15937 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal: Playback error
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at w.j.a(SourceFile:9)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at O.s.m(SourceFile:16)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:09:26.574 15387 15937 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal: Playback error
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at w.j.a(SourceFile:9)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at O.s.m(SourceFile:16)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:09:41.590 15387 15937 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:09:51.835 15949 15949 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:09:51.836 15949 15949 I AndroidRuntime: Using default boot image
+11-29 15:09:51.836 15949 15949 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:09:51.887 15949 15949 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:09:51.905 15387 15387 I ExoPlayerImpl: Release 3443369 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg, media3.exoplayer.hls]
+11-29 15:09:51.910 15949 15949 D AndroidRuntime: Shutting down VM
+11-29 15:09:55.219   470  2372 I ActivityManager: Force stopping ch.ilyas.iptvtv appid=10076 user=0: from pid 15966
+11-29 15:09:55.219   470  2372 I ActivityManager: Killing 15387:ch.ilyas.iptvtv/u0a76 (adj 0): stop ch.ilyas.iptvtv due to from pid 15966
+11-29 15:09:55.220   470  2372 W ActivityTaskManager: Force removing ActivityRecord{51db9af u0 ch.ilyas.iptvtv/.ui.MainActivity t10 f}}: app died, no saved state
+11-29 15:09:56.273   470  4150 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=ch.ilyas.iptvtv/.ui.SplashActivity} from uid 2000
+11-29 15:09:56.302   470   508 I ActivityManager: Start proc 16187:ch.ilyas.iptvtv/u0a76 for pre-top-activity {ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity}
+11-29 15:09:56.425 16187 16187 W ch.ilyas.iptvt: Unexpected CPU variant for X86 using defaults: x86
+11-29 15:09:56.426 16187 16187 E ch.ilyas.iptvt: Not starting debugger since process cannot load the jdwp agent.
+11-29 15:09:57.203   470   506 D ArtManagerInternalImpl: /data/misc/iorapd/ch.ilyas.iptvtv/1/ch.ilyas.iptvtv.ui.SplashActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 15:09:57.213   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.SplashActivity: +929ms
+11-29 15:09:58.706   470  1185 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.ui.MainActivity} from uid 10076
+11-29 15:09:59.081   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.MainActivity: +372ms
+11-29 15:09:59.780 16187 16187 I ExoPlayerImpl: Init 2251f10 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 15:09:59.788 16187 16187 I TetheringManager: registerTetheringEventCallback:ch.ilyas.iptvtv
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal: Playback error
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:09:59.803 16187 16238 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal: Playback error
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:10:05.819 16187 16238 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:10:06.082 16030 16270 I katniss_interactor_UiActionExecutor: Foreground app = ch.ilyas.iptvtv
+11-29 15:10:08.257 16395 16395 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:08.258 16395 16395 I AndroidRuntime: Using default boot image
+11-29 15:10:08.258 16395 16395 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:08.329 16395 16395 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:08.334 16395 16395 D AndroidRuntime: Shutting down VM
+11-29 15:10:09.590 16409 16409 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:09.591 16409 16409 I AndroidRuntime: Using default boot image
+11-29 15:10:09.591 16409 16409 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:09.641 16409 16409 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:09.643 16409 16409 D AndroidRuntime: Shutting down VM
+11-29 15:10:10.359   470  4150 W NotificationService: Toast already killed. pkg=ch.ilyas.iptvtv token=android.os.BinderProxy@bdc1eb0
+11-29 15:10:10.905 16422 16422 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:10.907 16422 16422 I AndroidRuntime: Using default boot image
+11-29 15:10:10.907 16422 16422 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:10.958 16422 16422 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:10.963 16422 16422 D AndroidRuntime: Shutting down VM
+11-29 15:10:11.222 16187 16187 I ExoPlayerImpl: Release 2251f10 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource]
+11-29 15:10:11.943 16187 16187 I ExoPlayerImpl: Init e24f0b4 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 15:10:11.995 16187 16440 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 16575489
+11-29 15:10:12.029 16187 16440 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:10:12.276 16455 16455 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:12.294 16455 16455 I AndroidRuntime: Using default boot image
+11-29 15:10:12.294 16455 16455 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:12.374 16455 16455 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:12.380 16455 16455 D AndroidRuntime: Shutting down VM
+11-29 15:10:12.658 16187 16440 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 16575490
+11-29 15:10:12.659 16187 16187 I ExoPlayerImpl: Release e24f0b4 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+11-29 15:10:13.646 16488 16488 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:13.648 16488 16488 I AndroidRuntime: Using default boot image
+11-29 15:10:13.648 16488 16488 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:13.699 16488 16488 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:13.703 16488 16488 D AndroidRuntime: Shutting down VM
+11-29 15:10:14.959 16501 16501 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:14.961 16501 16501 I AndroidRuntime: Using default boot image
+11-29 15:10:14.961 16501 16501 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:15.011 16501 16501 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:15.014 16501 16501 D AndroidRuntime: Shutting down VM
+11-29 15:10:16.271 16515 16515 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:16.273 16515 16515 I AndroidRuntime: Using default boot image
+11-29 15:10:16.273 16515 16515 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:16.326 16515 16515 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:16.331 16515 16515 D AndroidRuntime: Shutting down VM
+11-29 15:10:17.614 16528 16528 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:17.616 16528 16528 I AndroidRuntime: Using default boot image
+11-29 15:10:17.616 16528 16528 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:17.666 16528 16528 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:17.669 16528 16528 D AndroidRuntime: Shutting down VM
+11-29 15:10:21.929 16541 16541 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:21.930 16541 16541 I AndroidRuntime: Using default boot image
+11-29 15:10:21.930 16541 16541 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:21.979 16541 16541 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:21.983 16541 16541 D AndroidRuntime: Shutting down VM
+11-29 15:10:24.241 16554 16554 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:24.242 16554 16554 I AndroidRuntime: Using default boot image
+11-29 15:10:24.242 16554 16554 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:24.291 16554 16554 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:24.300   999   999 I AndroidIME: AbstractIme.onActivate():86 LatinTVIme.onActivate() : EditorInfo = inputType=Text imeActionName=SEARCH dump=[inputType=0x80001 imeOptions=0x14000003 privateImeOptions=null actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=Film, série ou chaîne… label=null packageName=ch.ilyas.iptvtv autofillId=1073741832 fieldId=2131165393 fieldName=null extras=null hintLocales=null contentMimeTypes=null ], IncognitoMode = false, DeviceLocked = false
+11-29 15:10:24.660 16554 16554 D AndroidRuntime: Shutting down VM
+11-29 15:10:28.131 16575 16575 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:28.133 16575 16575 I AndroidRuntime: Using default boot image
+11-29 15:10:28.133 16575 16575 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:28.182 16575 16575 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:28.185 16575 16575 D AndroidRuntime: Shutting down VM
+11-29 15:10:30.721 16588 16588 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:30.722 16588 16588 I AndroidRuntime: Using default boot image
+11-29 15:10:30.722 16588 16588 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:30.772 16588 16588 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:30.775   470  6790 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.player.PlayerActivity (has extras)} from uid 10076
+11-29 15:10:30.782 16588 16588 D AndroidRuntime: Shutting down VM
+11-29 15:10:30.818 16187 16187 I ExoPlayerImpl: Init 9494bdd [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 15:10:30.828   470  4205 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/16187 clientId=android.media.AudioManager@674d29ey.d@c1e017f callingPack=ch.ilyas.iptvtv req=1 flags=0x0 sdk=34
+11-29 15:10:30.927   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.player.PlayerActivity: +150ms
+11-29 15:10:30.935 16187 16608 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 16575491
+11-29 15:10:31.040 16187 16608 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 16575492
+11-29 15:10:54.028 17181 17181 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:10:54.030 17181 17181 I AndroidRuntime: Using default boot image
+11-29 15:10:54.030 17181 17181 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:10:54.094 17181 17181 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 15:10:54.124 17181 17181 D AndroidRuntime: Shutting down VM
+11-29 15:10:54.127 16187 16608 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 16575493
+11-29 15:10:54.128 16187 16187 I ExoPlayerImpl: Release 9494bdd [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+11-29 15:10:57.740   470   496 I ActivityManager: Force stopping ch.ilyas.iptvtv appid=10076 user=0: from pid 17208
+11-29 15:10:57.740   470   496 I ActivityManager: Killing 16187:ch.ilyas.iptvtv/u0a76 (adj 0): stop ch.ilyas.iptvtv due to from pid 17208
+11-29 15:10:57.744   470   496 W ActivityTaskManager: Force removing ActivityRecord{e3d086d u0 ch.ilyas.iptvtv/.ui.MainActivity t11 f}}: app died, no saved state
+11-29 15:10:58.801   470   496 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=ch.ilyas.iptvtv/.ui.SplashActivity} from uid 2000
+11-29 15:10:58.884   470   508 I ActivityManager: Start proc 17224:ch.ilyas.iptvtv/u0a76 for pre-top-activity {ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity}
+11-29 15:10:58.922 17224 17224 W ch.ilyas.iptvt: Unexpected CPU variant for X86 using defaults: x86
+11-29 15:10:58.924 17224 17224 E ch.ilyas.iptvt: Not starting debugger since process cannot load the jdwp agent.
+11-29 15:10:59.457   470   506 D ArtManagerInternalImpl: /data/misc/iorapd/ch.ilyas.iptvtv/1/ch.ilyas.iptvtv.ui.SplashActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 15:10:59.463   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.SplashActivity: +653ms
+11-29 15:11:01.263   470  1766 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.ui.MainActivity} from uid 10076
+11-29 15:11:01.626   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.MainActivity: +362ms
+11-29 15:11:02.327 17224 17224 I ExoPlayerImpl: Init b3097d3 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 15:11:02.334 17224 17224 I TetheringManager: registerTetheringEventCallback:ch.ilyas.iptvtv
+11-29 15:11:02.387 17224 17265 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637377
+11-29 15:11:02.420 17224 17265 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:11:09.766 17461 17461 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 15:11:09.823 17461 17461 I AndroidRuntime: Using default boot image
+11-29 15:11:09.823 17461 17461 I AndroidRuntime: Leaving lock profiling enabled
+11-29 15:11:09.902 17461 17461 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+11-29 15:11:09.903 17461 17461 W Monkey  : args: [-p, ch.ilyas.iptvtv, -s, 4242, --throttle, 220, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 60, --pct-majornav, 40, --pct-syskeys, 0, --pct-appswitch, 0, -v, 1200]
+11-29 15:11:09.903 17461 17461 W Monkey  :  arg: "ch.ilyas.iptvtv"
+11-29 15:11:09.903 17461 17461 W Monkey  : data="ch.ilyas.iptvtv"
+11-29 15:11:09.930 17461 17461 I Monkey  : :AllowPackage: ch.ilyas.iptvtv
+11-29 15:11:09.942 17461 17461 I Monkey  : :Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=ch.ilyas.iptvtv/.ui.SplashActivity;end
+11-29 15:11:09.942   470  1766 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=ch.ilyas.iptvtv/.ui.SplashActivity} from uid 2000
+11-29 15:11:09.942 17461 17461 I Monkey  :     // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=ch.ilyas.iptvtv/.ui.SplashActivity } in package ch.ilyas.iptvtv
+11-29 15:11:10.096   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.ui.SplashActivity: +151ms
+11-29 15:11:10.192   470   559 D InputDispatcher: Waiting to send key to Window{920e361 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:10.226 17224 17265 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637378
+11-29 15:11:10.238 17224 17224 I ExoPlayerImpl: Release b3097d3 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+11-29 15:11:10.238   470   559 D InputDispatcher: Waiting to send key to Window{920e361 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:10.476   470   559 D InputDispatcher: Waiting to send key to Window{920e361 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:11.363   470   559 D InputDispatcher: Waiting to send key to Window{920e361 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:12.171   470  6730 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.ui.MainActivity} from uid 10076
+11-29 15:11:12.028   470   559 D InputDispatcher: Waiting to send key to Window{920e361 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.SplashActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:12.171 17461 17483 I Monkey  :     // Allowing start of Intent { cmp=ch.ilyas.iptvtv/.ui.MainActivity } in package ch.ilyas.iptvtv
+11-29 15:11:12.188 17461 17483 I Monkey  :     // activityResuming(ch.ilyas.iptvtv)
+11-29 15:11:12.191   470  6730 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{85f20ba u0 ch.ilyas.iptvtv/.ui.SplashActivity t12 f}}
+11-29 15:11:12.295   470   559 D InputDispatcher: Waiting to send key to Window{6d27a20 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.MainActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:12.358   470   559 D InputDispatcher: Waiting to send key to Window{6d27a20 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.ui.MainActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:12.673   470   496 I ActivityTaskManager: START u0 {cmp=ch.ilyas.iptvtv/.player.PlayerActivity (has extras)} from uid 10076
+11-29 15:11:12.673 17461 17483 I Monkey  :     // Allowing start of Intent { cmp=ch.ilyas.iptvtv/.player.PlayerActivity } in package ch.ilyas.iptvtv
+11-29 15:11:12.705 17224 17224 I ExoPlayerImpl: Init 73e56a3 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 15:11:12.721   470  1766 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/17224 clientId=android.media.AudioManager@272b1f6y.d@752e9f7 callingPack=ch.ilyas.iptvtv req=1 flags=0x0 sdk=34
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:12.732 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:12.870   470   506 I ActivityTaskManager: Displayed ch.ilyas.iptvtv/.player.PlayerActivity: +193ms
+11-29 15:11:12.901   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:12.904   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:13.024   470  6730 W NotificationService: Toast already killed. pkg=ch.ilyas.iptvtv token=android.os.BinderProxy@b030b59
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:13.363 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:13.572   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:13.794   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:14.016   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:14.237   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:14.271 17224 17503 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637379
+11-29 15:11:14.324 17224 17503 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:11:14.459   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:15.160   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:16.501   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:16.529 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:16.736   470   559 D InputDispatcher: Waiting to send key to Window{ee94664 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:17.713   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:17.938   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:19.065   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:19.293   470   559 D InputDispatcher: Waiting to send key to Window{82b1df u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:19.516   470   559 D InputDispatcher: Waiting to send key to Window{82b1df u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:20.453   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:20.958 17224 17586 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637380
+11-29 15:11:21.106 17224 17586 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:11:21.119   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:23.006   470   559 W InputDispatcher: Waiting because no window has focus but ActivityRecord{2aac735 u0 ch.ilyas.iptvtv/.player.PlayerActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+11-29 15:11:23.044   470   559 D InputDispatcher: Waiting to send key to Window{3e039ea u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:23.046   470   559 D InputDispatcher: Waiting to send key to Window{3e039ea u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:23.981   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:24.215   470   559 D InputDispatcher: Waiting to send key to Window{65619f2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:24.253   470   559 D InputDispatcher: Waiting to send key to Window{65619f2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:25.088   470   559 D InputDispatcher: Waiting to send key to Window{65619f2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:26.017   470   559 D InputDispatcher: Waiting to send key to Window{65619f2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:26.248   470   559 D InputDispatcher: Waiting to send key to Window{65619f2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:26.476   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:26.728   470   559 D InputDispatcher: Waiting to send key to Window{7c648f u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:26.787   470   559 D InputDispatcher: Waiting to send key to Window{7c648f u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:27.588   470   559 D InputDispatcher: Waiting to send key to Window{ee62d20 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:28.036   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:29.397   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:30.287   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:30.561   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:30.783   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:31.668 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:31.928   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:32.149   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:32.641 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:33.037   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:33.342 17224 17875 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637381
+11-29 15:11:33.394 17224 17875 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:11:34.617   470   559 D InputDispatcher: Waiting to send key to Window{e328d2d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:34.846   470   559 D InputDispatcher: Waiting to send key to Window{e328d2d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:35.293   470   559 D InputDispatcher: Waiting to send key to Window{e328d2d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:36.198   470   559 D InputDispatcher: Waiting to send key to Window{e328d2d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:36.427   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:36.969 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:38.236   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:38.466   470   559 D InputDispatcher: Waiting to send key to Window{7108a2f u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:38.692   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:38.914   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:39.427 17224 17976 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637382
+11-29 15:11:39.470 17224 17976 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:11:39.580   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:40.027   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:40.270   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:41.162   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:41.226 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:41.609   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:41.875 17224 18046 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637383
+11-29 15:11:41.918 17224 18046 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:11:42.065   470   559 D InputDispatcher: Waiting to send key to Window{188d117 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:43.438   470   559 D InputDispatcher: Waiting to send key to Window{188d117 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:43.697   470   559 W InputDispatcher: Waiting because no window has focus but ActivityRecord{2aac735 u0 ch.ilyas.iptvtv/.player.PlayerActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+11-29 15:11:43.827   470   559 D InputDispatcher: Waiting to send key to Window{5ab3c46 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:43.899   470   559 D InputDispatcher: Waiting to send key to Window{5ab3c46 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:44.167   470   559 D InputDispatcher: Waiting to send key to Window{5ab3c46 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:44.629   470   559 D InputDispatcher: Waiting to send key to Window{5ab3c46 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:45.979   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:46.076 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:46.207   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:46.429   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:46.665 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:46.874   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:47.318   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:11:47.789 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:11:47.983   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:48.648   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:49.092   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:49.134 17224 18176 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637384
+11-29 15:11:49.198 17224 18176 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:11:49.560   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:50.004   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:50.238 17224 17234 I ch.ilyas.iptvt: Background concurrent copying GC freed 205995(10238KB) AllocSpace objects, 171(9804KB) LOS objects, 49% free, 6486KB/12MB, paused 16us total 231.540ms
+11-29 15:11:50.249   470   559 D InputDispatcher: Waiting to send key to Window{9a40a0b u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:50.477   470   559 D InputDispatcher: Waiting to send key to Window{9a40a0b u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:50.954   470   559 D InputDispatcher: Waiting to send key to Window{4077e71 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:50.992   470   559 D InputDispatcher: Waiting to send key to Window{4077e71 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:51.354   470   559 D InputDispatcher: Waiting to send key to Window{4077e71 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:52.705   470   559 D InputDispatcher: Waiting to send key to Window{4077e71 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:53.467   470   559 D InputDispatcher: Waiting to send key to Window{4077e71 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:54.820   470   559 D InputDispatcher: Waiting to send key to Window{4077e71 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:55.276   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:56.186   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:56.860   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:57.113   470   559 D InputDispatcher: Waiting to send key to Window{1c52b63 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:57.938   470   559 D InputDispatcher: Waiting to send key to Window{1c52b63 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:58.832   470   559 D InputDispatcher: Waiting to send key to Window{1c52b63 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:11:59.338   470   559 D InputDispatcher: Waiting to send key to Window{76a9189 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:00.238   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:00.962   470   559 D InputDispatcher: Waiting to send key to Window{7c581b5 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:01.408   470   559 D InputDispatcher: Waiting to send key to Window{43f42ee u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:01.962   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:02.187   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:02.919   470   559 D InputDispatcher: Waiting to send key to Window{f6b2876 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:03.473   470   559 D InputDispatcher: Waiting to send key to Window{c5743b2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:03.476   470   559 D InputDispatcher: Waiting to send key to Window{c5743b2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:03.734   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:03.739   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:03.962   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:04.633   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:04.752 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:04.883   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:04.895 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:05.326   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:06.447   470   559 D InputDispatcher: Waiting to send key to Window{794dedc u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:06.679   470   559 D InputDispatcher: Waiting to send key to Window{794dedc u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:06.911   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:07.803   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:07.857 17224 18605 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637385
+11-29 15:12:07.998 17224 18605 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:12:08.266   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:09.164   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:09.401   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:10.577   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:10.798   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:11.049   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:11.738   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:11.966   470   559 D InputDispatcher: Waiting to send key to Window{e8226c3 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:12.147   470   559 D InputDispatcher: Waiting to send key to Window{e8226c3 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:12.311 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:12.498   470   559 D InputDispatcher: Waiting to send key to Window{e8226c3 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:13.608   470   559 D InputDispatcher: Waiting to send key to Window{e8226c3 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:14.984   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:15.206   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:15.430   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:15.534 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:15.684   470   559 D InputDispatcher: Waiting to send key to Window{33a986e u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:16.861   470   559 D InputDispatcher: Waiting to send key to Window{33a986e u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:17.155   470   559 D InputDispatcher: Waiting to send key to Window{33a986e u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:17.606   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:17.830   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:18.060   470   559 D InputDispatcher: Waiting to send key to Window{65b5215 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:19.222   470   559 D InputDispatcher: Waiting to send key to Window{65b5215 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:20.604   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:20.885 17224 18734 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637386
+11-29 15:12:20.941 17224 18734 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:12:21.064   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:22.009   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:22.232   470   559 D InputDispatcher: Waiting to send key to Window{16be53d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:22.476 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:22.508   470   559 D InputDispatcher: Waiting to send key to Window{16be53d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:22.730   470   559 D InputDispatcher: Waiting to send key to Window{16be53d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:23.175   470   559 D InputDispatcher: Waiting to send key to Window{16be53d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:23.402   470   559 D InputDispatcher: Waiting to send key to Window{16be53d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:24.582   470   559 D InputDispatcher: Waiting to send key to Window{16be53d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:25.495   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:26.166   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:26.467 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:27.305   470   559 D InputDispatcher: Waiting to send key to Window{6547130 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:28.418   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:28.519 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:28.642   470   559 D InputDispatcher: Waiting to send key to Window{c47a9bf u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:29.329   470   559 D InputDispatcher: Waiting to send key to Window{c47a9bf u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:29.816   470   559 D InputDispatcher: Waiting to send key to Window{c47a9bf u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:30.926   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:31.591   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:31.814   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:32.089 17224 18797 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637387
+11-29 15:12:32.127 17224 18797 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:12:33.406   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:33.676   470   559 D InputDispatcher: Waiting to send key to Window{c9fbfc1 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:34.882   470   559 D InputDispatcher: Waiting to send key to Window{c9fbfc1 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:35.342   470   559 D InputDispatcher: Waiting to send key to Window{c9fbfc1 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:35.625   470   559 W InputDispatcher: Waiting because no window has focus but ActivityRecord{2aac735 u0 ch.ilyas.iptvtv/.player.PlayerActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+11-29 15:12:35.733   470   559 D InputDispatcher: Waiting to send key to Window{cd45bd8 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:35.733   470   559 D InputDispatcher: Waiting to send key to Window{cd45bd8 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:37.147   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:37.387   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:37.488 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:37.612   470   559 D InputDispatcher: Waiting to send key to Window{a119320 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:38.084   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:39.863   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:40.085   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:40.307   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:40.325 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:40.529   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:40.541 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:40.972   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:41.219 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:42.357 17224 18960 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637388
+11-29 15:12:42.560 17224 18960 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:12:42.769   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:43.902   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:44.163   470   559 D InputDispatcher: Waiting to send key to Window{e965357 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:44.613   470   559 D InputDispatcher: Waiting to send key to Window{e965357 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:44.857   470   559 D InputDispatcher: Waiting to send key to Window{e965357 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:45.414   470   559 D InputDispatcher: Waiting to send key to Window{51fa99d u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:45.880   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:46.105   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:46.562   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:47.737   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:48.438   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:48.685   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:48.912   470   559 D InputDispatcher: Waiting to send key to Window{b7a184b u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:49.187   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:49.418   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:51.265   470   559 D InputDispatcher: Waiting to send key to Window{3dfbf04 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:51.716   470   559 W InputDispatcher: Waiting because no window has focus but ActivityRecord{2aac735 u0 ch.ilyas.iptvtv/.player.PlayerActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+11-29 15:12:51.744   470   559 D InputDispatcher: Waiting to send key to Window{e424cd2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:51.816   470   559 D InputDispatcher: Waiting to send key to Window{e424cd2 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:53.262   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:54.249   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:55.145   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:55.376   470   559 D InputDispatcher: Waiting to send key to Window{fb0e7eb u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:55.625   470   559 D InputDispatcher: Waiting to send key to Window{fb0e7eb u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:56.147   470   559 D InputDispatcher: Waiting to send key to Window{fb0e7eb u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:56.377   470   559 D InputDispatcher: Waiting to send key to Window{fb0e7eb u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:56.652   470   559 D InputDispatcher: Waiting to send key to Window{a698aea u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:56.736   470   559 D InputDispatcher: Waiting to send key to Window{a698aea u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:57.615   470   559 D InputDispatcher: Waiting to send key to Window{a698aea u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:58.067   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:12:58.575 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:12:58.957   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:59.183   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:12:59.404   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:01.204   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:01.652   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:01.883   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:01.894 17224 19445 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637389
+11-29 15:13:02.003 17224 19445 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:13:02.149   470   559 D InputDispatcher: Waiting to send key to Window{1fe98ee u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:02.170   470   559 D InputDispatcher: Waiting to send key to Window{1fe98ee u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:02.420   470   559 W InputDispatcher: Waiting because no window has focus but ActivityRecord{2aac735 u0 ch.ilyas.iptvtv/.player.PlayerActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+11-29 15:13:02.580   470   559 D InputDispatcher: Waiting to send key to Window{ab0cbd9 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:02.697   470   559 D InputDispatcher: Waiting to send key to Window{ab0cbd9 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:02.926   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:03.149   470   559 D InputDispatcher: Waiting to send key to Window{1206c81 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:03.798   470   559 W InputDispatcher: Waiting because no window has focus but ActivityRecord{2aac735 u0 ch.ilyas.iptvtv/.player.PlayerActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+11-29 15:13:03.946   470   559 D InputDispatcher: Waiting to send key to Window{4f24257 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:04.016   470   559 D InputDispatcher: Waiting to send key to Window{4f24257 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:05.683   470   559 D InputDispatcher: Waiting to send key to Window{4f24257 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:05.976   470   559 D InputDispatcher: Waiting to send key to Window{4f24257 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:07.585   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:08.056   470   559 W InputDispatcher: Waiting because no window has focus but ActivityRecord{2aac735 u0 ch.ilyas.iptvtv/.player.PlayerActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+11-29 15:13:08.151   470   559 D InputDispatcher: Waiting to send key to Window{f1da0d3 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:08.155   470   559 D InputDispatcher: Waiting to send key to Window{f1da0d3 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:08.380   470   559 D InputDispatcher: Waiting to send key to Window{f1da0d3 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:09.053   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:09.512   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:09.967   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:10.436   470   559 D InputDispatcher: Waiting to send key to Window{e27a93b u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:13:10.816 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:13:11.621   470   559 D InputDispatcher: Waiting to send key to Window{e27a93b u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:13.281   470   559 D InputDispatcher: Waiting to send key to Window{e27a93b u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:13.947   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:14.168   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:14.654 17224 19691 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637390
+11-29 15:13:14.768 17224 19691 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:13:14.833   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal: Playback error
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:   y.o: Source error
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at y.I.k(SourceFile:55)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at y.I.handleMessage(SourceFile:342)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:   Caused by: w.v: Response code: 403
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at w.p.j(SourceFile:469)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at w.m.j(SourceFile:312)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at w.z.j(SourceFile:10)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at K.Q.m(SourceFile:26)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at O.l.run(SourceFile:35)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-29 15:13:15.614 17224 17498 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+11-29 15:13:16.002   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:17.556   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:17.806   470   559 D InputDispatcher: Waiting to send key to Window{12030d0 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:18.265   470   559 D InputDispatcher: Waiting to send key to Window{12030d0 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:18.931   470   559 D InputDispatcher: Waiting to send key to Window{12030d0 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:19.161   470   559 D InputDispatcher: Waiting to send key to Window{12030d0 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:21.192   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:21.414   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:21.451 17224 19727 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 17637391
+11-29 15:13:21.596 17224 19727 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #103
+11-29 15:13:21.668   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:21.907   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:22.140   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:22.380   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:24.088   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:25.302   470   559 D InputDispatcher: Waiting to send key to Window{479e217 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:25.527   470   559 D InputDispatcher: Waiting to send key to Window{b5ad2c4 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:26.677   470   559 W InputDispatcher: Waiting because no window has focus but ActivityRecord{2aac735 u0 ch.ilyas.iptvtv/.player.PlayerActivity t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+11-29 15:13:26.701   470   559 D InputDispatcher: Waiting to send key to Window{2deeae1 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:26.703   470   559 D InputDispatcher: Waiting to send key to Window{2deeae1 u0 ch.ilyas.iptvtv/ch.ilyas.iptvtv.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 15:13:31.661 17461 17461 I AndroidRuntime: VM exiting with result code 0.

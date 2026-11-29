@@ -1,0 +1,136 @@
+  bash arg: -p
+  bash arg: ch.ilyas.iptvtv
+  bash arg: -s
+  bash arg: 4242
+  bash arg: --throttle
+  bash arg: 220
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 60
+  bash arg: --pct-majornav
+  bash arg: 40
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: -v
+  bash arg: 1200
+args: [-p, ch.ilyas.iptvtv, -s, 4242, --throttle, 220, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 60, --pct-majornav, 40, --pct-syskeys, 0, --pct-appswitch, 0, -v, 1200]
+ arg: "-p"
+ arg: "ch.ilyas.iptvtv"
+ arg: "-s"
+ arg: "4242"
+ arg: "--throttle"
+ arg: "220"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "60"
+ arg: "--pct-majornav"
+ arg: "40"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "-v"
+ arg: "1200"
+data="ch.ilyas.iptvtv"
+data="4242"
+arg="--throttle" mCurArgData="null" mNextArg=5 argwas="--throttle" nextarg="220"
+data="220"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=17 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=19 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=21 argwas="--pct-nav" nextarg="60"
+data="60"
+arg="--pct-majornav" mCurArgData="null" mNextArg=23 argwas="--pct-majornav" nextarg="40"
+data="40"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=25 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=27 argwas="--pct-appswitch" nextarg="0"
+data="0"
+:Monkey: seed=4242 count=1200
+:AllowPackage: ch.ilyas.iptvtv
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 60.0%
+//   7: 40.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=ch.ilyas.iptvtv/.ui.SplashActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=ch.ilyas.iptvtv/.ui.SplashActivity } in package ch.ilyas.iptvtv
+    // Allowing start of Intent { cmp=ch.ilyas.iptvtv/.ui.MainActivity } in package ch.ilyas.iptvtv
+    // activityResuming(ch.ilyas.iptvtv)
+    // Allowing start of Intent { cmp=ch.ilyas.iptvtv/.player.PlayerActivity } in package ch.ilyas.iptvtv
+    //[calendar_time:2026-11-29 15:11:21.584  system_uptime:717232]
+    // Sending event #100
+    //[calendar_time:2026-11-29 15:11:33.486  system_uptime:729130]
+    // Sending event #200
+    //[calendar_time:2026-11-29 15:11:45.076  system_uptime:740721]
+    // Sending event #300
+    //[calendar_time:2026-11-29 15:11:56.636  system_uptime:752279]
+    // Sending event #400
+    //[calendar_time:2026-11-29 15:12:08.488  system_uptime:764131]
+    // Sending event #500
+    //[calendar_time:2026-11-29 15:12:20.382  system_uptime:776026]
+    // Sending event #600
+    //[calendar_time:2026-11-29 15:12:31.813  system_uptime:787457]
+    // Sending event #700
+    //[calendar_time:2026-11-29 15:12:43.450  system_uptime:799094]
+    // Sending event #800
+    //[calendar_time:2026-11-29 15:12:55.625  system_uptime:811268]
+    // Sending event #900
+    //[calendar_time:2026-11-29 15:13:08.379  system_uptime:824023]
+    // Sending event #1000
+    //[calendar_time:2026-11-29 15:13:19.858  system_uptime:835502]
+    // Sending event #1100
+Events injected: 1200
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=141715ms (0ms mobile, 0ms wifi, 141715ms not connected)
+// Monkey finished

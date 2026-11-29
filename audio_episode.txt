@@ -1,0 +1,20 @@
+11-29 15:03:42.443  8038  8038 I DefaultRenderersFactory: Loaded FfmpegAudioRenderer.
+11-29 15:03:42.714  8038  8038 D EventLogger: audioDecoderInitialized [eventTime=0.26, mediaPos=0.00, window=0, period=0, OMX.google.aac.decoder]
+11-29 15:03:42.714  8038  8038 D EventLogger: audioInputFormat [eventTime=0.26, mediaPos=0.00, window=0, period=0, id=2, mimeType=audio/mp4a-latm, bitrate=128168, codecs=mp4a.40.2, channels=1, sample_rate=44100, language=und]
+11-29 15:04:14.250  8038  8038 I ExoPlayerImpl: Release bdaae91 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+11-29 15:04:23.398  9467  9467 I DefaultRenderersFactory: Loaded FfmpegVideoRenderer.
+11-29 15:04:23.401  9467  9467 I DefaultRenderersFactory: Loaded FfmpegAudioRenderer.
+11-29 15:04:34.759  9467  9467 I ExoPlayerImpl: Release bfe775e [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+11-29 15:04:35.502  9467  9467 I DefaultRenderersFactory: Loaded FfmpegVideoRenderer.
+11-29 15:04:35.504  9467  9467 I DefaultRenderersFactory: Loaded FfmpegAudioRenderer.
+11-29 15:04:36.232  9467  9467 I ExoPlayerImpl: Release 7363831 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+11-29 15:05:19.445 10101 10101 I DefaultRenderersFactory: Loaded FfmpegVideoRenderer.
+11-29 15:05:19.448 10101 10101 I DefaultRenderersFactory: Loaded FfmpegAudioRenderer.
+11-29 15:05:30.907 10101 10101 I ExoPlayerImpl: Release 6fd785b [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+11-29 15:05:31.681 10101 10101 I DefaultRenderersFactory: Loaded FfmpegVideoRenderer.
+11-29 15:05:31.683 10101 10101 I DefaultRenderersFactory: Loaded FfmpegAudioRenderer.
+11-29 15:05:32.371 10101 10101 I ExoPlayerImpl: Release 7e89c97 [AndroidXMedia3/1.5.0] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+11-29 15:06:01.223 10101 10101 I DefaultRenderersFactory: Loaded FfmpegVideoRenderer.
+11-29 15:06:01.224 10101 10101 I DefaultRenderersFactory: Loaded FfmpegAudioRenderer.
+11-29 15:06:01.471 10101 10101 D EventLogger: audioDecoderInitialized [eventTime=0.23, mediaPos=0.00, window=0, period=0, ffmpegLavc60.3.100-ac3]
+11-29 15:06:01.471 10101 10101 D EventLogger: audioInputFormat [eventTime=0.23, mediaPos=0.00, window=0, period=0, id=2, mimeType=audio/ac3, channels=1, sample_rate=44100, language=und, selectionFlags=[default]]
